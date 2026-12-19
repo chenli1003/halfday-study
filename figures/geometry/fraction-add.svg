@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" width="560" height="200">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">同分母分数加法：1/4 + 2/4 = 3/4</text>
+  <circle cx="110" cy="120" r="45" class="fill"/>
+  <path d="M 110 120 L 110 75 A 45 45 0 0 1 155 120 Z" fill="#2563eb" opacity="0.35"/>
+  <text x="110" y="185" text-anchor="middle" class="label">1/4</text>
+  <text x="200" y="125" class="label">+</text>
+  <circle cx="280" cy="120" r="45" class="fill"/>
+  <path d="M 280 120 L 280 75 A 45 45 0 0 1 325 120 L 280 120 Z M 280 120 L 325 120 A 45 45 0 0 1 292 162 Z" fill="#2563eb" opacity="0.35"/>
+  <text x="280" y="185" text-anchor="middle" class="label">2/4</text>
+  <text x="370" y="125" class="label">=</text>
+  <circle cx="450" cy="120" r="45" class="fill"/>
+  <path d="M 450 120 L 450 75 A 45 45 0 0 1 495 120 L 450 120 Z M 450 120 L 495 120 A 45 45 0 0 1 462 162 Z M 450 120 L 462 162 A 45 45 0 0 1 418 138 Z" fill="#2563eb" opacity="0.35"/>
+  <text x="450" y="185" text-anchor="middle" class="label">3/4</text>
+
+</svg>

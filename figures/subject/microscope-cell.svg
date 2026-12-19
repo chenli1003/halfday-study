@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" width="520" height="240">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">显微镜：观察肉眼看不见的微小结构</text>
+  <rect x="80" y="60" width="30" height="120" class="shape"/>
+  <rect x="60" y="60" width="70" height="24" class="fill"/>
+  <rect x="70" y="100" width="50" height="16" class="accent"/>
+  <rect x="60" y="150" width="70" height="30" class="fill"/>
+  <text x="180" y="80" class="dim">目镜</text>
+  <text x="180" y="115" class="dim">物镜</text>
+  <text x="180" y="170" class="dim">载物台</text>
+  <circle cx="340" cy="130" r="55" class="fill"/>
+  <circle cx="340" cy="130" r="20" class="accent"/>
+  <text x="340" y="135" text-anchor="middle" class="dim">细胞</text>
+  <text x="340" y="210" text-anchor="middle" class="dim">细胞是生物体的基本结构和功能单位</text>
+
+</svg>

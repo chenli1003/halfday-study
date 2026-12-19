@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">四边形分类：两组对边分别平行的叫平行四边形</text>
+  <polygon points="50,200 150,200 180,120 80,120" class="fill"/>
+  <text x="115" y="228" text-anchor="middle" class="label">平行四边形</text>
+  <text x="115" y="246" text-anchor="middle" class="dim">两组对边分别平行</text>
+  <polygon points="230,200 330,200 330,120" class="fill"/>
+  <text x="280" y="228" text-anchor="middle" class="label">梯形</text>
+  <text x="280" y="246" text-anchor="middle" class="dim">只有一组对边平行</text>
+  <rect x="390" y="130" width="90" height="70" class="accent"/>
+  <text x="435" y="228" text-anchor="middle" class="label">长方形</text>
+  <text x="435" y="246" text-anchor="middle" class="dim">对边平行且四个直角</text>
+  <rect x="530" y="130" width="70" height="70" class="accent"/>
+  <text x="565" y="228" text-anchor="middle" class="label">正方形</text>
+  <text x="565" y="246" text-anchor="middle" class="dim">四条边都相等</text>
+
+</svg>

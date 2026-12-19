@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="420" height="260">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">圆锥：一个底面 + 一个侧面</text>
+  <path d="M 200 60 L 120 200" class="shape"/>
+  <path d="M 200 60 L 280 200" class="shape"/>
+  <ellipse cx="200" cy="200" rx="80" ry="24" class="fill"/>
+  <line x1="200" y1="60" x2="200" y2="200" class="dash"/>
+  <text x="210" y="135" class="dim">高 h</text>
+  <text x="150" y="120" class="dim">母线</text>
+
+</svg>

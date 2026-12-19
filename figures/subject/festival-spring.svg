@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 240" width="560" height="240">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">春节：贴春联、放鞭炮、吃年夜饭、拜年</text>
+  <rect x="40" y="70" width="90" height="130" class="red"/>
+  <text x="85" y="125" text-anchor="middle" class="label">福</text>
+  <text x="85" y="150" text-anchor="middle" class="dim">贴春联</text>
+  <circle cx="220" cy="120" r="34" class="red"/>
+  <text x="220" y="126" text-anchor="middle" class="label">年夜饭</text>
+  <text x="220" y="185" text-anchor="middle" class="dim">一家人团圆</text>
+  <rect x="320" y="80" width="70" height="110" class="accent"/>
+  <text x="355" y="140" text-anchor="middle" class="label">拜年</text>
+  <text x="355" y="215" text-anchor="middle" class="dim">说吉祥话</text>
+  <text x="440" y="110" class="dim">春节是农历新年，</text>
+  <text x="440" y="130" class="dim">已有 4000 多年历史，</text>
+  <text x="440" y="150" class="dim">是中华民族最隆重的节日</text>
+
+</svg>

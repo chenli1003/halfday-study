@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 220" width="480" height="220">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">长方形：周长与面积</text>
+  <rect x="80" y="60" width="280" height="120" class="fill"/>
+  <text x="220" y="50" text-anchor="middle" class="dim">长 a</text>
+  <text x="55" y="125" text-anchor="middle" class="dim">宽 b</text>
+  <text x="380" y="100" class="label">周长 C = 2×(a+b)</text>
+  <text x="380" y="130" class="label">面积 S = a×b</text>
+
+</svg>

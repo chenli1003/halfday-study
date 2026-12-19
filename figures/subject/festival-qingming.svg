@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">清明节：扫墓祭祖、踏青郊游</text>
+  <rect x="60" y="90" width="60" height="80" class="shape"/>
+  <path d="M60,90 Q90,60 120,90" class="shape"/>
+  <text x="90" y="200" text-anchor="middle" class="label">墓碑</text>
+  <text x="90" y="218" text-anchor="middle" class="dim">扫墓祭祖</text>
+  <circle cx="260" cy="110" r="30" class="green"/>
+  <rect x="255" y="140" width="10" height="40" fill="#16a34a"/>
+  <text x="260" y="205" text-anchor="middle" class="label">柳树</text>
+  <text x="260" y="222" text-anchor="middle" class="dim">踏青郊游</text>
+  <text x="380" y="110" class="dim">清明既是节日也是节气，</text>
+  <text x="380" y="130" class="dim">在每年 4 月 5 日左右，</text>
+  <text x="380" y="150" class="dim">人们缅怀先人、亲近春天</text>
+
+</svg>

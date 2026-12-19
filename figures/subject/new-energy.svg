@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">新能源：太阳能、风能、水能、地热能、核能、生物质能</text>
+  
+  <rect x="40" y="60" width="160" height="62" rx="8" class="green"/>
+  <text x="120" y="88" text-anchor="middle" class="label">☀️ 太阳能</text>
+  <text x="120" y="110" text-anchor="middle" class="dim">光→电/热</text>
+  <rect x="215" y="60" width="160" height="62" rx="8" class="green"/>
+  <text x="295" y="88" text-anchor="middle" class="label">💨 风能</text>
+  <text x="295" y="110" text-anchor="middle" class="dim">空气流动</text>
+  <rect x="390" y="60" width="160" height="62" rx="8" class="green"/>
+  <text x="470" y="88" text-anchor="middle" class="label">💧 水能</text>
+  <text x="470" y="110" text-anchor="middle" class="dim">水位落差</text>
+  <rect x="40" y="140" width="160" height="62" rx="8" class="green"/>
+  <text x="120" y="168" text-anchor="middle" class="label">🌋 地热能</text>
+  <text x="120" y="190" text-anchor="middle" class="dim">地下热水</text>
+  <rect x="215" y="140" width="160" height="62" rx="8" class="green"/>
+  <text x="295" y="168" text-anchor="middle" class="label">⚛️ 核能</text>
+  <text x="295" y="190" text-anchor="middle" class="dim">原子核变化</text>
+  <rect x="390" y="140" width="160" height="62" rx="8" class="green"/>
+  <text x="470" y="168" text-anchor="middle" class="label">🌱 生物质能</text>
+  <text x="470" y="190" text-anchor="middle" class="dim">植物转化</text>
+
+</svg>

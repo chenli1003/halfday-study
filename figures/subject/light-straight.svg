@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .arrow { stroke: #d97706; stroke-width: 2.5; fill: none; marker-end: url(#arr); }
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d97706"/></marker></defs>
+
+  <text x="20" y="28" class="label">光沿直线传播</text>
+  <circle cx="80" cy="110" r="24" fill="#f59e0b"/>
+  <text x="80" y="115" text-anchor="middle" class="dim">光源</text>
+  <path d="M108,110 L240,110" class="arrow"/>
+  <rect x="250" y="80" width="20" height="60" class="fill"/>
+  <path d="M274,110 L340,110" class="dash"/>
+  <text x="300" y="100" text-anchor="middle" class="dim">光被挡住</text>
+  <rect x="350" y="80" width="16" height="60" class="fill"/>
+  <text x="420" y="80" class="label">现象解释：</text>
+  <text x="420" y="105" class="dim">· 影子（光被不透明物体挡住）</text>
+  <text x="420" y="130" class="dim">· 小孔成像（倒立的实像）</text>
+  <text x="420" y="155" class="dim">· 日食、月食</text>
+  <text x="20" y="200" class="dim">光在同种均匀介质中沿直线传播</text>
+
+</svg>

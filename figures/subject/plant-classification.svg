@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" width="640" height="220">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .arrow { stroke: #d97706; stroke-width: 2.5; fill: none; marker-end: url(#arr); }
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d97706"/></marker></defs>
+
+  <text x="20" y="28" class="label">常见植物类群</text>
+  
+    <circle cx="100" cy="95" r="30" class="green"/>
+    <text x="100" y="100" text-anchor="middle" class="label">藻类植物</text>
+    <text x="100" y="155" text-anchor="middle" class="dim">没有根茎叶分化，如海带</text>
+  
+    <circle cx="240" cy="95" r="30" class="green"/>
+    <text x="240" y="100" text-anchor="middle" class="label">苔藓植物</text>
+    <text x="240" y="155" text-anchor="middle" class="dim">有茎叶、无根，如葫芦藓</text>
+  
+    <circle cx="380" cy="95" r="30" class="green"/>
+    <text x="380" y="100" text-anchor="middle" class="label">蕨类植物</text>
+    <text x="380" y="155" text-anchor="middle" class="dim">有根茎叶、用孢子繁殖，如肾蕨</text>
+  
+    <circle cx="520" cy="95" r="30" class="green"/>
+    <text x="520" y="100" text-anchor="middle" class="label">种子植物</text>
+    <text x="520" y="155" text-anchor="middle" class="dim">用种子繁殖，分裸子和被子</text>
+  
+  <text x="20" y="195" class="dim">植物从低等到高等：藻类 → 苔藓 → 蕨类 → 种子植物</text>
+
+</svg>

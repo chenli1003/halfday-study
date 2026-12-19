@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300">
+<rect width="420" height="300" rx="14" fill="#f5f8ff" stroke="#c9d4e8"/>
+<text x="210" y="26" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold" fill="#2c3e50">公因数与公倍数</text>
+
+  <text x="210" y="54" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" fill="#34495e" font-weight="bold">求 12 和 18 的最大公因数与最小公倍数</text>
+  <text x="110" y="86" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#34495e" >12 的因数：</text>
+  <text x="110" y="106" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" fill="#34495e" font-weight="bold">1,2,3,4,6,12</text>
+  <text x="110" y="130" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#34495e" >18 的因数：</text>
+  <text x="110" y="150" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" fill="#34495e" font-weight="bold">1,2,3,6,9,18</text>
+  <rect x="240" y="70" width="150" height="86" rx="8" fill="#e8f5e9" stroke="#a5d6a7"/>
+  <text x="315" y="94" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#34495e" >公因数：1,2,3,6</text>
+  <text x="315" y="120" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" fill="#2e7d32" font-weight="bold">最大公因数 = 6</text>
+  <rect x="30" y="176" width="360" height="84" rx="8" fill="#e3f2fd" stroke="#90caf9"/>
+  <text x="210" y="200" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#34495e" >12 的倍数：12, 24, 36 …</text>
+  <text x="210" y="220" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#34495e" >18 的倍数：18, 36, 54 …</text>
+  <text x="210" y="244" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" fill="#1565c0" font-weight="bold">最小公倍数 = 36</text>
+</svg>

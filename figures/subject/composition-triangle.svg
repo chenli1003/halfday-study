@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" width="560" height="200">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .arrow { stroke: #d97706; stroke-width: 2.5; fill: none; marker-end: url(#arr); }
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d97706"/></marker></defs>
+
+  <text x="20" y="28" class="label">构图方式：三角形构图、S形构图、圆形构图</text>
+  <polygon points="90,150 150,60 210,150" class="fill"/>
+  <text x="150" y="175" text-anchor="middle" class="dim">三角形：稳定</text>
+  <path d="M280,60 Q330,90 280,120 Q230,150 280,170" class="shape"/>
+  <text x="280" y="190" text-anchor="middle" class="dim">S形：流动</text>
+  <circle cx="450" cy="110" r="45" class="fill"/>
+  <text x="450" y="175" text-anchor="middle" class="dim">圆形：饱满</text>
+  <text x="20" y="30" class="label"></text>
+
+</svg>

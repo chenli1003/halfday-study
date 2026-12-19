@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" width="520" height="240">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">中国名胜古迹：长城、故宫、桂林山水、杭州西湖</text>
+  <path d="M40,150 L100,100 L160,130 L220,90 L280,140" class="shape"/>
+  <text x="160" y="180" text-anchor="middle" class="label">长城</text>
+  <rect x="320" y="90" width="100" height="60" class="accent"/>
+  <path d="M320,90 L370,60 L420,90" class="accent"/>
+  <text x="370" y="180" text-anchor="middle" class="label">故宫</text>
+  <text x="460" y="110" class="dim">大好河山，</text>
+  <text x="460" y="135" class="dim">名胜古迹是祖国的名片，</text>
+  <text x="460" y="160" class="dim">游览时要爱护文物环境</text>
+
+</svg>

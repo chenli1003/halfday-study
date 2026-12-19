@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220" width="520" height="220">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">笔顺规则</text>
+  <text x="60" y="80" class="label">① 先横后竖：</text>
+  <text x="220" y="80" class="label" font-size="22">十</text>
+  <text x="300" y="80" class="dim">（先写横，再写竖）</text>
+  <text x="60" y="130" class="label">② 先撇后捺：</text>
+  <text x="220" y="130" class="label" font-size="22">人</text>
+  <text x="300" y="130" class="dim">（先写撇，再写捺）</text>
+  <text x="60" y="180" class="label">③ 从上到下：</text>
+  <text x="220" y="180" class="label" font-size="22">二</text>
+  <text x="300" y="180" class="dim">（先写上横，再写下横）</text>
+  <text x="400" y="80" class="dim">还有：先中间后两边、</text>
+  <text x="400" y="105" class="dim">先外后内再封口、</text>
+  <text x="400" y="130" class="dim">先进门后关人</text>
+
+</svg>

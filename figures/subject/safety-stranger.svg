@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" width="520" height="240">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">防范拐骗：不跟陌生人走、不吃陌生人的东西</text>
+  <circle cx="120" cy="110" r="26" class="fill"/>
+  <text x="120" y="116" text-anchor="middle" class="label">我</text>
+  <circle cx="300" cy="110" r="26" class="red"/>
+  <text x="300" y="116" text-anchor="middle" class="label">陌生人</text>
+  <line x1="150" y1="110" x2="270" y2="110" class="dash"/>
+  <line x1="195" y1="95" x2="225" y2="125" stroke="#dc2626" stroke-width="4"/>
+  <line x1="225" y1="95" x2="195" y2="125" stroke="#dc2626" stroke-width="4"/>
+  <text x="210" y="170" text-anchor="middle" class="dim">拒绝！</text>
+  <text x="120" y="200" text-anchor="middle" class="dim">记住：父母不在身边时，</text>
+  <text x="120" y="220" text-anchor="middle" class="dim">不给陌生人带路、不上陌生人的车</text>
+
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" width="520" height="200">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">拼音在四线三格中的位置</text>
+  <line x1="40" y1="60" x2="480" y2="60" class="dash"/><line x1="40" y1="90" x2="480" y2="90" class="dash"/><line x1="40" y1="120" x2="480" y2="120" class="dash"/><line x1="40" y1="150" x2="480" y2="150" class="dash"/>
+  <text x="500" y="66" class="dim">上线</text>
+  <text x="500" y="96" class="dim">中线</text>
+  <text x="500" y="126" class="dim">下线</text>
+  <text x="120" y="115" text-anchor="middle" class="label" font-size="28">a</text>
+  <text x="220" y="85" text-anchor="middle" class="label" font-size="28">b</text>
+  <text x="320" y="115" text-anchor="middle" class="label" font-size="28">o</text>
+  <text x="420" y="85" text-anchor="middle" class="label" font-size="28">m</text>
+  <text x="260" y="185" text-anchor="middle" class="dim">占上中格：b、d；占中格：a、o、m；占上中下格：k、l</text>
+
+</svg>

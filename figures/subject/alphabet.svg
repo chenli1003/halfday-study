@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .arrow { stroke: #d97706; stroke-width: 2.5; fill: none; marker-end: url(#arr); }
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d97706"/></marker></defs>
+
+  <text x="20" y="28" class="label">26 个英文字母（大小写）</text>
+  <text x="40" y="70" text-anchor="middle" style="font-size:20px" fill="#2563eb">A a</text><text x="84" y="70" text-anchor="middle" style="font-size:20px" fill="#2563eb">B b</text><text x="128" y="70" text-anchor="middle" style="font-size:20px" fill="#2563eb">C c</text><text x="172" y="70" text-anchor="middle" style="font-size:20px" fill="#2563eb">D d</text><text x="216" y="70" text-anchor="middle" style="font-size:20px" fill="#2563eb">E e</text><text x="260" y="70" text-anchor="middle" style="font-size:20px" fill="#2563eb">F f</text><text x="304" y="70" text-anchor="middle" style="font-size:20px" fill="#2563eb">G g</text><text x="348" y="70" text-anchor="middle" style="font-size:20px" fill="#2563eb">H h</text><text x="392" y="70" text-anchor="middle" style="font-size:20px" fill="#2563eb">I i</text><text x="436" y="70" text-anchor="middle" style="font-size:20px" fill="#2563eb">J j</text><text x="480" y="70" text-anchor="middle" style="font-size:20px" fill="#2563eb">K k</text><text x="524" y="70" text-anchor="middle" style="font-size:20px" fill="#2563eb">L l</text><text x="568" y="70" text-anchor="middle" style="font-size:20px" fill="#2563eb">M m</text><text x="40" y="130" text-anchor="middle" style="font-size:20px" fill="#2563eb">N n</text><text x="84" y="130" text-anchor="middle" style="font-size:20px" fill="#2563eb">O o</text><text x="128" y="130" text-anchor="middle" style="font-size:20px" fill="#2563eb">P p</text><text x="172" y="130" text-anchor="middle" style="font-size:20px" fill="#2563eb">Q q</text><text x="216" y="130" text-anchor="middle" style="font-size:20px" fill="#2563eb">R r</text><text x="260" y="130" text-anchor="middle" style="font-size:20px" fill="#2563eb">S s</text><text x="304" y="130" text-anchor="middle" style="font-size:20px" fill="#2563eb">T t</text><text x="348" y="130" text-anchor="middle" style="font-size:20px" fill="#2563eb">U u</text><text x="392" y="130" text-anchor="middle" style="font-size:20px" fill="#2563eb">V v</text><text x="436" y="130" text-anchor="middle" style="font-size:20px" fill="#2563eb">W w</text><text x="480" y="130" text-anchor="middle" style="font-size:20px" fill="#2563eb">X x</text><text x="524" y="130" text-anchor="middle" style="font-size:20px" fill="#2563eb">Y y</text><text x="568" y="130" text-anchor="middle" style="font-size:20px" fill="#2563eb">Z z</text>
+  <text x="20" y="185" class="dim">元音字母：A E I O U（5 个），其余为 consonant 辅音字母</text>
+
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" width="560" height="200">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .arrow { stroke: #d97706; stroke-width: 2.5; fill: none; marker-end: url(#arr); }
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d97706"/></marker></defs>
+
+  <text x="20" y="28" class="label">近视的成因与预防</text>
+  <text x="130" y="70" text-anchor="middle" class="label">成因</text>
+  <text x="130" y="100" text-anchor="middle" class="dim">长时间近距离用眼</text>
+  <text x="130" y="125" text-anchor="middle" class="dim">眼球前后径变长，</text>
+  <text x="130" y="150" text-anchor="middle" class="dim">成像落在视网膜前</text>
+  <text x="380" y="70" text-anchor="middle" class="label">预防</text>
+  <text x="380" y="100" text-anchor="middle" class="dim">读写姿势正确「一尺一拳一寸」</text>
+  <text x="380" y="125" text-anchor="middle" class="dim">每天户外活动 2 小时</text>
+  <text x="380" y="150" text-anchor="middle" class="dim">控制电子产品时间</text>
+  <text x="20" y="185" class="dim">近视不可逆，防重于治；发现看不清及时检查</text>
+
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" width="560" height="200">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">平移与旋转</text>
+  <rect x="60" y="80" width="60" height="40" class="fill"/>
+  <rect x="180" y="80" width="60" height="40" class="accent"/>
+  <path d="M 130 100 L 170 100" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="150" y="90" text-anchor="middle" class="dim">平移</text>
+  <text x="60" y="160" class="label">平移：形状大小不变，位置改变</text>
+  <circle cx="400" cy="110" r="40" class="fill"/>
+  <line x1="400" y1="110" x2="440" y2="110" stroke="#d97706" stroke-width="2"/>
+  <path d="M 440 110 A 40 40 0 0 1 400 150" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="400" y="175" text-anchor="middle" class="label">旋转：绕定点转动</text>
+
+</svg>

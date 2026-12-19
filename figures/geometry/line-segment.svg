@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 160" width="480" height="160">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">线段：有两个端点，可以量出长度</text>
+  <line x1="80" y1="90" x2="400" y2="90" class="shape"/>
+  <circle cx="80" cy="90" r="5" fill="#2563eb"/>
+  <circle cx="400" cy="90" r="5" fill="#2563eb"/>
+  <text x="80" y="120" text-anchor="middle" class="dim">端点 A</text>
+  <text x="400" y="120" text-anchor="middle" class="dim">端点 B</text>
+  <text x="240" y="75" text-anchor="middle" class="dim">长度 6 厘米</text>
+
+</svg>

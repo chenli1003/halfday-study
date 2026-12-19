@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .arrow { stroke: #d97706; stroke-width: 2.5; fill: none; marker-end: url(#arr); }
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d97706"/></marker></defs>
+
+  <text x="20" y="28" class="label">指南针：利用地磁场指示方向</text>
+  <circle cx="150" cy="120" r="70" class="fill"/>
+  <path d="M150,60 L160,120 L150,180 L140,120 Z" class="red"/>
+  <circle cx="150" cy="120" r="6" fill="#1e293b"/>
+  <text x="150" y="45" text-anchor="middle" class="label">北 N</text>
+  <text x="150" y="205" text-anchor="middle" class="dim">南 S</text>
+  <text x="300" y="90" class="label">· 磁针指向南北方向</text>
+  <text x="300" y="115" class="label">· 地球本身是一个大磁体</text>
+  <text x="300" y="140" class="label">· 地磁北极在地理南极附近</text>
+  <text x="300" y="175" class="dim">指南针是中国古代四大发明之一，</text>
+  <text x="300" y="200" class="dim">早在战国时期就已出现（司南）</text>
+
+</svg>

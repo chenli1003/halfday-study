@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 240" width="560" height="240">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .arrow { stroke: #d97706; stroke-width: 2.5; fill: none; marker-end: url(#arr); }
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d97706"/></marker></defs>
+
+  <text x="20" y="28" class="label">昼夜交替：地球自转</text>
+  <circle cx="120" cy="130" r="60" fill="#1e3a8a" stroke="#2563eb" stroke-width="2.5"/>
+  <path d="M120,70 A60,60 0 0 1 120,190 Z" fill="#fbbf24" opacity="0.9"/>
+  <text x="120" y="135" text-anchor="middle" class="label" fill="#fff">地球</text>
+  <path d="M120,55 A75,75 0 0 1 120,205" class="dash"/>
+  <path d="M185,130 L230,130" class="arrow"/>
+  <text x="250" y="120" class="dim">自西向东自转</text>
+  <text x="250" y="145" class="dim">周期约 24 小时</text>
+  <text x="400" y="90" class="label">☀️ 太阳</text>
+  <text x="380" y="170" class="dim">向着太阳的一面是白天，</text>
+  <text x="380" y="190" class="dim">背对太阳的一面是黑夜</text>
+
+</svg>

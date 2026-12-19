@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" width="480" height="240">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">折线统计图：表示数量增减变化</text>
+  <line x1="80" y1="190" x2="420" y2="190" stroke="#1e293b" stroke-width="2"/>
+  <line x1="80" y1="190" x2="80" y2="60" stroke="#1e293b" stroke-width="2"/>
+  <text x="110" y="210" text-anchor="middle" class="label">1月</text><text x="180" y="210" text-anchor="middle" class="label">2月</text><text x="250" y="210" text-anchor="middle" class="label">3月</text><text x="320" y="210" text-anchor="middle" class="label">4月</text><text x="390" y="210" text-anchor="middle" class="label">5月</text>
+  <polyline points="110,150 180,120 250,135 320,90 390,70" fill="none" stroke="#2563eb" stroke-width="3"/>
+  <circle cx="110" cy="150" r="4" fill="#d97706"/><circle cx="180" cy="120" r="4" fill="#d97706"/><circle cx="250" cy="135" r="4" fill="#d97706"/><circle cx="320" cy="90" r="4" fill="#d97706"/><circle cx="390" cy="70" r="4" fill="#d97706"/>
+
+</svg>

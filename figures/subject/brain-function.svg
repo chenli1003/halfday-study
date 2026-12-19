@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .arrow { stroke: #d97706; stroke-width: 2.5; fill: none; marker-end: url(#arr); }
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d97706"/></marker></defs>
+
+  <text x="20" y="28" class="label">脑的功能</text>
+  <ellipse cx="150" cy="110" rx="70" ry="55" class="fill"/>
+  <path d="M110,80 Q150,60 190,80 M100,110 Q150,95 200,110 M110,140 Q150,155 190,140" class="dash"/>
+  <text x="150" y="185" text-anchor="middle" class="dim">大脑（表面有沟回）</text>
+  <text x="300" y="80" class="label">大脑：管理思维、语言、运动等</text>
+  <text x="300" y="105" class="label">小脑：维持身体平衡、协调动作</text>
+  <text x="300" y="130" class="label">脑干：调节心跳、呼吸等基本生命活动</text>
+  <text x="300" y="165" class="dim">脑是神经系统的「司令部」，</text>
+  <text x="300" y="190" class="dim">保护脑：充足睡眠、避免头部受伤</text>
+
+</svg>

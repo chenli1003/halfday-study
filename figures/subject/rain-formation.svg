@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 240" width="560" height="240">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .arrow { stroke: #d97706; stroke-width: 2.5; fill: none; marker-end: url(#arr); }
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d97706"/></marker></defs>
+
+  <text x="20" y="28" class="label">降雨的形成</text>
+  <path d="M80,190 Q150,150 220,190" class="green"/>
+  <text x="150" y="215" text-anchor="middle" class="dim">地表水蒸发</text>
+  <path d="M150,150 L150,100" class="arrow"/>
+  <text x="165" y="130" class="dim">水汽上升</text>
+  <ellipse cx="150" cy="80" rx="60" ry="24" class="fill"/>
+  <text x="150" y="85" text-anchor="middle" class="dim">成云</text>
+  <path d="M220,80 L280,80" class="arrow"/>
+  <text x="250" y="70" text-anchor="middle" class="dim">水滴变大</text>
+  <path d="M300,100 L300,150" class="arrow"/>
+  <text x="320" y="130" class="dim">降落成雨</text>
+  <path d="M280,160 L320,160 M290,170 L330,170 M300,180 L340,180" class="dash"/>
+  <text x="20" y="230" class="dim">云中的小水滴碰撞合并，大到上升气流托不住时，就落下来形成降雨</text>
+
+</svg>

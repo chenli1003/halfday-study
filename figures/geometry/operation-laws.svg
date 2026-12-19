@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300">
+<rect width="420" height="300" rx="14" fill="#f5f8ff" stroke="#c9d4e8"/>
+<text x="210" y="26" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold" fill="#2c3e50">运算律</text>
+
+  <rect x="30" y="50" width="360" height="52" rx="8" fill="#e8f5e9" stroke="#a5d6a7"/>
+  <text x="210" y="72" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" fill="#2e7d32" font-weight="bold">加法交换律：a + b = b + a</text>
+  <text x="210" y="92" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#34495e" >例：3 + 7 = 7 + 3</text>
+  <rect x="30" y="112" width="360" height="52" rx="8" fill="#e3f2fd" stroke="#90caf9"/>
+  <text x="210" y="134" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" fill="#1565c0" font-weight="bold">乘法结合律：(a × b) × c = a × (b × c)</text>
+  <text x="210" y="154" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#34495e" >例：(2 × 5) × 3 = 2 × (5 × 3) = 30</text>
+  <rect x="30" y="174" width="360" height="52" rx="8" fill="#fff3e0" stroke="#ffcc80"/>
+  <text x="210" y="196" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" fill="#e65100" font-weight="bold">乘法分配律：(a + b) × c = a×c + b×c</text>
+  <text x="210" y="216" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#34495e" >例：(4 + 6) × 5 = 4×5 + 6×5 = 50</text>
+  <text x="210" y="258" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" fill="#7b1fa2" font-weight="bold">巧算的关键：凑整（凑成整十、整百）</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .arrow { stroke: #d97706; stroke-width: 2.5; fill: none; marker-end: url(#arr); }
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d97706"/></marker></defs>
+
+  <text x="20" y="28" class="label">色彩三原色与间色</text>
+  <circle cx="150" cy="120" r="60" class="red"/>
+  <circle cx="150" cy="120" r="60" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+  <path d="M150,60 A60,60 0 0 1 202,150" fill="#16a34a" opacity="0.8"/>
+  <path d="M202,150 A60,60 0 0 1 98,150" fill="#2563eb" opacity="0.8"/>
+  <text x="150" y="125" text-anchor="middle" class="label">色相环</text>
+  <text x="300" y="80" class="label">三原色：红、黄、蓝</text>
+  <text x="300" y="105" class="dim">颜色中不能再分解的基本色</text>
+  <text x="300" y="135" class="label">间色：橙、绿、紫</text>
+  <text x="300" y="160" class="dim">三原色两两相配：红+黄=橙</text>
+  <text x="300" y="185" class="dim">黄+蓝=绿，红+蓝=紫</text>
+
+</svg>

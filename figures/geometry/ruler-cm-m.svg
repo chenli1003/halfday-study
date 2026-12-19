@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" width="560" height="200">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">长度单位：厘米（cm）与米（m），1 米 = 100 厘米</text>
+  <rect x="40" y="70" width="480" height="46" class="fill"/>
+  <line x1="40" y1="70" x2="40" y2="100" stroke="#2563eb" stroke-width="2"/>
+  <text x="40" y="132" text-anchor="middle" class="dim">0</text><line x1="88" y1="70" x2="88" y2="88" stroke="#2563eb" stroke-width="2"/>
+  <text x="88" y="132" text-anchor="middle" class="dim">1</text><line x1="136" y1="70" x2="136" y2="88" stroke="#2563eb" stroke-width="2"/>
+  <text x="136" y="132" text-anchor="middle" class="dim">2</text><line x1="184" y1="70" x2="184" y2="88" stroke="#2563eb" stroke-width="2"/>
+  <text x="184" y="132" text-anchor="middle" class="dim">3</text><line x1="232" y1="70" x2="232" y2="88" stroke="#2563eb" stroke-width="2"/>
+  <text x="232" y="132" text-anchor="middle" class="dim">4</text><line x1="280" y1="70" x2="280" y2="100" stroke="#2563eb" stroke-width="2"/>
+  <text x="280" y="132" text-anchor="middle" class="dim">5</text><line x1="328" y1="70" x2="328" y2="88" stroke="#2563eb" stroke-width="2"/>
+  <text x="328" y="132" text-anchor="middle" class="dim">6</text><line x1="376" y1="70" x2="376" y2="88" stroke="#2563eb" stroke-width="2"/>
+  <text x="376" y="132" text-anchor="middle" class="dim">7</text><line x1="424" y1="70" x2="424" y2="88" stroke="#2563eb" stroke-width="2"/>
+  <text x="424" y="132" text-anchor="middle" class="dim">8</text><line x1="472" y1="70" x2="472" y2="88" stroke="#2563eb" stroke-width="2"/>
+  <text x="472" y="132" text-anchor="middle" class="dim">9</text><line x1="520" y1="70" x2="520" y2="100" stroke="#2563eb" stroke-width="2"/>
+  <text x="520" y="132" text-anchor="middle" class="dim">10</text>
+  <text x="280" y="160" text-anchor="middle" class="label">尺子上 1 大格 = 1 厘米</text>
+  <text x="280" y="185" text-anchor="middle" class="dim">量较短的物体用厘米（铅笔），量较长的用米（教室）</text>
+
+</svg>

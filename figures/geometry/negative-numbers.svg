@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300">
+<rect width="420" height="300" rx="14" fill="#f5f8ff" stroke="#c9d4e8"/>
+<text x="210" y="26" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold" fill="#2c3e50">负数</text>
+
+  <text x="210" y="54" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" fill="#34495e" font-weight="bold">用正负数表示相反意义的量</text>
+  <line x1="60" y1="150" x2="360" y2="150" stroke="#34495e" stroke-width="2"/>
+  <line x1="210" y1="80" x2="210" y2="230" stroke="#34495e" stroke-width="2"/>
+  <circle cx="210" cy="150" r="4" fill="#34495e"/>
+  <text x="210" y="250" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#34495e" font-weight="bold">0（基准）</text>
+  <text x="120" y="130" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" fill="#1565c0" font-weight="bold">−5</text>
+  <text x="120" y="152" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#34495e" >零下5℃</text>
+  <text x="300" y="130" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" fill="#c62828" font-weight="bold">+5</text>
+  <text x="300" y="152" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#34495e" >零上5℃</text>
+  <rect x="40" y="270" width="340" height="24" rx="6" fill="#fffde7"/>
+  <text x="210" y="287" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#34495e" >正数 > 0 > 负数；0 既不是正数也不是负数</text>
+</svg>

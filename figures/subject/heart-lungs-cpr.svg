@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .arrow { stroke: #d97706; stroke-width: 2.5; fill: none; marker-end: url(#arr); }
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d97706"/></marker></defs>
+
+  <text x="20" y="28" class="label">心肺复苏（CPR）基本步骤</text>
+  
+    <rect x="20" y="70" width="200" height="50" rx="8" class="fill"/>
+    <text x="120" y="92" text-anchor="middle" class="label">① 判断意识和呼吸</text>
+    <text x="120" y="112" text-anchor="middle" class="dim" style="font-size:10px">轻拍双肩，大声呼唤</text>
+  
+    <rect x="220" y="70" width="200" height="50" rx="8" class="fill"/>
+    <text x="320" y="92" text-anchor="middle" class="label">② 呼救</text>
+    <text x="320" y="112" text-anchor="middle" class="dim" style="font-size:10px">拨打 120，取来 AED</text>
+  
+    <rect x="400" y="70" width="200" height="50" rx="8" class="fill"/>
+    <text x="500" y="92" text-anchor="middle" class="label">③ 胸外按压</text>
+    <text x="500" y="112" text-anchor="middle" class="dim" style="font-size:10px">两乳头连线中点，按压 30 次</text>
+  
+  <text x="20" y="160" class="dim">④ 人工呼吸：开放气道，吹气 2 次（专业训练后操作）</text>
+  <text x="20" y="185" class="dim">小学生不盲目做心肺复苏，先呼救、找大人，在指导下施救</text>
+
+</svg>

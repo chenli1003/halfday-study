@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="420" height="260">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">图形拼组：用平面图形拼出新图形</text>
+  <rect x="60" y="70" width="120" height="120" class="fill"/>
+  <polygon points="180,70 300,70 180,190" class="accent"/>
+  <polygon points="60,190 180,190 120,250" class="fill"/>
+  <text x="120" y="135" text-anchor="middle" class="label">正方形</text>
+  <text x="230" y="120" text-anchor="middle" class="label">三角形</text>
+  <text x="120" y="225" text-anchor="middle" class="label">三角形</text>
+  <text x="340" y="120" class="dim">两个相同的三角形</text>
+  <text x="340" y="140" class="dim">可以拼成一个正方形，</text>
+  <text x="340" y="160" class="dim">也能拼成长方形、平行四边形</text>
+
+</svg>

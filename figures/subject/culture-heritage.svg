@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 240" width="560" height="240">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">中国文化遗产：长城、故宫、秦始皇陵兵马俑</text>
+  <path d="M40,160 L100,110 L160,140 L220,100 L280,150" class="shape"/>
+  <rect x="90" y="110" width="20" height="50" class="shape"/>
+  <rect x="210" y="100" width="20" height="50" class="shape"/>
+  <text x="160" y="195" text-anchor="middle" class="label">万里长城</text>
+  <rect x="330" y="100" width="120" height="70" class="accent"/>
+  <path d="M330,100 L390,70 L450,100" class="accent"/>
+  <text x="390" y="195" text-anchor="middle" class="label">故宫（紫禁城）</text>
+  <text x="490" y="110" class="dim">文化遗产是中华民族</text>
+  <text x="490" y="130" class="dim">历史的见证，</text>
+  <text x="490" y="150" class="dim">我们要保护好它</text>
+
+</svg>

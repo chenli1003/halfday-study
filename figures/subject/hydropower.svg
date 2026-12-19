@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" width="520" height="240">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">水能：水的机械能发电</text>
+  <path d="M60,60 L60,180 L180,180" class="shape"/>
+  <rect x="60" y="60" width="120" height="20" class="fill"/>
+  <text x="120" y="50" text-anchor="middle" class="dim">大坝</text>
+  <path d="M70,90 Q100,120 70,150" class="dash"/>
+  <circle cx="120" cy="140" r="16" class="accent"/>
+  <text x="120" y="145" text-anchor="middle" class="dim">水轮机</text>
+  <path d="M140,140 L220,140" class="shape"/>
+  <circle cx="250" cy="140" r="20" class="fill"/>
+  <text x="250" y="145" text-anchor="middle" class="label">发电机</text>
+  <path d="M275,140 L340,140" class="shape"/>
+  <text x="400" y="110" class="dim">水位落差产生能量，</text>
+  <text x="400" y="135" class="dim">推动水轮机转动，</text>
+  <text x="400" y="160" class="dim">带动发电机发电。</text>
+  <text x="400" y="185" class="dim">水能是清洁可再生能源</text>
+
+</svg>

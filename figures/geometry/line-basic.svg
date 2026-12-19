@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 180" width="560" height="180">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">线段、直线、射线</text>
+  <line x1="80" y1="80" x2="240" y2="80" class="shape" stroke-width="3"/>
+  <circle cx="80" cy="80" r="4" fill="#d97706"/><circle cx="240" cy="80" r="4" fill="#d97706"/>
+  <text x="160" y="110" text-anchor="middle" class="label">线段：两个端点，可度量</text>
+  <line x1="80" y1="140" x2="500" y2="140" class="shape" stroke-width="3"/>
+  <polygon points="500,140 488,134 488,146" fill="#2563eb"/>
+  <text x="300" y="168" text-anchor="middle" class="label">直线：无端点，无限延伸，不可度量</text>
+  <line x1="80" y1="200" x2="240" y2="200" class="shape" stroke-width="3"/>
+  <circle cx="80" cy="200" r="4" fill="#d97706"/>
+  <polygon points="240,200 228,194 228,206" fill="#2563eb"/>
+  <text x="160" y="228" text-anchor="middle" class="label">射线：一个端点，向一方无限延伸</text>
+
+</svg>

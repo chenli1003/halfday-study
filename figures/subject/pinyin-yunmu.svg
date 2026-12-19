@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" width="640" height="220">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">韵母表（24 个）</text>
+  
+  <rect x="30" y="60" width="42" height="42" rx="6" class="accent"/>
+  <text x="51" y="88" text-anchor="middle" class="label">a</text>
+  <rect x="80" y="60" width="42" height="42" rx="6" class="accent"/>
+  <text x="101" y="88" text-anchor="middle" class="label">o</text>
+  <rect x="130" y="60" width="42" height="42" rx="6" class="accent"/>
+  <text x="151" y="88" text-anchor="middle" class="label">e</text>
+  <rect x="180" y="60" width="42" height="42" rx="6" class="accent"/>
+  <text x="201" y="88" text-anchor="middle" class="label">i</text>
+  <rect x="230" y="60" width="42" height="42" rx="6" class="accent"/>
+  <text x="251" y="88" text-anchor="middle" class="label">u</text>
+  <rect x="280" y="60" width="42" height="42" rx="6" class="accent"/>
+  <text x="301" y="88" text-anchor="middle" class="label">ü</text>
+  <rect x="330" y="60" width="42" height="42" rx="6" class="accent"/>
+  <text x="351" y="88" text-anchor="middle" class="label">ai</text>
+  <rect x="380" y="60" width="42" height="42" rx="6" class="accent"/>
+  <text x="401" y="88" text-anchor="middle" class="label">ei</text>
+  <rect x="430" y="60" width="42" height="42" rx="6" class="accent"/>
+  <text x="451" y="88" text-anchor="middle" class="label">ui</text>
+  <rect x="480" y="60" width="42" height="42" rx="6" class="accent"/>
+  <text x="501" y="88" text-anchor="middle" class="label">ao</text>
+  <rect x="530" y="60" width="42" height="42" rx="6" class="accent"/>
+  <text x="551" y="88" text-anchor="middle" class="label">ou</text>
+  <rect x="580" y="60" width="42" height="42" rx="6" class="accent"/>
+  <text x="601" y="88" text-anchor="middle" class="label">iu</text>
+  <rect x="30" y="130" width="42" height="42" rx="6" class="accent"/>
+  <text x="51" y="158" text-anchor="middle" class="label">ie</text>
+  <rect x="80" y="130" width="42" height="42" rx="6" class="accent"/>
+  <text x="101" y="158" text-anchor="middle" class="label">üe</text>
+  <rect x="130" y="130" width="42" height="42" rx="6" class="accent"/>
+  <text x="151" y="158" text-anchor="middle" class="label">er</text>
+  <rect x="180" y="130" width="42" height="42" rx="6" class="accent"/>
+  <text x="201" y="158" text-anchor="middle" class="label">an</text>
+  <rect x="230" y="130" width="42" height="42" rx="6" class="accent"/>
+  <text x="251" y="158" text-anchor="middle" class="label">en</text>
+  <rect x="280" y="130" width="42" height="42" rx="6" class="accent"/>
+  <text x="301" y="158" text-anchor="middle" class="label">in</text>
+  <rect x="330" y="130" width="42" height="42" rx="6" class="accent"/>
+  <text x="351" y="158" text-anchor="middle" class="label">un</text>
+  <rect x="380" y="130" width="42" height="42" rx="6" class="accent"/>
+  <text x="401" y="158" text-anchor="middle" class="label">ün</text>
+  <rect x="430" y="130" width="42" height="42" rx="6" class="accent"/>
+  <text x="451" y="158" text-anchor="middle" class="label">ang</text>
+  <rect x="480" y="130" width="42" height="42" rx="6" class="accent"/>
+  <text x="501" y="158" text-anchor="middle" class="label">eng</text>
+  <rect x="530" y="130" width="42" height="42" rx="6" class="accent"/>
+  <text x="551" y="158" text-anchor="middle" class="label">ing</text>
+  <rect x="580" y="130" width="42" height="42" rx="6" class="accent"/>
+  <text x="601" y="158" text-anchor="middle" class="label">ong</text>
+  <text x="320" y="210" text-anchor="middle" class="dim">韵母是音节中声母后面的部分，发音时气流不受阻</text>
+
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 220" width="480" height="220">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">排队守序：排队是公共生活的基本规则</text>
+  <circle cx="80" cy="110" r="22" class="accent"/>
+  <rect x="70" y="135" width="20" height="45" class="accent"/><circle cx="160" cy="110" r="22" class="fill"/>
+  <rect x="150" y="135" width="20" height="45" class="fill"/><circle cx="240" cy="110" r="22" class="fill"/>
+  <rect x="230" y="135" width="20" height="45" class="fill"/><circle cx="320" cy="110" r="22" class="fill"/>
+  <rect x="310" y="135" width="20" height="45" class="fill"/><circle cx="400" cy="110" r="22" class="fill"/>
+  <rect x="390" y="135" width="20" height="45" class="fill"/>
+  <text x="80" y="205" text-anchor="middle" class="dim">先来的先排</text>
+  <text x="240" y="205" text-anchor="middle" class="dim">一个跟着一个</text>
+  <text x="400" y="205" text-anchor="middle" class="dim">不插队、不推挤</text>
+
+</svg>

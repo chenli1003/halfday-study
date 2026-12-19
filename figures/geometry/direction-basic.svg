@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" width="360" height="320">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">辨认方向：上北下南，左西右东</text>
+  <circle cx="180" cy="180" r="90" class="shape"/>
+  <line x1="180" y1="70" x2="180" y2="290" class="dash"/>
+  <line x1="70" y1="180" x2="290" y2="180" class="dash"/>
+  <polygon points="180,60 172,84 188,84" fill="#dc2626"/>
+  <text x="180" y="52" text-anchor="middle" class="label" fill="#dc2626">北 N</text>
+  <text x="180" y="312" text-anchor="middle" class="label">南 S</text>
+  <text x="46" y="185" text-anchor="middle" class="label">西 W</text>
+  <text x="314" y="185" text-anchor="middle" class="label">东 E</text>
+  <text x="180" y="186" text-anchor="middle" class="dim">面向北，</text>
+  <text x="180" y="202" text-anchor="middle" class="dim">右面是东</text>
+
+</svg>

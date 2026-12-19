@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" width="480" height="240">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">空气也有质量</text>
+  <rect x="120" y="70" width="100" height="120" rx="10" class="fill"/>
+  <text x="170" y="120" text-anchor="middle" class="label">气球</text>
+  <text x="170" y="150" text-anchor="middle" class="dim">里面充满空气</text>
+  <line x1="170" y1="190" x2="170" y2="210" class="dash"/>
+  <text x="170" y="230" text-anchor="middle" class="dim">用精密天平称量</text>
+  <text x="300" y="110" class="dim">空气虽然看不见摸不着，</text>
+  <text x="300" y="135" class="dim">但它也有质量，</text>
+  <text x="300" y="160" class="dim">一筒空气也有几十克重。</text>
+
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" width="640" height="220">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">声母表（23 个）</text>
+  
+  <rect x="30" y="60" width="42" height="42" rx="6" class="fill"/>
+  <text x="51" y="88" text-anchor="middle" class="label">b</text>
+  <rect x="80" y="60" width="42" height="42" rx="6" class="fill"/>
+  <text x="101" y="88" text-anchor="middle" class="label">p</text>
+  <rect x="130" y="60" width="42" height="42" rx="6" class="fill"/>
+  <text x="151" y="88" text-anchor="middle" class="label">m</text>
+  <rect x="180" y="60" width="42" height="42" rx="6" class="fill"/>
+  <text x="201" y="88" text-anchor="middle" class="label">f</text>
+  <rect x="230" y="60" width="42" height="42" rx="6" class="fill"/>
+  <text x="251" y="88" text-anchor="middle" class="label">d</text>
+  <rect x="280" y="60" width="42" height="42" rx="6" class="fill"/>
+  <text x="301" y="88" text-anchor="middle" class="label">t</text>
+  <rect x="330" y="60" width="42" height="42" rx="6" class="fill"/>
+  <text x="351" y="88" text-anchor="middle" class="label">n</text>
+  <rect x="380" y="60" width="42" height="42" rx="6" class="fill"/>
+  <text x="401" y="88" text-anchor="middle" class="label">l</text>
+  <rect x="430" y="60" width="42" height="42" rx="6" class="fill"/>
+  <text x="451" y="88" text-anchor="middle" class="label">g</text>
+  <rect x="480" y="60" width="42" height="42" rx="6" class="fill"/>
+  <text x="501" y="88" text-anchor="middle" class="label">k</text>
+  <rect x="530" y="60" width="42" height="42" rx="6" class="fill"/>
+  <text x="551" y="88" text-anchor="middle" class="label">h</text>
+  <rect x="580" y="60" width="42" height="42" rx="6" class="fill"/>
+  <text x="601" y="88" text-anchor="middle" class="label">j</text>
+  <rect x="30" y="130" width="42" height="42" rx="6" class="fill"/>
+  <text x="51" y="158" text-anchor="middle" class="label">q</text>
+  <rect x="80" y="130" width="42" height="42" rx="6" class="fill"/>
+  <text x="101" y="158" text-anchor="middle" class="label">x</text>
+  <rect x="130" y="130" width="42" height="42" rx="6" class="fill"/>
+  <text x="151" y="158" text-anchor="middle" class="label">zh</text>
+  <rect x="180" y="130" width="42" height="42" rx="6" class="fill"/>
+  <text x="201" y="158" text-anchor="middle" class="label">ch</text>
+  <rect x="230" y="130" width="42" height="42" rx="6" class="fill"/>
+  <text x="251" y="158" text-anchor="middle" class="label">sh</text>
+  <rect x="280" y="130" width="42" height="42" rx="6" class="fill"/>
+  <text x="301" y="158" text-anchor="middle" class="label">r</text>
+  <rect x="330" y="130" width="42" height="42" rx="6" class="fill"/>
+  <text x="351" y="158" text-anchor="middle" class="label">z</text>
+  <rect x="380" y="130" width="42" height="42" rx="6" class="fill"/>
+  <text x="401" y="158" text-anchor="middle" class="label">c</text>
+  <rect x="430" y="130" width="42" height="42" rx="6" class="fill"/>
+  <text x="451" y="158" text-anchor="middle" class="label">s</text>
+  <rect x="480" y="130" width="42" height="42" rx="6" class="fill"/>
+  <text x="501" y="158" text-anchor="middle" class="label">y</text>
+  <rect x="530" y="130" width="42" height="42" rx="6" class="fill"/>
+  <text x="551" y="158" text-anchor="middle" class="label">w</text>
+  <text x="320" y="210" text-anchor="middle" class="dim">声母是音节的开头部分，发音时气流受阻</text>
+
+</svg>

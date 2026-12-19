@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" width="560" height="200">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .arrow { stroke: #d97706; stroke-width: 2.5; fill: none; marker-end: url(#arr); }
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d97706"/></marker></defs>
+
+  <text x="20" y="28" class="label">影子的形成</text>
+  <circle cx="100" cy="80" r="26" fill="#f59e0b"/>
+  <text x="100" y="85" text-anchor="middle" class="dim">光源</text>
+  <path d="M100,110 L100,150" class="arrow"/>
+  <rect x="170" y="120" width="40" height="60" class="fill"/>
+  <text x="190" y="195" text-anchor="middle" class="dim">物体</text>
+  <path d="M120,100 L168,125" class="dash"/>
+  <path d="M212,125 L280,170" class="dash"/>
+  <path d="M220,180 L320,180" class="shape"/>
+  <text x="270" y="172" text-anchor="middle" class="dim">影子</text>
+  <text x="360" y="90" class="label">影子产生的条件：</text>
+  <text x="360" y="115" class="dim">① 光源 ② 挡光的物体 ③ 屏</text>
+  <text x="360" y="150" class="dim">影子方向与光源方向相反；</text>
+  <text x="360" y="175" class="dim">光源位置变化，影子方向长度随之变化</text>
+
+</svg>

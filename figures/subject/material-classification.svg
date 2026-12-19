@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .arrow { stroke: #d97706; stroke-width: 2.5; fill: none; marker-end: url(#arr); }
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d97706"/></marker></defs>
+
+  <text x="20" y="28" class="label">常见材料分类</text>
+  
+    <rect x="20" y="70" width="180" height="44" rx="8" class="fill"/>
+    <text x="110" y="97" text-anchor="middle" class="label">金属</text>
+    <text x="110" y="145" text-anchor="middle" class="dim">铜、铁、铝：有金属光泽、导电导热</text>
+  
+    <rect x="230" y="70" width="180" height="44" rx="8" class="fill"/>
+    <text x="320" y="97" text-anchor="middle" class="label">塑料</text>
+    <text x="320" y="145" text-anchor="middle" class="dim">轻、绝缘、易加工，但难降解</text>
+  
+    <rect x="440" y="70" width="180" height="44" rx="8" class="fill"/>
+    <text x="530" y="97" text-anchor="middle" class="label">陶瓷</text>
+    <text x="530" y="145" text-anchor="middle" class="dim">硬脆、耐高温，如碗、砖</text>
+  
+  <text x="20" y="185" class="dim">材料的选择与其性质（硬度、透明度、导电性、导热性、沉浮性）有关</text>
+
+</svg>

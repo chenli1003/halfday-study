@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">三角形三边关系：任意两边之和大于第三边</text>
+  <polygon points="80,160 240,160 200,60" class="fill"/>
+  <text x="160" y="180" text-anchor="middle" class="dim">a</text>
+  <text x="235" y="105" class="dim">b</text>
+  <text x="120" y="100" class="dim">c</text>
+  <text x="300" y="90" class="label">a + b &gt; c</text>
+  <text x="300" y="115" class="label">a + c &gt; b</text>
+  <text x="300" y="140" class="label">b + c &gt; a</text>
+
+</svg>

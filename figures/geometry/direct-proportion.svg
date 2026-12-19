@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300">
+<rect width="420" height="300" rx="14" fill="#f5f8ff" stroke="#c9d4e8"/>
+<text x="210" y="26" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold" fill="#2c3e50">正比例图像</text>
+
+  <text x="210" y="52" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" fill="#34495e" font-weight="bold">速度一定时，路程与时间成正比例</text>
+  <line x1="60" y1="220" x2="380" y2="220" stroke="#34495e" stroke-width="1.5"/>
+  <line x1="60" y1="220" x2="60" y2="70" stroke="#34495e" stroke-width="1.5"/>
+  <text x="380" y="238" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#34495e" >时间/h</text>
+  <text x="48" y="70" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#34495e" >路程/km</text>
+  <line x1="60" y1="220" x2="340" y2="90" stroke="#1565c0" stroke-width="2.5"/>
+  <circle cx="153" cy="177" r="4" fill="#1565c0"/>
+  <circle cx="247" cy="133" r="4" fill="#1565c0"/>
+  <circle cx="340" cy="90" r="4" fill="#1565c0"/>
+  <text x="153" y="197" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" fill="#34495e" >(1h, 60km)</text>
+  <text x="247" y="153" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" fill="#34495e" >(2h, 120km)</text>
+  <text x="340" y="110" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="10" fill="#34495e" >(3h, 180km)</text>
+  <rect x="60" y="250" width="320" height="36" rx="6" fill="#e8f5e9"/>
+  <text x="210" y="273" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#2e7d32" >比值（速度）固定：60÷1 = 120÷2 = 180÷3 = 60</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 240" width="560" height="240">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">间架结构：独体、左右、上下、包围</text>
+  <rect x="50" y="60" width="90" height="80" class="fill"/>
+  <text x="95" y="110" text-anchor="middle" class="label">独体</text>
+  <text x="95" y="165" text-anchor="middle" class="dim">人、山、水</text>
+  <rect x="190" y="60" width="90" height="80" class="fill"/>
+  <line x1="235" y1="60" x2="235" y2="140" class="dash"/>
+  <text x="235" y="165" text-anchor="middle" class="dim">左右：林、明</text>
+  <rect x="330" y="60" width="90" height="80" class="fill"/>
+  <line x1="330" y1="100" x2="420" y2="100" class="dash"/>
+  <text x="375" y="165" text-anchor="middle" class="dim">上下：二、思</text>
+  <rect x="470" y="60" width="90" height="80" class="fill"/>
+  <path d="M470,60 L560,60 L560,140 L470,140 Z M490,80 L540,80 L540,120 L490,120 Z" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <text x="515" y="165" text-anchor="middle" class="dim">包围：国、回</text>
+
+</svg>

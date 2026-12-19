@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .arrow { stroke: #d97706; stroke-width: 2.5; fill: none; marker-end: url(#arr); }
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d97706"/></marker></defs>
+
+  <text x="20" y="28" class="label">生物结构与功能相适应</text>
+  
+    <rect x="30" y="70" width="180" height="40" rx="8" class="fill"/>
+    <text x="120" y="95" text-anchor="middle" class="label">仙人掌叶变成刺</text>
+    <path d="M120,112 L120,140" class="arrow"/>
+    <rect x="30" y="142" width="180" height="36" rx="8" class="accent"/>
+    <text x="120" y="165" text-anchor="middle" class="dim">减少水分蒸发</text>
+  
+    <rect x="230" y="70" width="180" height="40" rx="8" class="fill"/>
+    <text x="320" y="95" text-anchor="middle" class="label">鱼用鳃呼吸</text>
+    <path d="M320,112 L320,140" class="arrow"/>
+    <rect x="230" y="142" width="180" height="36" rx="8" class="accent"/>
+    <text x="320" y="165" text-anchor="middle" class="dim">适应水中生活</text>
+  
+    <rect x="430" y="70" width="180" height="40" rx="8" class="fill"/>
+    <text x="520" y="95" text-anchor="middle" class="label">鸟骨骼中空</text>
+    <path d="M520,112 L520,140" class="arrow"/>
+    <rect x="430" y="142" width="180" height="36" rx="8" class="accent"/>
+    <text x="520" y="165" text-anchor="middle" class="dim">减轻体重利于飞行</text>
+  
+
+</svg>

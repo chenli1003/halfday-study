@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 240" width="560" height="240">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">端午节：赛龙舟、吃粽子、挂艾草</text>
+  <path d="M60,150 Q120,110 180,150 Q240,190 300,150" class="shape"/>
+  <path d="M80,150 L110,130 L110,170 Z" class="accent"/>
+  <text x="180" y="200" text-anchor="middle" class="label">赛龙舟</text>
+  <polygon points="360,110 400,110 420,150 380,190 340,150" class="green"/>
+  <text x="380" y="155" text-anchor="middle" class="label">粽子</text>
+  <text x="380" y="215" text-anchor="middle" class="dim">用箬叶包裹糯米</text>
+  <text x="460" y="110" class="dim">端午节纪念爱国诗人屈原，</text>
+  <text x="460" y="130" class="dim">已有 2000 多年历史，</text>
+  <text x="460" y="150" class="dim">是联合国教科文组织认可的传统节日</text>
+
+</svg>

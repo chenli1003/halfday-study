@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">动物的发育：完全变态 vs 不完全变态</text>
+  <text x="90" y="70" text-anchor="middle" class="label">蝴蝶（完全变态）</text>
+  
+  <circle cx="80" cy="120" r="26" class="fill"/>
+  <text x="80" y="126" text-anchor="middle" class="dim">卵</text>
+  <path d="M110,120 L145,120" stroke="#2563eb" stroke-width="2" marker-end="url(#a)"/>
+  <circle cx="210" cy="120" r="26" class="fill"/>
+  <text x="210" y="126" text-anchor="middle" class="dim">幼虫</text>
+  <path d="M240,120 L275,120" stroke="#2563eb" stroke-width="2" marker-end="url(#a)"/>
+  <circle cx="340" cy="120" r="26" class="fill"/>
+  <text x="340" y="126" text-anchor="middle" class="dim">蛹</text>
+  <path d="M370,120 L405,120" stroke="#2563eb" stroke-width="2" marker-end="url(#a)"/>
+  <circle cx="470" cy="120" r="26" class="fill"/>
+  <text x="470" y="126" text-anchor="middle" class="dim">成虫</text>
+  
+  <text x="90" y="200" text-anchor="middle" class="dim">经过卵→幼虫→蛹→成虫四个时期</text>
+  <text x="480" y="70" text-anchor="middle" class="label">蝗虫（不完全变态）</text>
+  
+  <circle cx="420" cy="120" r="26" class="accent"/>
+  <text x="420" y="126" text-anchor="middle" class="dim">卵</text>
+  <path d="M450,120 L485,120" stroke="#d97706" stroke-width="2"/>
+  <circle cx="530" cy="120" r="26" class="accent"/>
+  <text x="530" y="126" text-anchor="middle" class="dim">若虫</text>
+  <path d="M560,120 L595,120" stroke="#d97706" stroke-width="2"/>
+  <circle cx="640" cy="120" r="26" class="accent"/>
+  <text x="640" y="126" text-anchor="middle" class="dim">成虫</text>
+  
+  <text x="480" y="200" text-anchor="middle" class="dim">经过卵→若虫→成虫三个时期</text>
+
+</svg>

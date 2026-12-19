@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220" width="520" height="220">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">拒绝校园欺凌：不做施暴者、不做旁观者</text>
+  <circle cx="110" cy="105" r="24" class="red"/>
+  <text x="110" y="111" text-anchor="middle" class="label">欺凌者</text>
+  <circle cx="260" cy="105" r="24" class="fill"/>
+  <text x="260" y="111" text-anchor="middle" class="label">被欺凌者</text>
+  <circle cx="410" cy="105" r="24" class="accent"/>
+  <text x="410" y="111" text-anchor="middle" class="label">旁观者</text>
+  <text x="110" y="160" text-anchor="middle" class="dim">打骂、起绰号、孤立</text>
+  <text x="260" y="160" text-anchor="middle" class="dim">要勇敢说出来</text>
+  <text x="410" y="160" text-anchor="middle" class="dim">要报告老师家长</text>
+  <text x="260" y="200" text-anchor="middle" class="dim">遇到欺凌及时告诉老师或家长，这不是「打小报告」</text>
+
+</svg>

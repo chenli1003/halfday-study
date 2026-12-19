@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" width="480" height="260">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">利用太阳辨认方向</text>
+  <circle cx="380" cy="70" r="26" fill="#fbbf24" stroke="#d97706" stroke-width="2.5"/>
+  <text x="380" y="76" text-anchor="middle" class="label">太阳</text>
+  <circle cx="120" cy="200" r="16" class="fill"/>
+  <text x="120" y="205" text-anchor="middle" class="dim">我</text>
+  <path d="M135,190 Q250,120 360,85" class="dash"/>
+  <text x="240" y="120" text-anchor="middle" class="dim">太阳东升西落</text>
+  <text x="120" y="240" text-anchor="middle" class="dim">早晨太阳在东方，</text>
+  <text x="120" y="258" text-anchor="middle" class="dim">面向太阳，前面是东，后面是西</text>
+
+</svg>

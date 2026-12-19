@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .arrow { stroke: #d97706; stroke-width: 2.5; fill: none; marker-end: url(#arr); }
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d97706"/></marker></defs>
+
+  <text x="20" y="28" class="label">火山喷发与地震</text>
+  <polygon points="80,180 180,180 150,90 110,90" class="fill"/>
+  <path d="M120,90 Q130,60 140,90" class="red"/>
+  <path d="M130,60 L130,40" class="dash"/>
+  <text x="130" y="200" text-anchor="middle" class="dim">火山：岩浆沿地壳薄弱处喷出</text>
+  <path d="M320,120 L340,120 M330,110 L330,130" class="red"/>
+  <path d="M300,140 Q330,120 360,140 Q390,160 420,140" class="red"/>
+  <text x="360" y="180" text-anchor="middle" class="dim">地震：岩层断裂、错动释放能量</text>
+  <text x="20" y="30" class="label"></text>
+  <text x="440" y="120" class="dim">避险：伏地、遮挡、手抓牢；</text>
+  <text x="440" y="145" class="dim">不乘电梯、走安全通道</text>
+
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .arrow { stroke: #d97706; stroke-width: 2.5; fill: none; marker-end: url(#arr); }
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d97706"/></marker></defs>
+
+  <text x="20" y="28" class="label">可再生资源与不可再生资源</text>
+  <rect x="60" y="70" width="230" height="60" rx="8" class="green"/>
+  <text x="175" y="95" text-anchor="middle" class="label">可再生资源</text>
+  <text x="175" y="118" text-anchor="middle" class="dim">太阳能、风能、水能、生物——可循环再生</text>
+  <rect x="350" y="70" width="230" height="60" rx="8" class="red"/>
+  <text x="465" y="95" text-anchor="middle" class="label">不可再生资源</text>
+  <text x="465" y="118" text-anchor="middle" class="dim">煤、石油、天然气、矿产——用一点少一点</text>
+  <text x="20" y="165" class="dim">节约能源、开发新能源是实现可持续发展的必由之路</text>
+
+</svg>

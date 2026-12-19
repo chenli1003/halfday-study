@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" width="640" height="220">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .arrow { stroke: #d97706; stroke-width: 2.5; fill: none; marker-end: url(#arr); }
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d97706"/></marker></defs>
+
+  <text x="20" y="28" class="label">垃圾分类（四类）</text>
+  
+    <rect x="40" y="70" width="120" height="70" rx="8" fill="#2563eb" opacity="0.85"/>
+    <text x="100" y="100" text-anchor="middle" class="label" fill="#fff">可回收物</text>
+    <text x="100" y="165" text-anchor="middle" class="dim">废纸、塑料瓶、金属、玻璃</text>
+  
+    <rect x="200" y="70" width="120" height="70" rx="8" fill="#dc2626" opacity="0.85"/>
+    <text x="260" y="100" text-anchor="middle" class="label" fill="#fff">有害垃圾</text>
+    <text x="260" y="165" text-anchor="middle" class="dim">废电池、废灯管、过期药品</text>
+  
+    <rect x="360" y="70" width="120" height="70" rx="8" fill="#16a34a" opacity="0.85"/>
+    <text x="420" y="100" text-anchor="middle" class="label" fill="#fff">厨余垃圾</text>
+    <text x="420" y="165" text-anchor="middle" class="dim">剩菜、果皮、蛋壳</text>
+  
+    <rect x="520" y="70" width="120" height="70" rx="8" fill="#64748b" opacity="0.85"/>
+    <text x="580" y="100" text-anchor="middle" class="label" fill="#fff">其他垃圾</text>
+    <text x="580" y="165" text-anchor="middle" class="dim">污损纸张、烟头、陶瓷</text>
+  
+  <text x="20" y="205" class="dim">分类回收：减少污染、变废为宝、节约资源</text>
+
+</svg>

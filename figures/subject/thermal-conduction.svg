@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220" width="520" height="220">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">材料的导热性：金属导热快，木头塑料导热慢</text>
+  <rect x="60" y="70" width="180" height="26" class="fill"/>
+  <text x="150" y="88" text-anchor="middle" class="dim">金属勺</text>
+  <circle cx="250" cy="83" r="6" fill="#dc2626"/>
+  <text x="300" y="88" class="dim">热传导快</text>
+  <rect x="60" y="120" width="180" height="26" class="accent"/>
+  <text x="150" y="138" text-anchor="middle" class="dim">木勺</text>
+  <circle cx="250" cy="133" r="6" fill="#dc2626" opacity="0.4"/>
+  <text x="300" y="138" class="dim">热传导慢</text>
+  <text x="260" y="190" text-anchor="middle" class="dim">所以用金属锅做饭，用木头或塑料做锅柄防烫</text>
+
+</svg>

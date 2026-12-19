@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" width="520" height="260">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">地球表面：七分海洋，三分陆地</text>
+  <circle cx="150" cy="140" r="85" class="fill"/>
+  <path d="M100,90 Q140,70 180,95 Q200,120 170,150 Q130,170 100,140 Q85,115 100,90 Z" class="green"/>
+  <path d="M180,160 Q210,150 220,180 Q200,200 180,190 Z" class="green"/>
+  <text x="150" y="250" text-anchor="middle" class="dim">蓝色是海洋（71%），绿色是陆地（29%）</text>
+  <text x="320" y="110" class="dim">四大洋：太平洋、大西洋、</text>
+  <text x="320" y="135" class="dim">印度洋、北冰洋</text>
+  <text x="320" y="160" class="dim">七个大洲：亚洲、非洲、</text>
+  <text x="320" y="185" class="dim">北美洲、南美洲、南极洲、</text>
+  <text x="320" y="210" class="dim">欧洲、大洋洲</text>
+
+</svg>

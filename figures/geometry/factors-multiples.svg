@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300">
+<rect width="420" height="300" rx="14" fill="#f5f8ff" stroke="#c9d4e8"/>
+<text x="210" y="26" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold" fill="#2c3e50">倍数与因数</text>
+
+  <text x="210" y="56" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" fill="#34495e" font-weight="bold">12 的因数与倍数</text>
+  <rect x="30" y="70" width="170" height="100" rx="8" fill="#e8f5e9" stroke="#a5d6a7"/>
+  <text x="115" y="92" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" fill="#2e7d32" font-weight="bold">因数（能整除12）</text>
+  <text x="115" y="118" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" fill="#34495e" font-weight="bold">1, 2, 3, 4, 6, 12</text>
+  <text x="115" y="146" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#34495e" >共 6 个 · 最小1 最大本身</text>
+  <rect x="220" y="70" width="170" height="100" rx="8" fill="#e3f2fd" stroke="#90caf9"/>
+  <text x="305" y="92" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" fill="#1565c0" font-weight="bold">倍数（12×几）</text>
+  <text x="305" y="118" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" fill="#34495e" font-weight="bold">12, 24, 36, 48 …</text>
+  <text x="305" y="146" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#34495e" >无限个 · 最小是它本身</text>
+  <rect x="30" y="190" width="360" height="70" rx="8" fill="#fffde7" stroke="#fff176"/>
+  <text x="210" y="212" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#34495e" >2的倍数：个位是 0,2,4,6,8</text>
+  <text x="210" y="232" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#34495e" >5的倍数：个位是 0 或 5</text>
+  <text x="210" y="252" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#34495e" >3的倍数：各位数字之和是 3 的倍数</text>
+</svg>

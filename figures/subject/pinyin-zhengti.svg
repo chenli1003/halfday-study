@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 180" width="560" height="180">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">整体认读音节（16 个）：不用拼，直接认</text>
+  
+  <rect x="30" y="60" width="56" height="40" rx="6" class="green"/>
+  <text x="58" y="86" text-anchor="middle" class="label">zhi</text>
+  <rect x="96" y="60" width="56" height="40" rx="6" class="green"/>
+  <text x="124" y="86" text-anchor="middle" class="label">chi</text>
+  <rect x="162" y="60" width="56" height="40" rx="6" class="green"/>
+  <text x="190" y="86" text-anchor="middle" class="label">shi</text>
+  <rect x="228" y="60" width="56" height="40" rx="6" class="green"/>
+  <text x="256" y="86" text-anchor="middle" class="label">ri</text>
+  <rect x="294" y="60" width="56" height="40" rx="6" class="green"/>
+  <text x="322" y="86" text-anchor="middle" class="label">zi</text>
+  <rect x="360" y="60" width="56" height="40" rx="6" class="green"/>
+  <text x="388" y="86" text-anchor="middle" class="label">ci</text>
+  <rect x="426" y="60" width="56" height="40" rx="6" class="green"/>
+  <text x="454" y="86" text-anchor="middle" class="label">si</text>
+  <rect x="492" y="60" width="56" height="40" rx="6" class="green"/>
+  <text x="520" y="86" text-anchor="middle" class="label">yi</text>
+  <rect x="30" y="126" width="56" height="40" rx="6" class="green"/>
+  <text x="58" y="152" text-anchor="middle" class="label">wu</text>
+  <rect x="96" y="126" width="56" height="40" rx="6" class="green"/>
+  <text x="124" y="152" text-anchor="middle" class="label">yu</text>
+  <rect x="162" y="126" width="56" height="40" rx="6" class="green"/>
+  <text x="190" y="152" text-anchor="middle" class="label">ye</text>
+  <rect x="228" y="126" width="56" height="40" rx="6" class="green"/>
+  <text x="256" y="152" text-anchor="middle" class="label">yue</text>
+  <rect x="294" y="126" width="56" height="40" rx="6" class="green"/>
+  <text x="322" y="152" text-anchor="middle" class="label">yuan</text>
+  <rect x="360" y="126" width="56" height="40" rx="6" class="green"/>
+  <text x="388" y="152" text-anchor="middle" class="label">yin</text>
+  <rect x="426" y="126" width="56" height="40" rx="6" class="green"/>
+  <text x="454" y="152" text-anchor="middle" class="label">yun</text>
+  <rect x="492" y="126" width="56" height="40" rx="6" class="green"/>
+  <text x="520" y="152" text-anchor="middle" class="label">ying</text>
+
+</svg>

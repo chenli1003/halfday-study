@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" width="640" height="220">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">平行四边形、三角形、梯形的面积</text>
+  <polygon points="60,150 180,150 220,80 100,80" class="fill"/>
+  <line x1="100" y1="80" x2="100" y2="150" class="dash"/>
+  <text x="120" y="170" class="dim">底 a</text>
+  <text x="70" y="115" class="dim">高 h</text>
+  <text x="120" y="195" text-anchor="middle" class="label">S = a×h</text>
+  <polygon points="280,150 400,150 340,80" class="fill"/>
+  <line x1="340" y1="80" x2="340" y2="150" class="dash"/>
+  <text x="330" y="170" class="dim">底 a</text>
+  <text x="345" y="120" class="dim">高 h</text>
+  <text x="340" y="195" text-anchor="middle" class="label">S = a×h÷2</text>
+  <polygon points="460,150 600,150 560,80 500,80" class="fill"/>
+  <line x1="500" y1="80" x2="500" y2="150" class="dash"/>
+  <text x="520" y="170" class="dim">上底 a</text>
+  <text x="570" y="170" class="dim">下底 b</text>
+  <text x="470" y="115" class="dim">高 h</text>
+  <text x="530" y="195" text-anchor="middle" class="label">S = (a+b)×h÷2</text>
+
+</svg>

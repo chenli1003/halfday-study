@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" width="420" height="240">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">国旗与国徽：国家的象征</text>
+  <line x1="70" y1="60" x2="70" y2="200" stroke="#64748b" stroke-width="4"/>
+  <rect x="70" y="60" width="150" height="100" fill="#dc2626"/>
+  <polygon points="100,78 105,93 121,93 108,103 113,118 100,109 87,118 92,103 79,93 95,93" fill="#fbbf24"/>
+  <text x="145" y="190" text-anchor="middle" class="label">国旗：五星红旗</text>
+  <circle cx="310" cy="110" r="45" class="red"/>
+  <polygon points="310,80 315,95 331,95 318,105 323,120 310,111 297,120 302,105 289,95 305,95" fill="#fbbf24"/>
+  <text x="310" y="185" text-anchor="middle" class="label">国徽：五星 + 天安门</text>
+  <text x="210" y="225" text-anchor="middle" class="dim">升国旗时要肃立、行注目礼</text>
+
+</svg>

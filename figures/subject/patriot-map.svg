@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" width="520" height="300">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">中国地图：认识我们的国家</text>
+  <path d="M120,60 Q200,40 280,70 Q360,90 400,150 Q420,210 380,250 Q320,280 240,270 Q160,260 110,210 Q80,150 120,60 Z" class="fill"/>
+  <circle cx="300" cy="150" r="6" fill="#dc2626"/>
+  <text x="315" y="155" class="label">北京（首都）</text>
+  <text x="240" y="200" text-anchor="middle" class="dim">中华人民共和国</text>
+  <text x="240" y="222" text-anchor="middle" class="dim">陆地面积约 960 万平方千米</text>
+  <text x="440" y="120" class="dim">我国共有 34 个省级行政区，</text>
+  <text x="440" y="145" class="dim">56 个民族组成中华民族共同体</text>
+
+</svg>

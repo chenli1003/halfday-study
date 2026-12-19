@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" width="560" height="200">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .arrow { stroke: #d97706; stroke-width: 2.5; fill: none; marker-end: url(#arr); }
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d97706"/></marker></defs>
+
+  <text x="20" y="28" class="label">汉字基本笔画</text>
+  
+    <text x="80" y="105" text-anchor="middle" style="font-size:40px" fill="#2563eb">一</text>
+    <text x="80" y="155" text-anchor="middle" class="dim">横</text>
+  
+    <text x="170" y="105" text-anchor="middle" style="font-size:40px" fill="#2563eb">丨</text>
+    <text x="170" y="155" text-anchor="middle" class="dim">竖</text>
+  
+    <text x="260" y="105" text-anchor="middle" style="font-size:40px" fill="#2563eb">丿</text>
+    <text x="260" y="155" text-anchor="middle" class="dim">撇</text>
+  
+    <text x="350" y="105" text-anchor="middle" style="font-size:40px" fill="#2563eb">㇏</text>
+    <text x="350" y="155" text-anchor="middle" class="dim">捺</text>
+  
+    <text x="440" y="105" text-anchor="middle" style="font-size:40px" fill="#2563eb">丶</text>
+    <text x="440" y="155" text-anchor="middle" class="dim">点</text>
+  
+    <text x="530" y="105" text-anchor="middle" style="font-size:40px" fill="#2563eb">𠃍</text>
+    <text x="530" y="155" text-anchor="middle" class="dim">折</text>
+  
+  <text x="20" y="185" class="dim">笔画是构成汉字的最小单位，基本笔画有横、竖、撇、捺、点、折等</text>
+
+</svg>

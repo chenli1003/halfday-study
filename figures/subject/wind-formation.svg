@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .arrow { stroke: #d97706; stroke-width: 2.5; fill: none; marker-end: url(#arr); }
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d97706"/></marker></defs>
+
+  <text x="20" y="28" class="label">风的形成：空气的水平运动</text>
+  <rect x="60" y="80" width="120" height="90" rx="8" class="red"/>
+  <text x="120" y="120" text-anchor="middle" class="label">受热</text>
+  <text x="120" y="145" text-anchor="middle" class="dim">空气上升</text>
+  <path d="M120,75 L120,45" class="arrow"/>
+  <text x="135" y="55" class="dim">热空气上升</text>
+  <path d="M130,45 L250,45" class="arrow"/>
+  <rect x="260" y="80" width="120" height="90" rx="8" class="fill"/>
+  <text x="320" y="120" text-anchor="middle" class="label">遇冷</text>
+  <text x="320" y="145" text-anchor="middle" class="dim">空气下沉</text>
+  <path d="M320,175 L320,200" class="arrow"/>
+  <path d="M310,200 L140,200 L140,175" class="arrow"/>
+  <text x="225" y="215" text-anchor="middle" class="dim">冷空气流回补充 → 形成风</text>
+  <text x="20" y="30" class="label"></text>
+
+</svg>

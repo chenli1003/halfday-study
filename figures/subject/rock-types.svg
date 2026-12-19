@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 240" width="560" height="240">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">三大类岩石：岩浆岩、沉积岩、变质岩</text>
+  <rect x="50" y="70" width="140" height="90" class="red"/>
+  <text x="120" y="100" text-anchor="middle" class="label">岩浆岩</text>
+  <text x="120" y="130" text-anchor="middle" class="dim">岩浆冷却形成</text>
+  <text x="120" y="150" text-anchor="middle" class="dim">如：花岗岩</text>
+  <rect x="210" y="70" width="140" height="90" class="accent"/>
+  <text x="280" y="100" text-anchor="middle" class="label">沉积岩</text>
+  <text x="280" y="130" text-anchor="middle" class="dim">碎屑沉积压实形成</text>
+  <text x="280" y="150" text-anchor="middle" class="dim">如：砂岩、页岩、石灰岩</text>
+  <rect x="370" y="70" width="140" height="90" class="fill"/>
+  <text x="440" y="100" text-anchor="middle" class="label">变质岩</text>
+  <text x="440" y="130" text-anchor="middle" class="dim">高温高压变质形成</text>
+  <text x="440" y="150" text-anchor="middle" class="dim">如：大理岩、片麻岩</text>
+  <text x="280" y="200" text-anchor="middle" class="dim">岩石圈物质循环：岩浆→岩浆岩→沉积岩→变质岩→岩浆</text>
+
+</svg>

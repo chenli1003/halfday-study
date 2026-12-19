@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .arrow { stroke: #d97706; stroke-width: 2.5; fill: none; marker-end: url(#arr); }
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d97706"/></marker></defs>
+
+  <text x="20" y="28" class="label">世界主要国家与标志物</text>
+  
+    <rect x="40" y="70" width="120" height="50" rx="8" class="accent"/>
+    <text x="100" y="92" text-anchor="middle" class="label">中国</text>
+    <text x="100" y="112" text-anchor="middle" class="dim" style="font-size:9px">the Great Wall 长城</text>
+  
+    <rect x="180" y="70" width="120" height="50" rx="8" class="accent"/>
+    <text x="240" y="92" text-anchor="middle" class="label">英国</text>
+    <text x="240" y="112" text-anchor="middle" class="dim" style="font-size:9px">Big Ben 大本钟</text>
+  
+    <rect x="340" y="70" width="120" height="50" rx="8" class="accent"/>
+    <text x="400" y="92" text-anchor="middle" class="label">法国</text>
+    <text x="400" y="112" text-anchor="middle" class="dim" style="font-size:9px">the Eiffel Tower 埃菲尔铁塔</text>
+  
+    <rect x="510" y="70" width="120" height="50" rx="8" class="accent"/>
+    <text x="570" y="92" text-anchor="middle" class="label">美国</text>
+    <text x="570" y="112" text-anchor="middle" class="dim" style="font-size:9px">the Statue of Liberty 自由女神像</text>
+  
+  <text x="20" y="165" class="dim">句型：Where is...? — It's in...  I'm from China.</text>
+  <text x="20" y="190" class="dim">了解各国文化，尊重文化差异</text>
+
+</svg>

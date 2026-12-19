@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220" width="520" height="220">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">从不同方向观察物体</text>
+  <rect x="80" y="70" width="80" height="60" class="fill"/>
+  <text x="120" y="160" text-anchor="middle" class="label">正面</text>
+  <rect x="220" y="70" width="40" height="60" class="fill"/>
+  <text x="240" y="160" text-anchor="middle" class="label">上面</text>
+  <rect x="340" y="70" width="60" height="40" class="fill"/>
+  <text x="370" y="160" text-anchor="middle" class="label">左面</text>
+  <text x="440" y="100" class="dim">同一物体，</text>
+  <text x="440" y="120" class="dim">观察方向不同，</text>
+  <text x="440" y="140" class="dim">看到的形状不同</text>
+
+</svg>

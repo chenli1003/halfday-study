@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300">
+<rect width="420" height="300" rx="14" fill="#f5f8ff" stroke="#c9d4e8"/>
+<text x="210" y="26" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold" fill="#2c3e50">质数与合数</text>
+
+  <text x="210" y="56" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" fill="#34495e" font-weight="bold">按因数个数分类（1 除外）</text>
+  <rect x="30" y="70" width="170" height="96" rx="8" fill="#ffebee" stroke="#ef9a9a"/>
+  <text x="115" y="94" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" fill="#c62828" font-weight="bold">质数</text>
+  <text x="115" y="118" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#34495e" >只有 1 和它本身</text>
+  <text x="115" y="140" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#34495e" >两个因数</text>
+  <text x="115" y="160" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#34495e" >2, 3, 5, 7, 11, 13…</text>
+  <rect x="220" y="70" width="170" height="96" rx="8" fill="#e8f5e9" stroke="#a5d6a7"/>
+  <text x="305" y="94" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" fill="#2e7d32" font-weight="bold">合数</text>
+  <text x="305" y="118" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#34495e" >除了1和本身还有</text>
+  <text x="305" y="140" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#34495e" >其他因数</text>
+  <text x="305" y="160" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#34495e" >4, 6, 8, 9, 10, 12…</text>
+  <rect x="30" y="186" width="360" height="60" rx="8" fill="#fffde7" stroke="#fff176"/>
+  <text x="210" y="208" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#34495e" >100 以内质数 25 个；最小质数是 2</text>
+  <text x="210" y="230" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#e65100" font-weight="bold">1 既不是质数也不是合数</text>
+</svg>

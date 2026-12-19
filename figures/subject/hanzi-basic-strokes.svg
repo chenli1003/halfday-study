@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">基本笔画：横、竖、撇、捺、点</text>
+  <line x1="50" y1="100" x2="150" y2="100" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+  <text x="100" y="150" text-anchor="middle" class="label">横</text>
+  <line x1="200" y1="60" x2="200" y2="160" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+  <text x="200" y="195" text-anchor="middle" class="label">竖</text>
+  <path d="M290,60 Q310,110 330,160" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+  <text x="310" y="195" text-anchor="middle" class="label">撇</text>
+  <path d="M390,60 Q420,110 460,150" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+  <text x="425" y="195" text-anchor="middle" class="label">捺</text>
+  <circle cx="520" cy="110" r="8" fill="#2563eb"/>
+  <text x="520" y="150" text-anchor="middle" class="label">点</text>
+
+</svg>

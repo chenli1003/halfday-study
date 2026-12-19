@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" width="480" height="240">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">风能：空气流动的能量</text>
+  <line x1="150" y1="200" x2="150" y2="90" stroke="#64748b" stroke-width="5"/>
+  <line x1="150" y1="90" x2="205" y2="90" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/><line x1="150" y1="90" x2="122.50000000000001" y2="137.63139720814414" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/><line x1="150" y1="90" x2="122.49999999999997" y2="42.368602791855885" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="150" cy="90" r="8" fill="#2563eb"/>
+  <path d="M250,80 Q300,70 350,80" class="dash"/>
+  <path d="M250,110 Q310,100 370,110" class="dash"/>
+  <text x="400" y="100" class="dim">风推动叶片旋转，</text>
+  <text x="400" y="125" class="dim">带动发电机发电。</text>
+  <text x="400" y="150" class="dim">风电场多建在</text>
+  <text x="400" y="175" class="dim">沿海和开阔地带</text>
+
+</svg>

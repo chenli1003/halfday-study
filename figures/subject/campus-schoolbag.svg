@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" width="420" height="240">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">整理书包：分类收纳、对照课表</text>
+  <rect x="80" y="70" width="130" height="120" rx="10" class="fill"/>
+  <rect x="95" y="85" width="100" height="30" class="accent"/>
+  <text x="145" y="105" text-anchor="middle" class="dim">课本</text>
+  <rect x="95" y="125" width="100" height="25" class="shape"/>
+  <text x="145" y="142" text-anchor="middle" class="dim">作业本</text>
+  <rect x="95" y="158" width="100" height="22" class="shape"/>
+  <text x="145" y="174" text-anchor="middle" class="dim">文具</text>
+  <text x="280" y="110" class="dim">睡前对照课表整理书包，</text>
+  <text x="280" y="135" class="dim">削好铅笔、装好水杯，</text>
+  <text x="280" y="160" class="dim">自己的事情自己做</text>
+
+</svg>

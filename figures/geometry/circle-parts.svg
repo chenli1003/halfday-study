@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="400" height="240">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">圆的各部分名称</text>
+  <circle cx="180" cy="130" r="80" class="fill"/>
+  <circle cx="180" cy="130" r="4" fill="#1e293b"/>
+  <text x="190" y="125" class="label">圆心 O</text>
+  <line x1="180" y1="130" x2="260" y2="130" stroke="#d97706" stroke-width="2.5"/>
+  <text x="215" y="120" class="dim">半径 r</text>
+  <line x1="100" y1="130" x2="260" y2="130" class="dash"/>
+  <text x="150" y="150" class="dim">直径 d = 2r</text>
+
+</svg>

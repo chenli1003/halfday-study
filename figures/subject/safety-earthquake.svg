@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" width="520" height="260">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">地震避险：伏地、遮挡、手抓牢</text>
+  <rect x="60" y="90" width="140" height="90" class="shape"/>
+  <rect x="90" y="120" width="80" height="50" class="fill"/>
+  <text x="130" y="150" text-anchor="middle" class="label">课桌下</text>
+  <text x="130" y="210" text-anchor="middle" class="label">躲</text>
+  <text x="260" y="130" class="label">① 伏地：蹲下，降低重心</text>
+  <text x="260" y="160" class="label">② 遮挡：躲在坚固物体下</text>
+  <text x="260" y="190" class="label">③ 手抓牢：抓住桌腿等</text>
+  <text x="260" y="230" class="dim">震后听从老师安排有序撤离</text>
+
+</svg>

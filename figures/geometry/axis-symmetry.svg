@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">轴对称图形</text>
+  <line x1="240" y1="50" x2="240" y2="180" class="dash"/>
+  <text x="245" y="65" class="dim">对称轴</text>
+  <polygon points="120,160 200,80 200,160" class="fill"/>
+  <polygon points="280,160 360,80 360,160" class="fill" transform="scale(-1,1) translate(-640,0)"/>
+
+</svg>

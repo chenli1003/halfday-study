@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" width="520" height="260">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">中华经典诗词：唐诗宋词</text>
+  <rect x="60" y="60" width="180" height="160" class="fill"/>
+  <text x="150" y="100" text-anchor="middle" class="label">床前明月光，</text>
+  <text x="150" y="130" text-anchor="middle" class="label">疑是地上霜。</text>
+  <text x="150" y="160" text-anchor="middle" class="label">举头望明月，</text>
+  <text x="150" y="190" text-anchor="middle" class="label">低头思故乡。</text>
+  <text x="150" y="245" text-anchor="middle" class="dim">《静夜思》—— 李白（唐）</text>
+  <text x="300" y="100" class="dim">唐诗是中国文学的高峰，</text>
+  <text x="300" y="125" class="dim">李白被称为「诗仙」，</text>
+  <text x="300" y="150" class="dim">杜甫的诗被称为「诗史」。</text>
+  <text x="300" y="185" class="dim">读诗词，感受中华文化的韵味。</text>
+
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" width="520" height="260">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">交通规则：红灯停、绿灯行、黄灯等一等</text>
+  <rect x="60" y="60" width="70" height="180" rx="12" class="shape"/>
+  <circle cx="95" cy="95" r="20" fill="#dc2626"/>
+  <circle cx="95" cy="150" r="20" fill="#fbbf24"/>
+  <circle cx="95" cy="205" r="20" fill="#16a34a"/>
+  <text x="180" y="100" class="label">🔴 红灯：停</text>
+  <text x="180" y="155" class="label">🟡 黄灯：等一等</text>
+  <text x="180" y="210" class="label">🟢 绿灯：行</text>
+  <text x="360" y="110" class="dim">过马路走斑马线，</text>
+  <text x="360" y="135" class="dim">看红绿灯，</text>
+  <text x="360" y="160" class="dim">遵守交通规则</text>
+  <text x="360" y="185" class="dim">才能保护自己和他人的安全</text>
+
+</svg>

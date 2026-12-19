@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" width="480" height="240">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">条形统计图</text>
+  <line x1="80" y1="190" x2="420" y2="190" stroke="#1e293b" stroke-width="2"/>
+  <line x1="80" y1="190" x2="80" y2="60" stroke="#1e293b" stroke-width="2"/>
+  <rect x="110" y="130" width="50" height="60" class="fill"/><text x="135" y="210" text-anchor="middle" class="label">苹果</text><rect x="190" y="100" width="50" height="90" class="fill"/><text x="215" y="210" text-anchor="middle" class="label">香蕉</text><rect x="270" y="145" width="50" height="45" class="fill"/><text x="295" y="210" text-anchor="middle" class="label">橘子</text><rect x="350" y="115" width="50" height="75" class="fill"/><text x="375" y="210" text-anchor="middle" class="label">葡萄</text>
+
+</svg>

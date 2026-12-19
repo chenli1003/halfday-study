@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">象形字：根据事物形状造字</text>
+  
+  <text x="60" y="90" text-anchor="middle" class="label" font-size="30">日</text>
+  <text x="60" y="140" text-anchor="middle" class="dim">太阳</text>
+  <line x1="30" y1="160" x2="90" y2="160" class="dash"/>
+  <text x="60" y="195" text-anchor="middle" class="dim">由图画演变为文字</text>
+  <text x="160" y="90" text-anchor="middle" class="label" font-size="30">月</text>
+  <text x="160" y="140" text-anchor="middle" class="dim">月亮</text>
+  <line x1="130" y1="160" x2="190" y2="160" class="dash"/>
+  <text x="160" y="195" text-anchor="middle" class="dim">由图画演变为文字</text>
+  <text x="260" y="90" text-anchor="middle" class="label" font-size="30">山</text>
+  <text x="260" y="140" text-anchor="middle" class="dim">山峰</text>
+  <line x1="230" y1="160" x2="290" y2="160" class="dash"/>
+  <text x="260" y="195" text-anchor="middle" class="dim">由图画演变为文字</text>
+  <text x="360" y="90" text-anchor="middle" class="label" font-size="30">水</text>
+  <text x="360" y="140" text-anchor="middle" class="dim">水流</text>
+  <line x1="330" y1="160" x2="390" y2="160" class="dash"/>
+  <text x="360" y="195" text-anchor="middle" class="dim">由图画演变为文字</text>
+  <text x="460" y="90" text-anchor="middle" class="label" font-size="30">火</text>
+  <text x="460" y="140" text-anchor="middle" class="dim">火焰</text>
+  <line x1="430" y1="160" x2="490" y2="160" class="dash"/>
+  <text x="460" y="195" text-anchor="middle" class="dim">由图画演变为文字</text>
+  <text x="560" y="90" text-anchor="middle" class="label" font-size="30">木</text>
+  <text x="560" y="140" text-anchor="middle" class="dim">树木</text>
+  <line x1="530" y1="160" x2="590" y2="160" class="dash"/>
+  <text x="560" y="195" text-anchor="middle" class="dim">由图画演变为文字</text>
+  <text x="320" y="230" text-anchor="middle" class="dim">甲骨文 → 金文 → 小篆 → 隶书 → 楷书</text>
+
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="420" height="260">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">升旗仪式：肃立、注目礼、唱国歌</text>
+  <line x1="120" y1="50" x2="120" y2="230" stroke="#64748b" stroke-width="4"/>
+  <rect x="120" y="50" width="140" height="90" fill="#dc2626"/>
+  <polygon points="150,68 155,83 171,83 158,93 163,108 150,99 137,108 142,93 129,83 145,83" fill="#fbbf24"/>
+  <circle cx="320" cy="180" r="16" class="fill"/>
+  <rect x="312" y="196" width="16" height="34" class="fill"/>
+  <text x="320" y="250" text-anchor="middle" class="dim">肃立行注目礼</text>
+  <text x="190" y="250" text-anchor="middle" class="dim">国旗升起，心怀祖国</text>
+
+</svg>

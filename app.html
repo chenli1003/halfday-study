@@ -1,0 +1,2911 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2563eb">
+<title>半天学习工具</title>
+<link rel="manifest" href="manifest.json">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif; background:#f1f5f9; color:#1e293b; }
+  .app { max-width:520px; margin:0 auto; min-height:100vh; background:#fff; box-shadow:0 0 24px rgba(0,0,0,.08); }
+  .header { background:linear-gradient(135deg,#3b82f6,#2563eb); color:#fff; padding:16px; display:flex; justify-content:space-between; align-items:center; }
+  .header h1 { font-size:18px; }
+  .header .sub { font-size:12px; opacity:.85; margin-top:4px; }
+  .header .gear { font-size:22px; cursor:pointer; padding:6px; border-radius:8px; }
+  .header .gear:active { background:rgba(255,255,255,.2); }
+  .tabs { display:flex; border-bottom:1px solid #e2e8f0; }
+  .tab { flex:1; text-align:center; padding:12px 0; font-size:14px; color:#64748b; cursor:pointer; border-bottom:2px solid transparent; }
+  .tab.active { color:#2563eb; border-bottom-color:#2563eb; font-weight:600; }
+  .page { display:none; padding:16px; }
+  .page.active { display:block; }
+
+  .chip-group { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+  .chip { padding:8px 14px; border-radius:20px; border:1px solid #cbd5e1; font-size:13px; cursor:pointer; background:#fff; }
+  .chip.active { background:#2563eb; color:#fff; border-color:#2563eb; }
+  .chip.disabled { opacity:.4; cursor:not-allowed; }
+
+  .unit { margin-bottom:16px; }
+  .unit-title { font-size:14px; font-weight:600; color:#475569; margin-bottom:8px; display:flex; align-items:center; gap:6px; }
+  .unit-title .bar { flex:1; height:1px; background:#e2e8f0; }
+  .kp-card { border:1px solid #e2e8f0; border-radius:10px; padding:12px; margin-bottom:8px; cursor:pointer; transition:box-shadow .15s; }
+  .kp-card:hover { box-shadow:0 2px 8px rgba(0,0,0,.06); }
+  .kp-head { display:flex; justify-content:space-between; align-items:center; }
+  .kp-name { font-size:15px; font-weight:600; }
+  .kp-meta { font-size:12px; color:#94a3b8; margin-top:2px; }
+  .badge { font-size:11px; padding:2px 8px; border-radius:10px; white-space:nowrap; }
+  .badge.gray { background:#f1f5f9; color:#64748b; }
+  .badge.red { background:#fee2e2; color:#dc2626; }
+  .badge.yellow { background:#fef3c7; color:#d97706; }
+  .badge.green { background:#dcfce7; color:#16a34a; }
+  .kp-actions { display:flex; gap:8px; margin-top:10px; }
+  .btn { flex:1; text-align:center; padding:8px 0; border-radius:8px; font-size:13px; cursor:pointer; border:none; }
+  .btn.learn { background:#eff6ff; color:#2563eb; }
+  .btn.practice { background:#f0fdf4; color:#16a34a; }
+  .btn.test { background:#fef3c7; color:#d97706; }
+
+  .explain { background:#f8fafc; border-radius:10px; padding:14px; font-size:14px; line-height:1.7; margin:12px 0; }
+  .figure-box { text-align:center; margin:12px 0; }
+  .figure-box img { max-width:100%; }
+
+  .q-stem { font-size:15px; line-height:1.7; margin:12px 0; white-space:pre-wrap; }
+  .q-options { display:flex; flex-direction:column; gap:8px; }
+  .q-opt { padding:12px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; cursor:pointer; }
+  .q-opt.correct { background:#dcfce7; border-color:#16a34a; }
+  .q-opt.wrong { background:#fee2e2; border-color:#dc2626; }
+  .q-opt.picked { background:#dbeafe; border-color:#2563eb; }
+  .q-input { width:100%; padding:12px; border:1px solid #cbd5e1; border-radius:8px; font-size:15px; }
+  .feedback { margin-top:12px; padding:12px; border-radius:8px; font-size:13px; line-height:1.6; display:none; white-space:pre-wrap; }
+  .feedback.ok { background:#dcfce7; color:#166534; display:block; }
+  .feedback.no { background:#fee2e2; color:#991b1b; display:block; }
+  .next-btn { margin-top:12px; width:100%; padding:12px; background:#2563eb; color:#fff; border:none; border-radius:8px; font-size:15px; cursor:pointer; display:none; }
+
+  .wrong-item { border:1px solid #e2e8f0; border-radius:10px; padding:12px; margin-bottom:8px; }
+  .wrong-item .stem { font-size:14px; line-height:1.6; white-space:pre-wrap; }
+  .wrong-item .ans { font-size:13px; color:#16a34a; margin-top:6px; }
+  .empty { text-align:center; color:#94a3b8; padding:40px 0; font-size:14px; }
+
+  .stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0; }
+  .stat { background:#f8fafc; border-radius:10px; padding:14px; text-align:center; }
+  .stat .num { font-size:24px; font-weight:700; color:#2563eb; }
+  .stat .lbl { font-size:12px; color:#64748b; margin-top:4px; }
+  .back-btn { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); background:#1e293b; color:#fff; border:none; padding:10px 24px; border-radius:24px; font-size:14px; cursor:pointer; display:none; z-index:50; }
+
+  /* 家长模式弹层 */
+  .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:100; align-items:flex-start; justify-content:center; padding:20px 0; overflow:auto; }
+  .modal.show { display:flex; }
+  .modal-box { background:#fff; border-radius:14px; width:92%; max-width:480px; padding:20px; }
+  .modal-box h3 { font-size:17px; margin-bottom:12px; }
+  .modal-close { float:right; cursor:pointer; color:#94a3b8; font-size:20px; }
+  .m-row { margin:12px 0; }
+  .m-row label { display:block; font-size:13px; color:#64748b; margin-bottom:6px; }
+  .m-row select { width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; }
+  .m-btn { width:100%; padding:12px; background:#2563eb; color:#fff; border:none; border-radius:8px; font-size:15px; cursor:pointer; margin-top:8px; }
+  .m-btn.secondary { background:#f1f5f9; color:#475569; }
+  .m-note { font-size:12px; color:#94a3b8; margin-top:8px; line-height:1.6; }
+
+  .loading { text-align:center; padding:60px 20px; color:#64748b; font-size:14px; }
+  .loading .spin { display:inline-block; width:24px; height:24px; border:3px solid #e2e8f0; border-top-color:#2563eb; border-radius:50%; animation:spin 1s linear infinite; margin-bottom:12px; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+
+  .progress-bar { height:6px; background:#e2e8f0; border-radius:3px; overflow:hidden; margin:4px 0; }
+  .progress-bar .fill { height:100%; background:#2563eb; border-radius:3px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div>
+      <h1>📚 半天学习工具</h1>
+      <div class="sub" id="headerSub">选知识点 → 学 → 练 → 测，错题自动归集</div>
+    </div>
+    <div class="gear" onclick="openParent()" title="家长模式">⚙️</div>
+  </div>
+  <div class="tabs">
+    <div class="tab active" data-page="map">知识点</div>
+    <div class="tab" data-page="paper">模拟卷</div>
+    <div class="tab" data-page="wrong">错题本</div>
+    <div class="tab" data-page="report">报告</div>
+    <div class="tab" data-page="path">闯关</div>
+  </div>
+
+  <div class="page active" id="page-map">
+    <div id="mapBody">
+      <div class="loading"><div class="spin"></div>正在加载题库…</div>
+    </div>
+  </div>
+
+  <div class="page" id="page-paper"><div id="paperContent"></div></div>
+  <div class="page" id="page-learn"><div id="learnContent"></div></div>
+  <div class="page" id="page-practice"><div id="practiceContent"></div></div>
+  <div class="page" id="page-wrong"><div id="wrongContainer"></div></div>
+  <div class="page" id="page-report"><div id="reportContainer"></div></div>
+  <div class="page" id="page-path"><div id="pathContent"></div></div>
+</div>
+
+<!-- 徽章弹窗 -->
+<div class="modal" id="badgeModal">
+  <div class="modal-box" style="text-align:center">
+    <div style="font-size:52px" id="badgeIcon">🎉</div>
+    <h3 style="margin:8px 0" id="badgeName">获得徽章</h3>
+    <div style="color:#64748b;font-size:13px" id="badgeDesc"></div>
+    <button class="m-btn" style="margin-top:16px" onclick="closeBadge()">太棒了！</button>
+  </div>
+</div>
+<button class="back-btn" id="backBtn">← 返回</button>
+
+<!-- 家长模式弹层 -->
+<div class="modal" id="parentModal">
+  <div class="modal-box">
+    <span class="modal-close" onclick="closeParent()">✕</span>
+    <h3>⚙️ 家长模式</h3>
+    <div class="m-row">
+      <label>孩子年级</label>
+      <select id="pGrade">
+        <option value="1">一年级</option><option value="2">二年级</option><option value="3">三年级</option>
+        <option value="4">四年级</option><option value="5">五年级</option><option value="6">六年级</option>
+      </select>
+    </div>
+    <div class="m-row">
+      <label>每日练习目标（题数）</label>
+      <select id="pDaily">
+        <option value="10">10 题</option><option value="20">20 题</option><option value="30">30 题</option><option value="50">50 题</option>
+      </select>
+    </div>
+    <button class="m-btn" onclick="saveParent()">保存设置</button>
+    <div style="height:1px;background:#e2e8f0;margin:16px 0"></div>
+    <h3 style="font-size:15px">📋 本周学习周报</h3>
+    <div id="weeklyReport" style="font-size:13px;color:#475569;line-height:1.7"></div>
+    <button class="m-btn secondary" onclick="exportReport()">导出周报（打印/保存）</button>
+    <button class="m-btn secondary" onclick="resetAll()">重置学习数据</button>
+    <div class="m-note">所有数据保存在本机浏览器（localStorage），不上传任何服务器。换设备或清缓存前请先导出周报。</div>
+  </div>
+</div>
+
+<script>
+// ============ 常量与数据加载 ============
+const SUBJECT_NAMES = { 'math':'数学','chinese':'语文','english':'英语','science':'科学','politics':'道法','physical-education':'体育','music':'音乐','fine-arts':'美术' };
+const CACHE_PREFIX = 'halfday-v1:';
+// 应用版本：数据 fetch 带 ?v= 防 HTTP 缓存；SW 自愈脚本比对版本注销旧 SW。
+// 必须定义在脚本开头（init() 在脚本末尾同步调用，fetchJson 引用 APP_VERSION，
+// 若定义在末尾会触发 const 的 TDZ ReferenceError，被 init 的 catch 吞掉导致题库加载失败）。
+const APP_VERSION = 'v8';
+const SUBJECT_FILES = {
+  'chinese':'frontend-data/subj-chinese.json','english':'frontend-data/subj-english.json','science':'frontend-data/subj-science.json',
+  'politics':'frontend-data/subj-politics.json','physical-education':'frontend-data/subj-physical-education.json',
+  'music':'frontend-data/subj-music.json','fine-arts':'frontend-data/subj-fine-arts.json'
+};
+
+// 状态（从 localStorage 恢复）
+let state = {
+  grade: 3, subject: 'math',
+  mastery: {},      // kpId -> {score, attempts, correct, lastAt}
+  wrongBook: [],    // [{qid, kpId, at}]
+  history: [],      // 每日活动 [{d:'2026-12-19', correct, total}]
+  dailyGoal: 20,
+  setupDone: false,
+  currentPage: 'map',
+  streak: 0,        // 连续学习天数
+  lastStudyDay: null, // 最近学习日（'YYYY-MM-DD'）
+  badges: {},       // 已获徽章 {徽章id: 获得时间戳}
+  papers: []        // 试卷历史 [{grade, type, subject, score, correct, total, at}]
+};
+
+// ============ 闯关激励 ============
+// 徽章定义：判定函数只依赖 state，可在任意时机重算
+const BADGES = [
+  { id: 'first-study',  name: '初来乍到', desc: '完成第一次学习', icon: '🌱', test: s => Object.keys(s.mastery).length >= 1 },
+  { id: 'first-paper',  name: '初上考场', desc: '完成第一张模拟卷', icon: '📝', test: s => (s.papers || []).length >= 1 },
+  { id: 'streak-3',     name: '三日坚持', desc: '连续学习 3 天', icon: '🔥', test: s => s.streak >= 3 },
+  { id: 'streak-7',     name: '七日成习', desc: '连续学习 7 天', icon: '⚡', test: s => s.streak >= 7 },
+  { id: 'streak-30',    name: '月度学霸', desc: '连续学习 30 天', icon: '🏆', test: s => s.streak >= 30 },
+  { id: 'kp-10',        name: '十星学者', desc: '掌握 10 个知识点（≥85 分）', icon: '⭐', test: s => Object.values(s.mastery).filter(m => m.score >= 85).length >= 10 },
+  { id: 'kp-50',        name: '半百达人', desc: '掌握 50 个知识点（≥85 分）', icon: '🌟', test: s => Object.values(s.mastery).filter(m => m.score >= 85).length >= 50 },
+  { id: 'paper-80',     name: '高分选手', desc: '模拟卷得分 ≥ 80', icon: '💯', test: s => (s.papers || []).some(p => p.score >= 80) },
+  { id: 'paper-10',     name: '百炼成钢', desc: '累计完成 10 张模拟卷', icon: '🎖️', test: s => (s.papers || []).length >= 10 },
+  { id: 'wrong-clear',  name: '查漏补缺', desc: '错题本清空过（曾有误错题且已归零）', icon: '🧹', test: s => s.wrongBook.length === 0 && (s.wrongCleared === true) }
+];
+
+// 学习日打卡：每次完成学习/练习/试卷后调用；返回是否新增连续天数
+function touchStreak() {
+  const d = today();
+  if (state.lastStudyDay === d) return;
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  const yStr = y.getFullYear() + '-' + String(y.getMonth()+1).padStart(2,'0') + '-' + String(y.getDate()).padStart(2,'0');
+  state.streak = (state.lastStudyDay === yStr) ? state.streak + 1 : 1;
+  state.lastStudyDay = d;
+}
+
+// 重算徽章，返回新获得徽章数组
+function checkBadges() {
+  const got = [];
+  for (const b of BADGES) {
+    if (!state.badges[b.id] && b.test(state)) {
+      state.badges[b.id] = Date.now();
+      got.push(b);
+    }
+  }
+  return got;
+}
+
+// 错题本曾清空标记（供徽章判定）
+function markWrongCleared() {
+  if (state.wrongBook.length === 0 && Object.keys(state.mastery).length > 0) state.wrongCleared = true;
+}
+
+// 知识点星级（掌握度 → 1-3 星）
+function kpStars(kpKey) {
+  const m = state.mastery[kpKey];
+  if (!m || m.attempts === 0) return 0;
+  if (m.score < 60) return 1;
+  if (m.score < 85) return 2;
+  return 3;
+}
+function starsHtml(n) {
+  return '★★★'.slice(0, n) + '<span style="color:#cbd5e1">' + '★★★'.slice(n) + '</span>';
+}
+function loadState() {
+  try { const s = localStorage.getItem(CACHE_PREFIX + 'state'); if (s) state = Object.assign(state, JSON.parse(s)); } catch(e){}
+  // 兼容旧版存档：补齐新增字段，避免 undefined 访问抛错
+  if (!state.badges) state.badges = {};
+  if (!Array.isArray(state.wrongBook)) state.wrongBook = [];
+  if (!Array.isArray(state.history)) state.history = [];
+  if (!Array.isArray(state.papers)) state.papers = [];
+  if (typeof state.streak !== 'number') state.streak = 0;
+  if (typeof state.wrongCleared !== 'boolean') state.wrongCleared = false;
+}
+function saveState() {
+  try { localStorage.setItem(CACHE_PREFIX + 'state', JSON.stringify(state)); } catch(e){}
+}
+function today() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+
+// 题库缓存（内存 + localStorage）
+let bankCache = { math: null, subjects: {} };
+async function fetchJson(url) {
+  const key = CACHE_PREFIX + 'net-v3:' + url;
+  const cached = localStorage.getItem(key);
+  if (cached) { try { return JSON.parse(cached); } catch(e){} }
+  // 数据文件带版本号，防 HTTP 缓存喂旧数据（缓存失效三件套之一）
+  const res = await fetch(url + (url.includes('?') ? '&' : '?') + 'v=' + APP_VERSION);
+  if (!res.ok) throw new Error('加载失败 ' + url + ' (' + res.status + ')');
+  const data = await res.json();
+  try { localStorage.setItem(key, JSON.stringify(data)); } catch(e){}
+  return data;
+}
+async function loadSubject(sub) {
+  if (bankCache.subjects[sub]) return bankCache.subjects[sub];
+  const data = await fetchJson(SUBJECT_FILES[sub]);
+  bankCache.subjects[sub] = data;
+  return data;
+}
+
+// ============ 主渲染 ============
+const $ = id => document.getElementById(id);
+let index = null;   // subjects-index.json
+let mathData = null;
+
+async function init() {
+  loadState();
+  try {
+    const [idx, math] = await Promise.all([fetchJson('frontend-data/subjects-index.json'), fetchJson('frontend-data/math.json')]);
+    index = idx; mathData = math;
+    // 数学数据也进缓存结构
+    bankCache.math = math;
+    renderMapBody();
+    if (!state.setupDone) openParent();
+  } catch (e) {
+    $('mapBody').innerHTML = '<div class="loading">⚠️ 题库加载失败<br><span style="font-size:12px">' + e.message + '</span><br><br><button class="m-btn" onclick="location.reload()">重试</button></div>';
+  }
+}
+
+function availableSubjects(grade) {
+  // 返回该年级可用的学科列表（含各学科知识点数）
+  const list = [];
+  const mathKp = bankCache.math ? bankCache.math.knowledge.filter(k => k.grade === grade).length : 0;
+  list.push({ key: 'math', name: '数学', count: mathKp, loaded: true });
+  if (index) {
+    for (const s of index.subjects) {
+      const info = index.files[s.key];
+      if (info && info.grades.includes(grade)) {
+        list.push({ key: s.key, name: s.name, count: info.kpCount, loaded: !!bankCache.subjects[s.key] });
+      }
+    }
+  }
+  return list;
+}
+
+function renderMapBody() {
+  const subs = availableSubjects(state.grade);
+  let html = '<div style="font-size:13px;color:#64748b">年级</div><div class="chip-group">' +
+    [1,2,3,4,5,6].map(g => `<div class="chip ${g===state.grade?'active':''}" onclick="setGrade(${g})">${g} 年级</div>`).join('') + '</div>';
+  html += '<div style="font-size:13px;color:#64748b">学科</div><div class="chip-group">' +
+    subs.map(s => {
+      const on = s.key === state.subject;
+      return `<div class="chip ${on?'active':''}" onclick="setSubject('${s.key}')">${s.name}${s.count ? '·'+s.count : ''}</div>`;
+    }).join('') + '</div>';
+  html += '<div id="mapRec"></div><div id="mapKps"></div>';
+  $('mapBody').innerHTML = html;
+  renderKps();
+  renderTodayRec();
+}
+
+async function renderKps() {
+  const box = $('mapKps');
+  if (!box) return;
+  box.innerHTML = '<div class="loading"><div class="spin"></div>加载知识点…</div>';
+  let kps = [];
+  try {
+    if (state.subject === 'math') {
+      kps = bankCache.math.knowledge.filter(k => k.grade === state.grade);
+    } else {
+      const data = await loadSubject(state.subject);
+      kps = data.knowledge.filter(k => k.grade === state.grade);
+    }
+  } catch(e) {
+    box.innerHTML = '<div class="empty">⚠️ ' + e.message + '</div>';
+    return;
+  }
+  if (!kps.length) { box.innerHTML = '<div class="empty">该学科此年级暂无知识点（数据建设中）</div>'; return; }
+  const units = [...new Set(kps.map(k => k.unit || '其他'))];
+  let html = '';
+  for (const u of units) {
+    const items = kps.filter(k => (k.unit || '其他') === u);
+    html += `<div class="unit"><div class="unit-title">📖 ${u}<span class="bar"></span></div>`;
+    for (const k of items) {
+      const qCount = countQuestions(k);
+      const stars = kpStars(k.kpKey);
+      html += `<div class="kp-card" onclick="openLearn('${k.kpKey}')">
+        <div class="kp-head">
+          <div><div class="kp-name">${k.kp} ${stars ? '<span style="font-size:12px;color:#d97706">' + starsHtml(stars) + '</span>' : ''}</div><div class="kp-meta">${k.book || ''} · ${qCount} 题</div></div>
+          ${masteryBadge(k.kpKey)}
+        </div>
+        <div class="kp-actions">
+          <button class="btn learn" onclick="event.stopPropagation();openLearn('${k.kpKey}')">学</button>
+          <button class="btn practice" onclick="event.stopPropagation();openPractice('${k.kpKey}',false)">练</button>
+          <button class="btn test" onclick="event.stopPropagation();openPractice('${k.kpKey}',true)">测</button>
+        </div>
+      </div>`;
+    }
+    html += '</div>';
+  }
+  box.innerHTML = html;
+}
+
+function currentBank() { return state.subject === 'math' ? bankCache.math : bankCache.subjects[state.subject]; }
+function questionsOf(kpKey) { const b = currentBank(); return b ? b.questions.filter(q => q.kp === kpKey) : []; }
+function countQuestions(k) { return questionsOf(k.kpKey).length; }
+
+function masteryBadge(kpKey) {
+  const m = state.mastery[kpKey];
+  if (!m || m.attempts === 0) return '<span class="badge gray">未学</span>';
+  const sc = m.score;
+  if (sc < 60) return '<span class="badge red">薄弱</span>';
+  if (sc < 85) return '<span class="badge yellow">合格</span>';
+  return '<span class="badge green">良好</span>';
+}
+
+// 地图页「今日推荐」：学习路径引导（按教材顺序推进 + 薄弱点优先）
+function todayRecommend() {
+  const subs = availableSubjects(state.grade);
+  const recs = [];
+  for (const s of subs) {
+    if (!s.count) continue;
+    let kps = [];
+    try {
+      kps = s.key === 'math'
+        ? bankCache.math.knowledge.filter(k => k.grade === state.grade)
+        : (bankCache.subjects[s.key] ? bankCache.subjects[s.key].knowledge.filter(k => k.grade === state.grade) : []);
+    } catch(e) { continue; }
+    if (!kps.length) continue;
+    // 薄弱优先：掌握度 < 60 的未达标知识点（按教材顺序取第一个）
+    const weak = kps.find(k => { const m = state.mastery[k.kpKey]; return m && m.attempts > 0 && m.score < 60; });
+    if (weak) { recs.push({ ...s, kp: weak, reason: '薄弱重练' }); continue; }
+    // 顺序推进：第一个未学（attempts=0）的知识点
+    const next = kps.find(k => !state.mastery[k.kpKey] || state.mastery[k.kpKey].attempts === 0);
+    if (next) recs.push({ ...s, kp: next, reason: '顺序推进' });
+  }
+  return recs.slice(0, 3);
+}
+
+function renderTodayRec() {
+  const box = $('mapRec');
+  if (!box) return;
+  const recs = todayRecommend();
+  if (!recs.length) { box.innerHTML = ''; return; }
+  box.innerHTML = `<div style="font-size:14px;font-weight:600;margin:14px 0 6px">🎯 今日推荐（${SUBJECT_NAMES[state.subject] || ''}）</div>` +
+    recs.map(r => `<div class="kp-card" style="margin-bottom:8px" onclick="openLearn('${r.kp.kpKey}')">
+      <div class="kp-head">
+        <div>
+          <div class="kp-name">${r.kp.kp}</div>
+          <div class="kp-meta">${r.name} · ${r.kp.unit || ''} · ${r.reason}</div>
+        </div>
+        <div style="font-size:20px">▶</div>
+      </div>
+    </div>`).join('');
+}
+
+function setGrade(g) { state.grade = g; if (state.subject !== 'math' && !availableSubjects(g).find(s => s.key === state.subject)) state.subject = 'math'; renderMapBody(); saveState(); if (state.currentPage === 'paper' && !paperState) openPaperSelect(); }
+function setSubject(s) { state.subject = s; renderMapBody(); saveState(); if (state.currentPage === 'paper' && !paperState) openPaperSelect(); }
+
+// ============ 页面切换 ============
+function showPage(name) {
+  state.currentPage = name;
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  $('page-' + name).classList.add('active');
+  const tab = document.querySelector(`.tab[data-page="${name}"]`);
+  if (tab) tab.classList.add('active');
+  $('backBtn').style.display = (name === 'map') ? 'none' : 'block';
+}
+
+// 概念卡映射（gen-concept-svg.js 生成，覆盖率 100% 兜底层；勿手改）
+const CONCEPT_MAP = {
+"古诗词":{file:"kp-348a1c82.svg",cat:"poem"},
+"汉字规范使用":{file:"kp-1373dcfa.svg",cat:"hanzi"},
+"集字":{file:"kp-4ca75611.svg",cat:"hanzi"},
+"楷书碑帖":{file:"kp-d6f23dd6.svg",cat:"hanzi"},
+"执笔方法":{file:"kp-a363d092.svg",cat:"hanzi"},
+"铅笔与钢笔书写特点":{file:"kp-4f36b0f2.svg",cat:"hanzi"},
+"辨析":{file:"kp-43e3d26d.svg",cat:"reading"},
+"科学短文":{file:"kp-4ee49665.svg",cat:"reading"},
+"列提纲":{file:"kp-dc3b0a26.svg",cat:"reading"},
+"中华智慧故事":{file:"kp-0a951679.svg",cat:"idiom"},
+"儿童诗":{file:"kp-a6c483b2.svg",cat:"poem"},
+"散文":{file:"kp-0ceca676.svg",cat:"reading"},
+"历史人物故事":{file:"kp-d3696f80.svg",cat:"idiom"},
+"劳动模范事迹":{file:"kp-edb1362c.svg",cat:"idiom"},
+"科学家事迹":{file:"kp-0d0a163d.svg",cat:"idiom"},
+"中华传统美德故事":{file:"kp-b38b85d5.svg",cat:"idiom"},
+"日记":{file:"kp-303a3ab7.svg",cat:"reading"},
+"习作":{file:"kp-3d6eebfd.svg",cat:"reading"},
+"习作修改":{file:"kp-a14bcd0c.svg",cat:"reading"},
+"请教与回应":{file:"kp-beec851c.svg",cat:"reading"},
+"倾听":{file:"kp-a34e856a.svg",cat:"reading"},
+"见闻讲述":{file:"kp-d87947b7.svg",cat:"reading"},
+"冒号":{file:"kp-16df9195.svg",cat:"grammar"},
+"非物质文化遗产":{file:"kp-90470a00.svg",cat:"reading"},
+"戏剧节":{file:"kp-c42e8be8.svg",cat:"reading"},
+"故事会":{file:"kp-b03cb541.svg",cat:"idiom"},
+"中国古今寓言":{file:"kp-4912cdce.svg",cat:"idiom"},
+"中国神话传说":{file:"kp-6f8ac5ff.svg",cat:"idiom"},
+"中华智慧":{file:"kp-98fa2f30.svg",cat:"idiom"},
+"毛笔临摹":{file:"kp-4c1da342.svg",cat:"hanzi"},
+"硬笔书写":{file:"kp-278fd51f.svg",cat:"hanzi"},
+"写字姿势":{file:"kp-f02e9153.svg",cat:"hanzi"},
+"汉字形音义":{file:"kp-16a0a9be.svg",cat:"hanzi"},
+"合作学习":{file:"kp-95923573.svg",cat:"reading"},
+"观察与探究":{file:"kp-ba0a6814.svg",cat:"reading"},
+"语文实践活动":{file:"kp-39088564.svg",cat:"reading"},
+"人物形象":{file:"kp-a653254b.svg",cat:"reading"},
+"文章思想感情":{file:"kp-da61a797.svg",cat:"reading"},
+"整本书主要内容":{file:"kp-aaa30cab.svg",cat:"reading"},
+"优美词语":{file:"kp-0a9e3f2a.svg",cat:"grammar"},
+"关键词句表达作用":{file:"kp-614d4deb.svg",cat:"grammar"},
+"精彩句段":{file:"kp-b7dd97e0.svg",cat:"grammar"},
+"事物特点":{file:"kp-79d4b87a.svg",cat:"fallback"},
+"爱国志士童年故事":{file:"kp-b913b2ec.svg",cat:"idiom"},
+"革命领袖童年故事":{file:"kp-b1e639ac.svg",cat:"idiom"},
+"公共生活规则":{file:"kp-985f3549.svg",cat:"pe"},
+"中华优秀传统文化故事":{file:"kp-27d46996.svg",cat:"idiom"},
+"童话、寓言、故事":{file:"kp-775915fb.svg",cat:"idiom"},
+"写字":{file:"kp-8a30f75b.svg",cat:"hanzi"},
+"同义词":{file:"kp-b9306a95.svg",cat:"grammar"},
+"毛笔运笔法":{file:"kp-0eef9aef.svg",cat:"hanzi"},
+"书写用具使用与护理":{file:"kp-82b08ae4.svg",cat:"hanzi"},
+"运笔":{file:"kp-dae88659.svg",cat:"hanzi"},
+"故事道理":{file:"kp-51a68710.svg",cat:"idiom"},
+"事实与细节":{file:"kp-35e40669.svg",cat:"reading"},
+"自然现象":{file:"kp-ace120e2.svg",cat:"reading"},
+"图文结合":{file:"kp-4e599d3b.svg",cat:"reading"},
+"儿童文学作品":{file:"kp-22eb838c.svg",cat:"reading"},
+"儿童故事":{file:"kp-c8f159db.svg",cat:"idiom"},
+"爱国故事":{file:"kp-b3baaf47.svg",cat:"idiom"},
+"革命故事":{file:"kp-00e1f3ab.svg",cat:"idiom"},
+"革命人物事迹":{file:"kp-3aded998.svg",cat:"idiom"},
+"说明文":{file:"kp-bb832731.svg",cat:"reading"},
+"写景文":{file:"kp-4f08e515.svg",cat:"reading"},
+"观察手记":{file:"kp-5a6201e2.svg",cat:"reading"},
+"短信息":{file:"kp-f3052ae2.svg",cat:"reading"},
+"语言积累与运用":{file:"kp-350f7748.svg",cat:"grammar"},
+"请教与商讨":{file:"kp-5bf9b675.svg",cat:"reading"},
+"交际语气与音量":{file:"kp-b9bfada5.svg",cat:"reading"},
+"普通话交谈":{file:"kp-56c59e00.svg",cat:"reading"},
+"转述":{file:"kp-064090fb.svg",cat:"reading"},
+"引号":{file:"kp-e9072381.svg",cat:"grammar"},
+"中华文化意象":{file:"kp-a59d0406.svg",cat:"reading"},
+"物质文化遗产":{file:"kp-f8e02b17.svg",cat:"reading"},
+"朗诵会":{file:"kp-c67b3dd0.svg",cat:"reading"},
+"调查研究":{file:"kp-7aeb249f.svg",cat:"reading"},
+"儿童文学名著":{file:"kp-2fa7aee2.svg",cat:"reading"},
+"英雄模范事迹":{file:"kp-a40cd6c1.svg",cat:"idiom"},
+"真善美":{file:"kp-3e434266.svg",cat:"reading"},
+"汉字文化内涵":{file:"kp-3220f046.svg",cat:"hanzi"},
+"正楷字":{file:"kp-84899a7f.svg",cat:"hanzi"},
+"字词分类整理":{file:"kp-4bb201e4.svg",cat:"grammar"},
+"合作讨论":{file:"kp-bdcf2089.svg",cat:"reading"},
+"多种媒介表达":{file:"kp-cacfd400.svg",cat:"reading"},
+"跨学科问题解决":{file:"kp-0fe3cfa1.svg",cat:"reading"},
+"诗文大意":{file:"kp-deaecd1a.svg",cat:"poem"},
+"叙事性作品大意":{file:"kp-05b2afc7.svg",cat:"reading"},
+"略读":{file:"kp-584176b2.svg",cat:"reading"},
+"文章主要内容":{file:"kp-91f4fff7.svg",cat:"reading"},
+"优美语言":{file:"kp-0eda442a.svg",cat:"reading"},
+"冒号与引号用法":{file:"kp-abda35ac.svg",cat:"grammar"},
+"语言材料":{file:"kp-228de688.svg",cat:"grammar"},
+"句号与逗号用法":{file:"kp-0b70dcd0.svg",cat:"grammar"},
+"基本字":{file:"kp-328bcb8c.svg",cat:"hanzi"},
+"汉字规律":{file:"kp-efda29b4.svg",cat:"hanzi"},
+"常用字":{file:"kp-56a2b1d3.svg",cat:"hanzi"},
+"文明礼貌用语":{file:"kp-9d5e980a.svg",cat:"reading"},
+"感恩":{file:"kp-1788182b.svg",cat:"fallback"},
+"图示":{file:"kp-05730cc0.svg",cat:"fallback"},
+"标牌":{file:"kp-c78fdd3e.svg",cat:"fallback"},
+"讨论":{file:"kp-da86ae7e.svg",cat:"reading"},
+"讲述":{file:"kp-c0c42000.svg",cat:"reading"},
+"逗号":{file:"kp-c2d5517a.svg",cat:"grammar"},
+"句号":{file:"kp-b614b95c.svg",cat:"grammar"},
+"口语交际":{file:"kp-7786b22b.svg",cat:"reading"},
+"绿植养护":{file:"kp-a1970ffc.svg",cat:"reading"},
+"设计与美化":{file:"kp-38325f88.svg",cat:"reading"},
+"常用汉字":{file:"kp-a3661e18.svg",cat:"hanzi"},
+"交流讨论":{file:"kp-39d40c39.svg",cat:"reading"},
+"自然观察":{file:"kp-d200e02a.svg",cat:"reading"},
+"图文表达":{file:"kp-b8c421b5.svg",cat:"reading"},
+"儿歌、儿童诗、古诗":{file:"kp-ddc843e0.svg",cat:"poem"},
+"整本书阅读":{file:"kp-fb6d52a3.svg",cat:"reading"},
+"词语积累":{file:"kp-f44c352a.svg",cat:"grammar"},
+"汉字分类":{file:"kp-cf637643.svg",cat:"hanzi"},
+"汉字笔画":{file:"kp-2fd5fe30.svg",cat:"hanzi"},
+"写景诗文":{file:"kp-9735625d.svg",cat:"poem"},
+"亲情":{file:"kp-29a912df.svg",cat:"fallback"},
+"汉字":{file:"kp-8a97ee1f.svg",cat:"hanzi"},
+"图文识字":{file:"kp-ee87618f.svg",cat:"grammar"},
+"写话":{file:"kp-39d2c792.svg",cat:"reading"},
+"交谈":{file:"kp-10dcc7b1.svg",cat:"reading"},
+"复述":{file:"kp-a290a7c4.svg",cat:"reading"},
+"感叹号":{file:"kp-725331f0.svg",cat:"grammar"},
+"问号":{file:"kp-e28fbce2.svg",cat:"grammar"},
+"中华优秀传统文化":{file:"kp-6f0aadfa.svg",cat:"idiom"},
+"观察记录":{file:"kp-c74a9d78.svg",cat:"reading"},
+"小动物养护":{file:"kp-9fa070ec.svg",cat:"reading"},
+"计算":{file:"kp-35b4b419.svg",cat:"reading"},
+"汉字字形":{file:"kp-9ec4a82f.svg",cat:"hanzi"},
+"观点表达":{file:"kp-49da7e69.svg",cat:"reading"},
+"提出问题":{file:"kp-46dde416.svg",cat:"reading"},
+"图画阅读":{file:"kp-b477ed99.svg",cat:"reading"},
+"朗读":{file:"kp-f9ab1fd8.svg",cat:"reading"},
+"词句含义":{file:"kp-679d88c0.svg",cat:"grammar"},
+"理由":{file:"kp-bc3482c2.svg",cat:"reading"},
+"问题解决方法":{file:"kp-c0ec3d02.svg",cat:"reading"},
+"革命英雄童年故事":{file:"kp-cdf5fbff.svg",cat:"idiom"},
+"文明沟通":{file:"kp-89c6d98d.svg",cat:"reading"},
+"说明书":{file:"kp-1f08ac8f.svg",cat:"reading"},
+"风俗习惯":{file:"kp-cc5baf10.svg",cat:"reading"},
+"默读":{file:"kp-cfa89629.svg",cat:"reading"},
+"汉字字形结构":{file:"kp-19ccefad.svg",cat:"hanzi"},
+"书法作品幅式":{file:"kp-66bcd769.svg",cat:"hanzi"},
+"书体":{file:"kp-9fee3d93.svg",cat:"hanzi"},
+"寓言故事":{file:"kp-16336216.svg",cat:"idiom"},
+"哲人故事":{file:"kp-86f21ee4.svg",cat:"idiom"},
+"简评":{file:"kp-f93572dc.svg",cat:"reading"},
+"科学发现":{file:"kp-6491a8f5.svg",cat:"reading"},
+"猜想、验证与推理":{file:"kp-bf18b91a.svg",cat:"reading"},
+"社会公德":{file:"kp-565eb7c5.svg",cat:"fallback"},
+"成长故事":{file:"kp-95e1fc5a.svg",cat:"idiom"},
+"联想与想象":{file:"kp-3a9340a1.svg",cat:"reading"},
+"作品语言":{file:"kp-09c6425f.svg",cat:"reading"},
+"传记":{file:"kp-e4144bf0.svg",cat:"reading"},
+"革命领袖与先烈文学作品":{file:"kp-1a8da023.svg",cat:"idiom"},
+"革命题材影视作品":{file:"kp-6aa13391.svg",cat:"idiom"},
+"革命英雄事迹":{file:"kp-773252fa.svg",cat:"idiom"},
+"记人叙事类文本":{file:"kp-b57f3d0b.svg",cat:"reading"},
+"多媒介表达":{file:"kp-93d010fb.svg",cat:"reading"},
+"记实作文":{file:"kp-c6ab6f70.svg",cat:"reading"},
+"读书笔记":{file:"kp-f44d4b52.svg",cat:"reading"},
+"发言":{file:"kp-3e2e0b70.svg",cat:"fallback"},
+"观察":{file:"kp-38f90dde.svg",cat:"reading"},
+"习作素材":{file:"kp-e9e59935.svg",cat:"reading"},
+"书写规范":{file:"kp-cb3f4a99.svg",cat:"hanzi"},
+"研学活动方案":{file:"kp-b1194e41.svg",cat:"reading"},
+"未来生活":{file:"kp-8d90ee87.svg",cat:"reading"},
+"民乐":{file:"kp-34eae11c.svg",cat:"reading"},
+"传统工艺":{file:"kp-775f2327.svg",cat:"reading"},
+"科普作品":{file:"kp-c8473691.svg",cat:"reading"},
+"革命传统作品":{file:"kp-2d9eff8d.svg",cat:"idiom"},
+"家国情怀":{file:"kp-5ab72dde.svg",cat:"idiom"},
+"毛笔楷书":{file:"kp-163f5149.svg",cat:"hanzi"},
+"汉字组词特点":{file:"kp-bb548ccc.svg",cat:"hanzi"},
+"跨媒介阅读与运用":{file:"kp-6e488e53.svg",cat:"reading"},
+"资料运用":{file:"kp-c5fd02a9.svg",cat:"reading"},
+"调查访问":{file:"kp-de205d05.svg",cat:"reading"},
+"活动计划":{file:"kp-0909b65d.svg",cat:"reading"},
+"多媒介阅读":{file:"kp-9f1283d3.svg",cat:"reading"},
+"韵律":{file:"kp-528b1e3d.svg",cat:"poem"},
+"叙事性作品":{file:"kp-9b751015.svg",cat:"reading"},
+"文章表达方法":{file:"kp-e0748a01.svg",cat:"reading"},
+"作者思想感情":{file:"kp-37d52006.svg",cat:"reading"},
+"书法欣赏":{file:"kp-dcd33bca.svg",cat:"hanzi"},
+"书体演变":{file:"kp-6a22cf09.svg",cat:"hanzi"},
+"行楷":{file:"kp-1644b6c7.svg",cat:"hanzi"},
+"成语故事":{file:"kp-eb88f238.svg",cat:"idiom"},
+"短论":{file:"kp-93450c0b.svg",cat:"reading"},
+"技术发明":{file:"kp-18558863.svg",cat:"reading"},
+"思维方法":{file:"kp-ab698f43.svg",cat:"reading"},
+"中华传统美德":{file:"kp-0a15b8d4.svg",cat:"idiom"},
+"艺术形象":{file:"kp-e10ca605.svg",cat:"reading"},
+"细节描写":{file:"kp-597a5c15.svg",cat:"reading"},
+"故事情节":{file:"kp-469fe28a.svg",cat:"idiom"},
+"小说":{file:"kp-1fb52965.svg",cat:"reading"},
+"革命题材小说":{file:"kp-504b348b.svg",cat:"idiom"},
+"革命题材诗歌":{file:"kp-7e66bc3a.svg",cat:"poem"},
+"实用性文本":{file:"kp-c2ac7e08.svg",cat:"reading"},
+"书面叙写":{file:"kp-7e069bd0.svg",cat:"reading"},
+"常见应用文":{file:"kp-c705f1d3.svg",cat:"reading"},
+"想象作文":{file:"kp-752b3580.svg",cat:"reading"},
+"文明用语":{file:"kp-07d6790c.svg",cat:"reading"},
+"语气":{file:"kp-b77a2350.svg",cat:"reading"},
+"写作目的":{file:"kp-3ec5092e.svg",cat:"reading"},
+"行款":{file:"kp-f65c185d.svg",cat:"grammar"},
+"跨媒介表达":{file:"kp-2b044759.svg",cat:"reading"},
+"人工智能":{file:"kp-f068f0da.svg",cat:"reading"},
+"书画篆刻":{file:"kp-9eb01675.svg",cat:"hanzi"},
+"戏曲":{file:"kp-b63c72bc.svg",cat:"reading"},
+"文学作品":{file:"kp-a3cd2a26.svg",cat:"reading"},
+"科幻作品":{file:"kp-5e19efb0.svg",cat:"reading"},
+"爱国精神":{file:"kp-1dc044e3.svg",cat:"idiom"},
+"阅读方法":{file:"kp-f5e93934.svg",cat:"reading"},
+"硬笔楷书":{file:"kp-00b5e505.svg",cat:"hanzi"},
+"媒介表达效果":{file:"kp-f59d625c.svg",cat:"reading"},
+"资料查找":{file:"kp-4053d231.svg",cat:"reading"},
+"专题探究活动":{file:"kp-b32a75ab.svg",cat:"reading"},
+"活动总结":{file:"kp-94f8d77b.svg",cat:"reading"},
+"非连续性文本":{file:"kp-dcd676fa.svg",cat:"reading"},
+"节奏":{file:"kp-dd608458.svg",cat:"music"},
+"说明性文章":{file:"kp-8b9e0374.svg",cat:"reading"},
+"浏览":{file:"kp-9c5c5cdb.svg",cat:"reading"},
+"词语表达效果":{file:"kp-12a4ffdd.svg",cat:"grammar"},
+"中外饮食习惯":{file:"kp-7a97cf1d.svg",cat:"pe"},
+"姓名、称谓与问候的中外差异":{file:"kp-6130d548.svg",cat:"fallback"},
+"中外学校与家庭生活":{file:"kp-a79bd11f.svg",cat:"fallback"},
+"话轮转换":{file:"kp-2209af62.svg",cat:"fallback"},
+"生日与新年贺卡":{file:"kp-bca7062a.svg",cat:"fallback"},
+"操作指令类语篇":{file:"kp-55410623.svg",cat:"fallback"},
+"邀请卡":{file:"kp-634a7aa1.svg",cat:"fallback"},
+"书信类语篇":{file:"kp-2ce343a9.svg",cat:"reading"},
+"菜单类语篇":{file:"kp-38919839.svg",cat:"fallback"},
+"通知与启事类语篇":{file:"kp-c54676f3.svg",cat:"reading"},
+"配图故事与叙事性日记":{file:"kp-891a0ed3.svg",cat:"idiom"},
+"歌谣、歌曲与韵文":{file:"kp-766c4659.svg",cat:"music"},
+"购物单类语篇":{file:"kp-deab6adb.svg",cat:"fallback"},
+"日常简短对话与独白":{file:"kp-aefb1ddb.svg",cat:"fallback"},
+"提示牌与告示牌类语篇":{file:"kp-bfd0a8da.svg",cat:"fallback"},
+"简单图表类语篇":{file:"kp-92d2b1ff.svg",cat:"fallback"},
+"人物、物品与地点介绍":{file:"kp-0df1a29f.svg",cat:"fallback"},
+"视频类语篇":{file:"kp-482f88c3.svg",cat:"fallback"},
+"形容词的基本用法":{file:"kp-2723e685.svg",cat:"grammar"},
+"字母在单词中的发音":{file:"kp-6d63cf1c.svg",cat:"grammar"},
+"喜好与情感表达":{file:"kp-7ad091ef.svg",cat:"reading"},
+"礼貌用语":{file:"kp-3bdc6859.svg",cat:"reading"},
+"对赞扬的恰当回应":{file:"kp-f242671c.svg",cat:"fallback"},
+"感谢与道歉":{file:"kp-1b42f660.svg",cat:"fallback"},
+"分类记忆词汇":{file:"kp-ea63f7ee.svg",cat:"grammar"},
+"借助图片实物理解词义":{file:"kp-69038fc8.svg",cat:"grammar"},
+"在语境中理解词义":{file:"kp-5bdd49c6.svg",cat:"grammar"},
+"单词的音、形、义":{file:"kp-40c4765d.svg",cat:"grammar"},
+"根据听到的词语做事情":{file:"kp-e648b3a6.svg",cat:"grammar"},
+"有目的地提取所听信息":{file:"kp-437e51bc.svg",cat:"fallback"},
+"听懂简单小故事的大意":{file:"kp-6eb61530.svg",cat:"idiom"},
+"听懂课堂简短指令":{file:"kp-466bdb71.svg",cat:"fallback"},
+"用简单语句描述图片或事物":{file:"kp-50f5663c.svg",cat:"grammar"},
+"模仿说英语":{file:"kp-32d87101.svg",cat:"fallback"},
+"交流简单的个人与家庭信息":{file:"kp-a3c39018.svg",cat:"reading"},
+"演唱英语歌曲与歌谣":{file:"kp-3cd4f10a.svg",cat:"music"},
+"观看英语动画理解大意":{file:"kp-bf7f3a25.svg",cat:"reading"},
+"理解图片与图像传达的意义":{file:"kp-a43ff0d9.svg",cat:"reading"},
+"理解海报与封面等多模态语篇":{file:"kp-ff7143a5.svg",cat:"reading"},
+"与同伴合作学习":{file:"kp-ea43dc5f.svg",cat:"reading"},
+"保持英语学习兴趣":{file:"kp-011a5885.svg",cat:"matter"},
+"敢于开口、不怕出错":{file:"kp-40d38aec.svg",cat:"fallback"},
+"在新旧语言知识之间建立联系":{file:"kp-6fb893ca.svg",cat:"fallback"},
+"在词语与事物之间建立联系":{file:"kp-596719d0.svg",cat:"grammar"},
+"借助图表与思维导图整理":{file:"kp-3488e40e.svg",cat:"reading"},
+"在学习时集中注意力":{file:"kp-3b0294a7.svg",cat:"force"},
+"制订简单的学习计划":{file:"kp-9880bb2c.svg",cat:"matter"},
+"主动预习与复习":{file:"kp-b46539e9.svg",cat:"fallback"},
+"常见的动物及其生活环境":{file:"kp-e9a4eba8.svg",cat:"life"},
+"自然灾害与人身安全":{file:"kp-c398ce88.svg",cat:"earth"},
+"家庭与学校生活":{file:"kp-07b2cd6e.svg",cat:"fallback"},
+"个人喜好与情感表达":{file:"kp-7223015a.svg",cat:"reading"},
+"身边的事物与环境":{file:"kp-0950dc13.svg",cat:"fallback"},
+"时间管理与生活自理":{file:"kp-3a9e570a.svg",cat:"fallback"},
+"跨文化行为举止与待人接物礼仪":{file:"kp-9f70fb69.svg",cat:"reading"},
+"跨文化谈话禁忌":{file:"kp-ae878939.svg",cat:"reading"},
+"中外主要节日":{file:"kp-8286b842.svg",cat:"reading"},
+"问路用语":{file:"kp-4c3b6e25.svg",cat:"fallback"},
+"就医用语":{file:"kp-d04bf36e.svg",cat:"fallback"},
+"购物用语":{file:"kp-c7ebfd4d.svg",cat:"fallback"},
+"打电话用语":{file:"kp-e38e516b.svg",cat:"electric"},
+"请对方放慢或重复":{file:"kp-d7a4de69.svg",cat:"fallback"},
+"借助非语言线索理解他人":{file:"kp-56975666.svg",cat:"reading"},
+"借助手势等辅助表达":{file:"kp-21dbff51.svg",cat:"reading"},
+"地球与宇宙探索":{file:"kp-2f0f70ec.svg",cat:"earth"},
+"科学技术改变生活":{file:"kp-f1d77d62.svg",cat:"reading"},
+"段落主题句":{file:"kp-92e2c62e.svg",cat:"reading"},
+"图文关系":{file:"kp-b7f77481.svg",cat:"fallback"},
+"标题与图片提示":{file:"kp-23a616f7.svg",cat:"fallback"},
+"活动安排与计划类语篇":{file:"kp-9f2c92dc.svg",cat:"reading"},
+"问卷类语篇":{file:"kp-a59e5720.svg",cat:"fallback"},
+"规则类语篇":{file:"kp-3446abfd.svg",cat:"pe"},
+"动词 be 的用法":{file:"kp-b899116e.svg",cat:"grammar"},
+"简单拼读规则":{file:"kp-f1824eab.svg",cat:"pe"},
+"借助拼读规则拼读单词":{file:"kp-8328e952.svg",cat:"grammar"},
+"常见字母组合的读音":{file:"kp-09737268.svg",cat:"fallback"},
+"开音节与闭音节":{file:"kp-d2bed7f0.svg",cat:"pinyin"},
+"模仿英语的节奏":{file:"kp-4012b679.svg",cat:"music"},
+"朗读的语音正确与语调自然":{file:"kp-1e8a5804.svg",cat:"reading"},
+"句子的升调与降调":{file:"kp-918217f4.svg",cat:"grammar"},
+"句子重音":{file:"kp-b91515f4.svg",cat:"grammar"},
+"单词重音":{file:"kp-e1cb6a3f.svg",cat:"grammar"},
+"态度表达":{file:"kp-c3363979.svg",cat:"reading"},
+"对帮助的恰当回应":{file:"kp-9dbf4938.svg",cat:"fallback"},
+"对邀请的恰当回应":{file:"kp-552b47e9.svg",cat:"fallback"},
+"对请求的恰当回应":{file:"kp-fe56c791.svg",cat:"fallback"},
+"对祝愿的恰当回应":{file:"kp-b828f59f.svg",cat:"fallback"},
+"课堂指令用语":{file:"kp-816f5468.svg",cat:"fallback"},
+"常用短语与习惯用语":{file:"kp-ffb4c8ab.svg",cat:"grammar"},
+"一级词汇（听说认读）":{file:"kp-28ca138d.svg",cat:"grammar"},
+"二级词汇（约500词）":{file:"kp-072e25ef.svg",cat:"grammar"},
+"课外阅读量要求":{file:"kp-ba64c0d0.svg",cat:"reading"},
+"朗读对话与短文":{file:"kp-f027ce10.svg",cat:"reading"},
+"意群阅读":{file:"kp-94956160.svg",cat:"reading"},
+"借助图片理解语篇":{file:"kp-a08429d7.svg",cat:"reading"},
+"归纳故事的主要情节":{file:"kp-fb604520.svg",cat:"idiom"},
+"认读单词与短句":{file:"kp-bce63ca6.svg",cat:"grammar"},
+"大小写字母与常见标点":{file:"kp-a1d3b43d.svg",cat:"hanzi"},
+"正确书写字母、单词和句子":{file:"kp-9ed37ba3.svg",cat:"hanzi"},
+"仿写简单的句子":{file:"kp-e0a6abc5.svg",cat:"grammar"},
+"写出意思连贯的几句话":{file:"kp-d30fb463.svg",cat:"fallback"},
+"班级与学校规则":{file:"kp-48b80b69.svg",cat:"pe"},
+"常见的体育运动":{file:"kp-6d18dc8d.svg",cat:"force"},
+"同伴交往与友好互助":{file:"kp-e8f28874.svg",cat:"reading"},
+"中华文化":{file:"kp-6f0d4da9.svg",cat:"reading"},
+"文化自信":{file:"kp-c14ee5a8.svg",cat:"reading"},
+"长江流域文明":{file:"kp-7e2cadc6.svg",cat:"reading"},
+"黄河流域文明":{file:"kp-12109abb.svg",cat:"reading"},
+"中国共产党的根本宗旨":{file:"kp-f3777b99.svg",cat:"fallback"},
+"中国共产党革命历史":{file:"kp-a5d65a7f.svg",cat:"idiom"},
+"马克思主义中国化":{file:"kp-e301d4f3.svg",cat:"fallback"},
+"文化差异":{file:"kp-df279219.svg",cat:"reading"},
+"文明交流互鉴":{file:"kp-a356ef1e.svg",cat:"reading"},
+"和而不同":{file:"kp-9064cd17.svg",cat:"fallback"},
+"中国人民解放军军旗":{file:"kp-bda85523.svg",cat:"fallback"},
+"封建专制政治":{file:"kp-a01fcc5a.svg",cat:"fallback"},
+"以人民为中心":{file:"kp-c127e9a7.svg",cat:"fallback"},
+"人民民主":{file:"kp-6045325f.svg",cat:"fallback"},
+"社会主义":{file:"kp-c8d4eda4.svg",cat:"fallback"},
+"人民军队称谓演变":{file:"kp-6bd12e48.svg",cat:"fallback"},
+"人民军队英雄人物":{file:"kp-0045ca5c.svg",cat:"idiom"},
+"人民军队英雄气概":{file:"kp-acd2c7a0.svg",cat:"idiom"},
+"人民军队革命历史":{file:"kp-a370a5e3.svg",cat:"idiom"},
+"人民军队革命精神":{file:"kp-e580c928.svg",cat:"idiom"},
+"伟大建党精神":{file:"kp-69643e25.svg",cat:"reading"},
+"长征精神":{file:"kp-f9785100.svg",cat:"reading"},
+"五四精神":{file:"kp-182154f2.svg",cat:"reading"},
+"烟酒":{file:"kp-88f4ee40.svg",cat:"fallback"},
+"性侵害":{file:"kp-874267b4.svg",cat:"fallback"},
+"人民至上、生命至上":{file:"kp-d6cdc286.svg",cat:"fallback"},
+"突发公共卫生事件":{file:"kp-05e45cb0.svg",cat:"life"},
+"公共卫生事件":{file:"kp-02a1a3a9.svg",cat:"life"},
+"公共卫生规则":{file:"kp-7d85b998.svg",cat:"life"},
+"社会管控措施":{file:"kp-fa26f7e5.svg",cat:"fallback"},
+"毒品":{file:"kp-5eee6d08.svg",cat:"fallback"},
+"个人行为规范":{file:"kp-5071ba4d.svg",cat:"grammar"},
+"个人防护":{file:"kp-8db79d64.svg",cat:"fallback"},
+"团队精神":{file:"kp-c2cb06c3.svg",cat:"reading"},
+"公共财物":{file:"kp-99bcaae9.svg",cat:"fallback"},
+"文明规范":{file:"kp-dc5508a3.svg",cat:"grammar"},
+"亲子沟通":{file:"kp-605da10f.svg",cat:"reading"},
+"道德良知":{file:"kp-242bac1f.svg",cat:"fallback"},
+"自强":{file:"kp-0d276ac6.svg",cat:"fallback"},
+"自爱":{file:"kp-8106ffb4.svg",cat:"fallback"},
+"中华民族伟大复兴":{file:"kp-4c93712f.svg",cat:"reading"},
+"中国特色社会主义建设成就":{file:"kp-2bf148f5.svg",cat:"fallback"},
+"改革开放成就":{file:"kp-0a43b38c.svg",cat:"fallback"},
+"马克思主义指导地位的根本制度":{file:"kp-cb640411.svg",cat:"fallback"},
+"中国特色社会主义新时代":{file:"kp-edc363ae.svg",cat:"fallback"},
+"中国特色社会主义道路":{file:"kp-ae260b6c.svg",cat:"fallback"},
+"中国特色社会主义共同理想":{file:"kp-770e899b.svg",cat:"fallback"},
+"理想信念":{file:"kp-5ff0abab.svg",cat:"fallback"},
+"共产主义远大理想":{file:"kp-fc5e6655.svg",cat:"fallback"},
+"人类命运共同体":{file:"kp-8ec0fe63.svg",cat:"fallback"},
+"世界发展大势":{file:"kp-b6ed917a.svg",cat:"fallback"},
+"百年未有之大变局":{file:"kp-596d46c5.svg",cat:"fallback"},
+"公民":{file:"kp-dee5e6a7.svg",cat:"fallback"},
+"公民义务履行方式和途径":{file:"kp-ec332edd.svg",cat:"fallback"},
+"违法犯罪法律后果":{file:"kp-c021ddcc.svg",cat:"fallback"},
+"法律责任":{file:"kp-2749a916.svg",cat:"fallback"},
+"公民权利行使方式和途径":{file:"kp-724dbd6e.svg",cat:"fallback"},
+"违法犯罪危害":{file:"kp-b10d7f35.svg",cat:"fallback"},
+"公正":{file:"kp-ef2a10a8.svg",cat:"fallback"},
+"责任":{file:"kp-0623b555.svg",cat:"fallback"},
+"公共参与":{file:"kp-204b3dd9.svg",cat:"fallback"},
+"社会主义制度":{file:"kp-a6b61fa0.svg",cat:"fallback"},
+"依法维权":{file:"kp-c0029d57.svg",cat:"fallback"},
+"法律维权途径":{file:"kp-b02a2bf2.svg",cat:"fallback"},
+"网络保护":{file:"kp-02213f42.svg",cat:"life"},
+"危害国家安全行为":{file:"kp-4ff7d4c1.svg",cat:"pe"},
+"食品安全":{file:"kp-0e8032df.svg",cat:"pe"},
+"食品安全规定":{file:"kp-6cc6608e.svg",cat:"pe"},
+"国家安全":{file:"kp-6a5021ba.svg",cat:"pe"},
+"危害国家安全行为防范措施":{file:"kp-56a18f32.svg",cat:"pe"},
+"社会安全维护技能":{file:"kp-2f8f0408.svg",cat:"pe"},
+"社会安全":{file:"kp-02dd9501.svg",cat:"pe"},
+"家庭保护":{file:"kp-2b02618c.svg",cat:"life"},
+"未成年人不良行为的危害":{file:"kp-89a3f90c.svg",cat:"fallback"},
+"未成年人违法犯罪":{file:"kp-636dce38.svg",cat:"fallback"},
+"未成年人权利":{file:"kp-ae237e37.svg",cat:"fallback"},
+"预防未成年人犯罪":{file:"kp-5bfae787.svg",cat:"pe"},
+"学校保护":{file:"kp-5cacceb5.svg",cat:"life"},
+"社会保护":{file:"kp-6040edc2.svg",cat:"life"},
+"违法犯罪特点":{file:"kp-31a4855f.svg",cat:"fallback"},
+"法律面前人人平等":{file:"kp-0e5e4fb3.svg",cat:"fallback"},
+"法治思维与法治方式":{file:"kp-ede39ac0.svg",cat:"reading"},
+"中国古代代表性科技成果":{file:"kp-2ac91988.svg",cat:"engineering"},
+"中国共产党领导新中国成立":{file:"kp-b10beada.svg",cat:"fallback"},
+"新中国成立以来的伟大成就":{file:"kp-9681c7e4.svg",cat:"fallback"},
+"民族文化":{file:"kp-60924177.svg",cat:"reading"},
+"革命英雄人物故事":{file:"kp-5d0ec655.svg",cat:"idiom"},
+"中国人的家庭观念":{file:"kp-1ea13386.svg",cat:"fallback"},
+"家庭历史":{file:"kp-94ebe98d.svg",cat:"reading"},
+"优秀家风":{file:"kp-74dced17.svg",cat:"earth"},
+"仁爱":{file:"kp-831e6a9d.svg",cat:"fallback"},
+"谦逊":{file:"kp-91994462.svg",cat:"fallback"},
+"中华民族传统美德":{file:"kp-992f79e8.svg",cat:"idiom"},
+"倾听与表达":{file:"kp-d5dded27.svg",cat:"reading"},
+"隐私保护":{file:"kp-15be7f0f.svg",cat:"life"},
+"挫折":{file:"kp-18114638.svg",cat:"fallback"},
+"消极情绪":{file:"kp-a4ce058d.svg",cat:"fallback"},
+"抗挫折能力":{file:"kp-431fc1ed.svg",cat:"force"},
+"学习兴趣":{file:"kp-f46ce493.svg",cat:"matter"},
+"学习困难":{file:"kp-bbdc2e28.svg",cat:"matter"},
+"自主学习":{file:"kp-6821f379.svg",cat:"matter"},
+"健康人格":{file:"kp-b632ff5b.svg",cat:"life"},
+"自我接纳":{file:"kp-e7e4f012.svg",cat:"pe"},
+"自我认识":{file:"kp-aa29e804.svg",cat:"pe"},
+"生命的珍贵":{file:"kp-ea068372.svg",cat:"fallback"},
+"生命的唯一性":{file:"kp-2a7fa616.svg",cat:"fallback"},
+"安全自律意识":{file:"kp-6baa0f97.svg",cat:"pe"},
+"集体荣誉":{file:"kp-d2afc9b4.svg",cat:"fallback"},
+"公共设施":{file:"kp-ae684ac5.svg",cat:"fallback"},
+"生活必要开支":{file:"kp-81ad1bba.svg",cat:"fallback"},
+"家庭经济来源":{file:"kp-86865c10.svg",cat:"fallback"},
+"社会主义核心价值观":{file:"kp-b7e69bb3.svg",cat:"fallback"},
+"网络道德规范":{file:"kp-f2b5f2b7.svg",cat:"grammar"},
+"邻里和睦相处":{file:"kp-d0bfb1ba.svg",cat:"fallback"},
+"职业平等":{file:"kp-e0253540.svg",cat:"fallback"},
+"劳动者":{file:"kp-61ee1f46.svg",cat:"fallback"},
+"台湾是中国不可分割的一部分":{file:"kp-a4f2cde6.svg",cat:"fallback"},
+"家乡发展":{file:"kp-41b96048.svg",cat:"fallback"},
+"平等":{file:"kp-530fa543.svg",cat:"fallback"},
+"宪法关于国家统一和民族团结的规定":{file:"kp-b3cec1ac.svg",cat:"art"},
+"民主":{file:"kp-a0e3a4ec.svg",cat:"fallback"},
+"民主管理":{file:"kp-9bc5c000.svg",cat:"fallback"},
+"民主参与":{file:"kp-9898e2d5.svg",cat:"fallback"},
+"国家统一":{file:"kp-2d5af5de.svg",cat:"fallback"},
+"环境保护法":{file:"kp-5c9c5fdc.svg",cat:"life"},
+"道路交通安全法":{file:"kp-586320a2.svg",cat:"pe"},
+"民族团结":{file:"kp-ca3f19a8.svg",cat:"art"},
+"消防法":{file:"kp-6cef407b.svg",cat:"fallback"},
+"国家领土":{file:"kp-70e68e8c.svg",cat:"fallback"},
+"法律保护作用":{file:"kp-f14a3a95.svg",cat:"life"},
+"规则制定程序":{file:"kp-513fd200.svg",cat:"pe"},
+"中国共产党":{file:"kp-c9838515.svg",cat:"fallback"},
+"党的领导":{file:"kp-56b958cf.svg",cat:"fallback"},
+"党和国家主要领导人":{file:"kp-718a3c90.svg",cat:"fallback"},
+"毛泽东等老一辈无产阶级革命家":{file:"kp-f11e0b3a.svg",cat:"idiom"},
+"中华人民共和国成立":{file:"kp-fd45eb13.svg",cat:"reading"},
+"中国共产党百年奋斗重大成就":{file:"kp-43f684f2.svg",cat:"fallback"},
+"中华人民共和国":{file:"kp-025fceab.svg",cat:"reading"},
+"56个民族":{file:"kp-28fa2046.svg",cat:"fallback"},
+"国歌":{file:"kp-68e4531e.svg",cat:"music"},
+"全民国家安全教育日":{file:"kp-5707224d.svg",cat:"pe"},
+"国家象征":{file:"kp-599c5c5c.svg",cat:"fallback"},
+"人民币":{file:"kp-6a418148.svg",cat:"fallback"},
+"中国人":{file:"kp-308d5ff8.svg",cat:"fallback"},
+"中国版图":{file:"kp-2c034abb.svg",cat:"fallback"},
+"中国版图形状与轮廓":{file:"kp-7f1bc4dc.svg",cat:"art"},
+"统一的多民族国家":{file:"kp-8f446809.svg",cat:"fallback"},
+"中共中央总书记":{file:"kp-58c8156b.svg",cat:"fallback"},
+"党徽":{file:"kp-671de58e.svg",cat:"fallback"},
+"党旗":{file:"kp-591284b9.svg",cat:"fallback"},
+"国家主席":{file:"kp-ebdf5142.svg",cat:"fallback"},
+"中国少年先锋队":{file:"kp-0a39233a.svg",cat:"fallback"},
+"中国少年先锋队队徽":{file:"kp-dad7e878.svg",cat:"fallback"},
+"中国少年先锋队队旗":{file:"kp-ebe500a2.svg",cat:"fallback"},
+"中国少年先锋队由来":{file:"kp-cb8bcbb3.svg",cat:"fallback"},
+"当代英雄模范人物事迹":{file:"kp-bc170acb.svg",cat:"idiom"},
+"革命领袖和英雄人物的伟大精神":{file:"kp-1a591c75.svg",cat:"idiom"},
+"英雄模范人物":{file:"kp-0b8aabcc.svg",cat:"idiom"},
+"英雄人物":{file:"kp-706c64f2.svg",cat:"idiom"},
+"革命领袖":{file:"kp-1070f791.svg",cat:"idiom"},
+"中国人民抗日战争胜利纪念日":{file:"kp-c0cb30a2.svg",cat:"fallback"},
+"烈士纪念日":{file:"kp-69d3d62b.svg",cat:"fallback"},
+"南京大屠杀死难者国家公祭日":{file:"kp-8d1f4f06.svg",cat:"fallback"},
+"光盘行动":{file:"kp-285b7e2a.svg",cat:"light"},
+"家庭树":{file:"kp-32f3ab92.svg",cat:"fallback"},
+"孝亲敬长":{file:"kp-003b58e6.svg",cat:"fallback"},
+"自强不息":{file:"kp-0c8016f0.svg",cat:"fallback"},
+"自强不息精神":{file:"kp-15161f76.svg",cat:"reading"},
+"环境卫生":{file:"kp-32cca369.svg",cat:"pe"},
+"个人仪表":{file:"kp-46842d21.svg",cat:"fallback"},
+"个人卫生习惯":{file:"kp-86aebe7a.svg",cat:"pe"},
+"问题与困难应对":{file:"kp-206cb9b3.svg",cat:"fallback"},
+"消极情绪调节":{file:"kp-a208635b.svg",cat:"pe"},
+"公共环境卫生":{file:"kp-810b62d8.svg",cat:"pe"},
+"报警常识":{file:"kp-233d5c45.svg",cat:"fallback"},
+"安全隐患":{file:"kp-cb784134.svg",cat:"pe"},
+"不安全因素":{file:"kp-d8e7597e.svg",cat:"pe"},
+"公共设施使用规则":{file:"kp-41019b6f.svg",cat:"pe"},
+"公共场所安全标志":{file:"kp-c4721ac4.svg",cat:"pe"},
+"交通信号灯":{file:"kp-ef966352.svg",cat:"pe"},
+"交通标志":{file:"kp-dac73ea0.svg",cat:"pe"},
+"动植物保护":{file:"kp-45291fda.svg",cat:"life"},
+"动物保护":{file:"kp-9610611e.svg",cat:"life"},
+"植物保护":{file:"kp-26382c49.svg",cat:"life"},
+"自然环境保护":{file:"kp-8fcb2fa4.svg",cat:"life"},
+"认真负责":{file:"kp-6eca0002.svg",cat:"fallback"},
+"合作":{file:"kp-e673449d.svg",cat:"reading"},
+"家乡发展变化":{file:"kp-8d13432f.svg",cat:"matter"},
+"家乡物产":{file:"kp-018f8d9d.svg",cat:"fallback"},
+"家乡风景名胜":{file:"kp-f9ef00a9.svg",cat:"earth"},
+"自然美":{file:"kp-463a8f75.svg",cat:"fallback"},
+"关爱他人":{file:"kp-d3b43fa8.svg",cat:"fallback"},
+"助人为乐":{file:"kp-78f7e1df.svg",cat:"fallback"},
+"互助":{file:"kp-7454d8ef.svg",cat:"fallback"},
+"分享":{file:"kp-c31f48f8.svg",cat:"fallback"},
+"诚实":{file:"kp-d7bb6205.svg",cat:"fallback"},
+"他人优点":{file:"kp-ce8c5886.svg",cat:"fallback"},
+"学习成绩":{file:"kp-8488e5ce.svg",cat:"fallback"},
+"成长与进步":{file:"kp-24fa66af.svg",cat:"reading"},
+"探究":{file:"kp-5a72d374.svg",cat:"reading"},
+"时间管理":{file:"kp-37223ac5.svg",cat:"fallback"},
+"是非辨别":{file:"kp-496c9b11.svg",cat:"fallback"},
+"知错能改":{file:"kp-fa548184.svg",cat:"fallback"},
+"坚持":{file:"kp-5207208b.svg",cat:"fallback"},
+"问题解决":{file:"kp-520f9e6c.svg",cat:"fallback"},
+"求助":{file:"kp-a907105c.svg",cat:"fallback"},
+"自我激励":{file:"kp-82c0294e.svg",cat:"fallback"},
+"诚实守信":{file:"kp-bb71c4ff.svg",cat:"fallback"},
+"国歌奏唱规定":{file:"kp-0af1c89c.svg",cat:"music"},
+"国徽悬挂规定":{file:"kp-723cfc94.svg",cat:"fallback"},
+"国旗悬挂规定":{file:"kp-5b0be72a.svg",cat:"fallback"},
+"中小学生守则":{file:"kp-ede9bf6b.svg",cat:"fallback"},
+"学校规则":{file:"kp-6be2b9a3.svg",cat:"pe"},
+"目标制定":{file:"kp-0b393c25.svg",cat:"fallback"},
+"学习计划":{file:"kp-99d0dfe7.svg",cat:"matter"},
+"生活规律":{file:"kp-b52b2250.svg",cat:"fallback"},
+"作息计划":{file:"kp-d3cea8db.svg",cat:"pe"},
+"责任意识":{file:"kp-fc8b8611.svg",cat:"fallback"},
+"师生交往":{file:"kp-e052d645.svg",cat:"reading"},
+"学校环境":{file:"kp-7353deb0.svg",cat:"fallback"},
+"学生身份变化":{file:"kp-0bc981ed.svg",cat:"matter"},
+"动物饲养":{file:"kp-2ce113ee.svg",cat:"life"},
+"发育":{file:"kp-7c8e4703.svg",cat:"life"},
+"动物生殖方式":{file:"kp-7ad509fb.svg",cat:"life"},
+"生物灭绝":{file:"kp-5a85edd4.svg",cat:"life"},
+"灭绝生物与现生生物的相似性":{file:"kp-5235ccff.svg",cat:"life"},
+"灭绝生物":{file:"kp-fe2460b0.svg",cat:"life"},
+"遗传":{file:"kp-367ac903.svg",cat:"life"},
+"遗传与变异":{file:"kp-d1b4b6d6.svg",cat:"life"},
+"变异":{file:"kp-4be0eb8d.svg",cat:"life"},
+"青春期保健":{file:"kp-eaf65e44.svg",cat:"life"},
+"青春期特征":{file:"kp-91a496a7.svg",cat:"life"},
+"青春期":{file:"kp-1dce5daa.svg",cat:"life"},
+"生殖":{file:"kp-1b52354c.svg",cat:"life"},
+"受精卵":{file:"kp-f2c7b82d.svg",cat:"life"},
+"环境因素":{file:"kp-83c18e87.svg",cat:"life"},
+"动植物生命周期":{file:"kp-294702aa.svg",cat:"life"},
+"植物栽培":{file:"kp-e9452574.svg",cat:"life"},
+"植物生长发育过程":{file:"kp-7999dbc9.svg",cat:"life"},
+"营养繁殖":{file:"kp-a0fd2aa3.svg",cat:"life"},
+"病毒繁殖方式":{file:"kp-7f7df7d7.svg",cat:"life"},
+"天文观测":{file:"kp-c431edf5.svg",cat:"earth"},
+"制订探究计划":{file:"kp-1b428eae.svg",cat:"reading"},
+"北极星辨认方向":{file:"kp-07683c2d.svg",cat:"earth"},
+"天体运动与周期性自然现象的关系":{file:"kp-ee5cb480.svg",cat:"reading"},
+"太阳位置变化":{file:"kp-fed0e586.svg",cat:"force"},
+"天体东升西落":{file:"kp-f84ba665.svg",cat:"earth"},
+"太阳视运动":{file:"kp-ad753dda.svg",cat:"force"},
+"行星":{file:"kp-79e4dc68.svg",cat:"earth"},
+"恒星":{file:"kp-ca0f82ac.svg",cat:"earth"},
+"地球":{file:"kp-1f02f411.svg",cat:"earth"},
+"地球的行星属性":{file:"kp-34942087.svg",cat:"earth"},
+"地球的宇宙环境":{file:"kp-7535f46f.svg",cat:"earth"},
+"太阳系八大行星相对位置":{file:"kp-0d039025.svg",cat:"force"},
+"太阳":{file:"kp-d32b7666.svg",cat:"light"},
+"地球自转和公转":{file:"kp-6cc13279.svg",cat:"earth"},
+"正午影长季节变化":{file:"kp-92a01124.svg",cat:"light"},
+"季节变化对动植物的影响":{file:"kp-09280ec9.svg",cat:"light"},
+"季节变化":{file:"kp-26cd9cde.svg",cat:"matter"},
+"季节变化的影响":{file:"kp-24f5b078.svg",cat:"light"},
+"季节变化对动植物和人类生活的影响":{file:"kp-f888039d.svg",cat:"light"},
+"日地关系":{file:"kp-40ffcb0b.svg",cat:"earth"},
+"地月关系":{file:"kp-52b2aa46.svg",cat:"earth"},
+"地球、月球和太阳的相互关系":{file:"kp-4c91cace.svg",cat:"light"},
+"地球、月球和太阳的运动关系":{file:"kp-62b5797d.svg",cat:"force"},
+"月球":{file:"kp-40c4a978.svg",cat:"earth"},
+"月相":{file:"kp-8ce072f6.svg",cat:"fallback"},
+"常见天文现象":{file:"kp-3859f1bc.svg",cat:"fallback"},
+"人造卫星":{file:"kp-1547b48d.svg",cat:"earth"},
+"深空探测":{file:"kp-7059a090.svg",cat:"earth"},
+"航天事业发展历程":{file:"kp-aea660bc.svg",cat:"earth"},
+"载人航天":{file:"kp-35fb4fc1.svg",cat:"earth"},
+"月球探测":{file:"kp-97a81eda.svg",cat:"earth"},
+"宇宙探测":{file:"kp-5c03fca9.svg",cat:"earth"},
+"太空环境对人体健康的影响":{file:"kp-a6b3cb83.svg",cat:"light"},
+"太空探索":{file:"kp-dfd681d9.svg",cat:"earth"},
+"能量变化":{file:"kp-065bd418.svg",cat:"matter"},
+"能量转移":{file:"kp-294212d9.svg",cat:"matter"},
+"实验设计":{file:"kp-fe3e4f5b.svg",cat:"reading"},
+"可持续发展":{file:"kp-5e2872ce.svg",cat:"earth"},
+"能量转化":{file:"kp-c22fc952.svg",cat:"matter"},
+"能的形式":{file:"kp-7e85b14c.svg",cat:"matter"},
+"能量形式":{file:"kp-a6ca7562.svg",cat:"matter"},
+"能源":{file:"kp-32fc4b5f.svg",cat:"matter"},
+"地热能":{file:"kp-ae435415.svg",cat:"matter"},
+"摄氏度":{file:"kp-d9ea4c09.svg",cat:"matter"},
+"热传递方向":{file:"kp-3c4093fb.svg",cat:"matter"},
+"热传递影响因素":{file:"kp-95a6d7c6.svg",cat:"light"},
+"热传递方式":{file:"kp-04b4dd51.svg",cat:"matter"},
+"现象记录":{file:"kp-d9e7831b.svg",cat:"matter"},
+"水结冰体积膨胀":{file:"kp-ddc65686.svg",cat:"matter"},
+"动能":{file:"kp-60b3795b.svg",cat:"matter"},
+"验收标准":{file:"kp-283d5ee2.svg",cat:"engineering"},
+"实物模型评价":{file:"kp-c81a7677.svg",cat:"engineering"},
+"设计方案因素关系":{file:"kp-b75e101d.svg",cat:"reading"},
+"设计方案影响因素":{file:"kp-bd8fe9a0.svg",cat:"reading"},
+"设计草图":{file:"kp-3b1e6cd5.svg",cat:"reading"},
+"设计方案评价与优化":{file:"kp-4c97c0c9.svg",cat:"reading"},
+"方案可行性":{file:"kp-424a3f33.svg",cat:"engineering"},
+"方案合理性":{file:"kp-043f0b65.svg",cat:"engineering"},
+"草图":{file:"kp-541c93ed.svg",cat:"engineering"},
+"论证":{file:"kp-b46a4641.svg",cat:"fallback"},
+"具体形象思维":{file:"kp-56c47612.svg",cat:"reading"},
+"创意表达":{file:"kp-b6fcc631.svg",cat:"reading"},
+"创造性思维方法":{file:"kp-a10be546.svg",cat:"reading"},
+"设计思路":{file:"kp-634d311d.svg",cat:"reading"},
+"设计方案":{file:"kp-e01f367b.svg",cat:"reading"},
+"工程设计":{file:"kp-dc074d2b.svg",cat:"reading"},
+"解决方案":{file:"kp-de842a6c.svg",cat:"engineering"},
+"限制条件":{file:"kp-1257a91b.svg",cat:"engineering"},
+"设计问题":{file:"kp-20ccd038.svg",cat:"reading"},
+"工程定义与界定":{file:"kp-881fe279.svg",cat:"engineering"},
+"工程需求":{file:"kp-1ab443a0.svg",cat:"engineering"},
+"工程问题定义与界定":{file:"kp-c62c0217.svg",cat:"matter"},
+"工程问题":{file:"kp-f175f728.svg",cat:"matter"},
+"常见工具":{file:"kp-17b87ccc.svg",cat:"engineering"},
+"设计方案物化":{file:"kp-803d4fc5.svg",cat:"reading"},
+"制作问题":{file:"kp-fc3f8292.svg",cat:"engineering"},
+"制作顺序":{file:"kp-89341c05.svg",cat:"engineering"},
+"材料加工":{file:"kp-1e622923.svg",cat:"matter"},
+"实物模型设计与制作":{file:"kp-71c1a19c.svg",cat:"reading"},
+"实物模型制作":{file:"kp-3ad212b4.svg",cat:"engineering"},
+"实物制作":{file:"kp-23a5c68d.svg",cat:"engineering"},
+"改进方案":{file:"kp-e58d8d8e.svg",cat:"engineering"},
+"迭代改进":{file:"kp-2fc0e4eb.svg",cat:"engineering"},
+"实物模型改进":{file:"kp-a96687e0.svg",cat:"engineering"},
+"成果展示":{file:"kp-dd942604.svg",cat:"reading"},
+"动物感知环境的器官":{file:"kp-91d518a7.svg",cat:"life"},
+"动物感知环境的结构":{file:"kp-2932f51a.svg",cat:"matter"},
+"人体对环境刺激的反应":{file:"kp-66f733bf.svg",cat:"life"},
+"消化与吸收":{file:"kp-40556d0c.svg",cat:"life"},
+"食物中的能量":{file:"kp-f6801929.svg",cat:"life"},
+"主要营养物质":{file:"kp-0883f45e.svg",cat:"matter"},
+"人体主要营养物质":{file:"kp-48b26dfb.svg",cat:"matter"},
+"动物维持生命的条件":{file:"kp-78a67dd6.svg",cat:"life"},
+"物质和能量的获取":{file:"kp-b395b47b.svg",cat:"matter"},
+"动物营养方式":{file:"kp-84744d2c.svg",cat:"life"},
+"生物的营养方式":{file:"kp-5b7e1438.svg",cat:"life"},
+"动物的营养来源":{file:"kp-6d0d7819.svg",cat:"life"},
+"生物对环境的依赖":{file:"kp-335e20e2.svg",cat:"life"},
+"植物和动物的基本生存需要":{file:"kp-b1fbab7e.svg",cat:"life"},
+"植物和动物生存需要的差异":{file:"kp-1c61d758.svg",cat:"life"},
+"植物和动物生存、生长所需条件":{file:"kp-cb53093a.svg",cat:"life"},
+"植物生存和生长的条件":{file:"kp-67c92af9.svg",cat:"life"},
+"阳光":{file:"kp-7eaa0b5a.svg",cat:"light"},
+"植物的营养":{file:"kp-ff191b65.svg",cat:"life"},
+"植物器官的功能":{file:"kp-209b13ca.svg",cat:"life"},
+"生物多样性保护":{file:"kp-7aeb6b68.svg",cat:"life"},
+"人类活动对生态环境的影响":{file:"kp-2244228d.svg",cat:"reading"},
+"濒危植物保护":{file:"kp-9e2d68f3.svg",cat:"life"},
+"濒危动植物保护":{file:"kp-7593580d.svg",cat:"life"},
+"濒危动植物及其产品贸易":{file:"kp-c6153dee.svg",cat:"life"},
+"不合理开发活动对环境的影响":{file:"kp-1857a088.svg",cat:"reading"},
+"野生动物保护":{file:"kp-0dfd13eb.svg",cat:"life"},
+"环境问题成因":{file:"kp-1041d8da.svg",cat:"fallback"},
+"地球共同家园":{file:"kp-cbf0bcaa.svg",cat:"earth"},
+"地球家园":{file:"kp-02c0a673.svg",cat:"life"},
+"经济发展与生态环境保护关系":{file:"kp-6f91d378.svg",cat:"life"},
+"人类活动对环境的影响":{file:"kp-0826329d.svg",cat:"reading"},
+"人类生活与自然环境的关系":{file:"kp-a40a947f.svg",cat:"life"},
+"人类与自然环境关系":{file:"kp-57224450.svg",cat:"life"},
+"信息收集与交流":{file:"kp-d98dd354.svg",cat:"reading"},
+"自然资源与生产生活的关系":{file:"kp-81c071b9.svg",cat:"matter"},
+"我国常见自然灾害":{file:"kp-71b0071c.svg",cat:"earth"},
+"防灾减灾":{file:"kp-c290081b.svg",cat:"earth"},
+"应急逃生":{file:"kp-ae1394c5.svg",cat:"earth"},
+"自然灾害影响":{file:"kp-14305028.svg",cat:"light"},
+"自然灾害对生产生活的影响":{file:"kp-366790e7.svg",cat:"light"},
+"自然灾害":{file:"kp-307fdc6e.svg",cat:"earth"},
+"海洋生物资源":{file:"kp-9cdebb1a.svg",cat:"life"},
+"海洋能源":{file:"kp-42a98de9.svg",cat:"matter"},
+"海洋矿产资源":{file:"kp-b85bce64.svg",cat:"matter"},
+"矿产资源利用":{file:"kp-e8ffcdcb.svg",cat:"matter"},
+"矿产资源":{file:"kp-4231925a.svg",cat:"matter"},
+"自然资源循环利用":{file:"kp-61266e6a.svg",cat:"matter"},
+"自然资源":{file:"kp-85443ef0.svg",cat:"matter"},
+"不可再生资源":{file:"kp-28ae8ca8.svg",cat:"matter"},
+"自然资源合理利用措施":{file:"kp-aa13abcb.svg",cat:"matter"},
+"土壤与农业生产的关系":{file:"kp-47f3f597.svg",cat:"matter"},
+"材料回收利用":{file:"kp-fc69d23d.svg",cat:"matter"},
+"可回收材料":{file:"kp-08ccf2bc.svg",cat:"matter"},
+"资源循环利用":{file:"kp-e6e7d3bc.svg",cat:"matter"},
+"废旧材料分类回收":{file:"kp-ab70c3bb.svg",cat:"reading"},
+"溶解程度":{file:"kp-6cd02499.svg",cat:"matter"},
+"物质的溶解":{file:"kp-070ed895.svg",cat:"matter"},
+"物质的溶解性":{file:"kp-975aa7eb.svg",cat:"matter"},
+"物质的变化":{file:"kp-4a99534f.svg",cat:"matter"},
+"对比实验":{file:"kp-1616ce6e.svg",cat:"reading"},
+"物理变化与化学变化":{file:"kp-c54a461f.svg",cat:"matter"},
+"化学变化":{file:"kp-6b0065c0.svg",cat:"matter"},
+"物理变化":{file:"kp-d63d41e9.svg",cat:"matter"},
+"熔化":{file:"kp-c40dcd96.svg",cat:"matter"},
+"气体的特征":{file:"kp-00c6595f.svg",cat:"matter"},
+"液体的特征":{file:"kp-8a33d8fd.svg",cat:"matter"},
+"固体的特征":{file:"kp-8fcecf7f.svg",cat:"matter"},
+"凝固":{file:"kp-9f030553.svg",cat:"matter"},
+"物质三态的特征":{file:"kp-9a2a4d28.svg",cat:"matter"},
+"物质的三态":{file:"kp-388d48af.svg",cat:"matter"},
+"大气":{file:"kp-62029e91.svg",cat:"matter"},
+"大气运动":{file:"kp-b14cef55.svg",cat:"force"},
+"地球内部圈层结构与火山地震成因":{file:"kp-013e3ec9.svg",cat:"matter"},
+"地球内部结构":{file:"kp-cd5230f3.svg",cat:"matter"},
+"地球内部圈层结构":{file:"kp-b7f363a6.svg",cat:"matter"},
+"水对地表形态的作用":{file:"kp-620d64f5.svg",cat:"matter"},
+"岩石的外部特征":{file:"kp-8956eb3d.svg",cat:"matter"},
+"矿物":{file:"kp-e614f228.svg",cat:"matter"},
+"岩石特征":{file:"kp-2671b730.svg",cat:"matter"},
+"黏质土":{file:"kp-353b21f9.svg",cat:"fallback"},
+"壤质土":{file:"kp-7f590466.svg",cat:"fallback"},
+"砂质土":{file:"kp-b901e03b.svg",cat:"fallback"},
+"土壤与植物生长":{file:"kp-2e5f02be.svg",cat:"matter"},
+"土壤成分":{file:"kp-1826abdb.svg",cat:"matter"},
+"土壤组成与植物生长":{file:"kp-bd1692f4.svg",cat:"matter"},
+"土壤生物栖息地":{file:"kp-78bec135.svg",cat:"matter"},
+"土壤观察":{file:"kp-6bd479dc.svg",cat:"reading"},
+"土壤质地":{file:"kp-103dd86a.svg",cat:"matter"},
+"土壤对动植物生存的作用":{file:"kp-6cb5d326.svg",cat:"matter"},
+"天气变化的影响":{file:"kp-66c32a61.svg",cat:"light"},
+"天气变化对动植物和人类生活的影响":{file:"kp-77ee8ff6.svg",cat:"light"},
+"天气对动植物和人类生活的影响":{file:"kp-cd28172e.svg",cat:"light"},
+"气温变化":{file:"kp-a71a5dc8.svg",cat:"matter"},
+"气温日变化":{file:"kp-e16b081e.svg",cat:"matter"},
+"气温计":{file:"kp-1ea37fe3.svg",cat:"earth"},
+"气象数据与天气状况的关系":{file:"kp-e9b5d376.svg",cat:"earth"},
+"天气预报":{file:"kp-a68661fb.svg",cat:"earth"},
+"天气预报用语":{file:"kp-c7f156fc.svg",cat:"earth"},
+"观察结果交流":{file:"kp-abacf754.svg",cat:"reading"},
+"气象仪器":{file:"kp-b9573bc4.svg",cat:"earth"},
+"气象观测":{file:"kp-a3d8d345.svg",cat:"earth"},
+"天气观察":{file:"kp-8fe72df1.svg",cat:"reading"},
+"常见天气现象":{file:"kp-673b4ee9.svg",cat:"earth"},
+"雾的成因":{file:"kp-ac814c90.svg",cat:"earth"},
+"天气现象":{file:"kp-3a289424.svg",cat:"earth"},
+"动物类别":{file:"kp-94684c5f.svg",cat:"life"},
+"动物类群特征":{file:"kp-14bbe4eb.svg",cat:"life"},
+"动物":{file:"kp-83d7b8a4.svg",cat:"life"},
+"常见动物":{file:"kp-2d9288e5.svg",cat:"life"},
+"动物的共同特征":{file:"kp-65ecd671.svg",cat:"life"},
+"动物外部特征":{file:"kp-966405e6.svg",cat:"life"},
+"人体系统":{file:"kp-11358f69.svg",cat:"life"},
+"消化器官保护":{file:"kp-36215be7.svg",cat:"life"},
+"呼吸器官保护":{file:"kp-0b1bc1b3.svg",cat:"life"},
+"脑健康保护":{file:"kp-7ec5de6d.svg",cat:"life"},
+"感觉器官":{file:"kp-bd184c09.svg",cat:"life"},
+"动物和植物的外部特征":{file:"kp-f87a1492.svg",cat:"life"},
+"生物的基本特征":{file:"kp-dab176c4.svg",cat:"life"},
+"生物的特征":{file:"kp-a89f9c09.svg",cat:"life"},
+"动物和植物的异同":{file:"kp-53b1606c.svg",cat:"life"},
+"生物与非生物的区别":{file:"kp-573e0c1d.svg",cat:"life"},
+"生物外部形态特征":{file:"kp-678f83d1.svg",cat:"life"},
+"中国珍稀动物":{file:"kp-085fd68a.svg",cat:"life"},
+"动物和植物的共同特征":{file:"kp-c4e4efd3.svg",cat:"life"},
+"动物细胞":{file:"kp-3331817d.svg",cat:"life"},
+"生物体的结构层次":{file:"kp-4775e742.svg",cat:"matter"},
+"植物细胞":{file:"kp-144dab9c.svg",cat:"life"},
+"微生物对人类的影响":{file:"kp-87694e74.svg",cat:"light"},
+"微生物致病":{file:"kp-9db3b5fb.svg",cat:"life"},
+"非生物因素对生物生存的影响":{file:"kp-6a9a3ed8.svg",cat:"light"},
+"动物对植物的依赖":{file:"kp-a5c9646d.svg",cat:"life"},
+"生物生存的基本条件":{file:"kp-2a81c554.svg",cat:"life"},
+"动植物资源保护":{file:"kp-62fc3791.svg",cat:"life"},
+"栖息地":{file:"kp-1d3838f1.svg",cat:"life"},
+"动物和植物的相互关系":{file:"kp-d58279ec.svg",cat:"life"},
+"感觉器官的功能":{file:"kp-e72c8472.svg",cat:"life"},
+"植物共同特征":{file:"kp-76f45a5c.svg",cat:"life"},
+"常见植物":{file:"kp-dcbf55cd.svg",cat:"life"},
+"植物外部特征":{file:"kp-04e39408.svg",cat:"life"},
+"植物资源":{file:"kp-2bcd300e.svg",cat:"life"},
+"植物":{file:"kp-9b230ac3.svg",cat:"life"},
+"植物组成":{file:"kp-327f4028.svg",cat:"matter"},
+"现象描述与记录":{file:"kp-db891517.svg",cat:"life"},
+"物体运动的表示":{file:"kp-87e98a11.svg",cat:"force"},
+"距离与时间测量":{file:"kp-f31f3a55.svg",cat:"force"},
+"距离测量":{file:"kp-86907184.svg",cat:"force"},
+"时间测量":{file:"kp-40221a61.svg",cat:"force"},
+"曲线运动":{file:"kp-a801c878.svg",cat:"force"},
+"物体的运动形式":{file:"kp-46b3b024.svg",cat:"force"},
+"直线运动":{file:"kp-3f96bcd5.svg",cat:"force"},
+"物体运动方式":{file:"kp-7b7c01a0.svg",cat:"force"},
+"方位":{file:"kp-9f4e3436.svg",cat:"force"},
+"物体的位置":{file:"kp-2e824606.svg",cat:"force"},
+"物体的位置和方向":{file:"kp-ebc77339.svg",cat:"force"},
+"参照物":{file:"kp-d1b9c70c.svg",cat:"force"},
+"常见交通工具速度":{file:"kp-fdf110d0.svg",cat:"force"},
+"速度":{file:"kp-03f38597.svg",cat:"force"},
+"电的用途":{file:"kp-ffab571d.svg",cat:"electric"},
+"电对人体的伤害":{file:"kp-a1a10098.svg",cat:"electric"},
+"电在生活中的作用":{file:"kp-823bbf14.svg",cat:"electric"},
+"电路控制":{file:"kp-e48fe6fd.svg",cat:"electric"},
+"用电器":{file:"kp-2e81bbdd.svg",cat:"electric"},
+"电源":{file:"kp-e0dd5a29.svg",cat:"electric"},
+"简单电路连接":{file:"kp-77c5cbba.svg",cat:"electric"},
+"开关":{file:"kp-a6beb974.svg",cat:"electric"},
+"导线":{file:"kp-e0b6a143.svg",cat:"electric"},
+"力的作用效果":{file:"kp-54c4b6e3.svg",cat:"force"},
+"力与物体形状的关系":{file:"kp-c2ce3aa6.svg",cat:"force"},
+"弹簧测力计":{file:"kp-8b1b51c7.svg",cat:"force"},
+"力与运动状态的关系":{file:"kp-2526211f.svg",cat:"force"},
+"力对运动状态的影响":{file:"kp-a1a91b72.svg",cat:"force"},
+"力对物体运动的作用":{file:"kp-ed23acb7.svg",cat:"force"},
+"力与运动的关系":{file:"kp-614b76be.svg",cat:"force"},
+"地球引力":{file:"kp-6f54a0bb.svg",cat:"force"},
+"弹力":{file:"kp-4669e5bc.svg",cat:"force"},
+"摩擦力":{file:"kp-bbefc9d0.svg",cat:"force"},
+"接触力与非接触力":{file:"kp-6aa5772f.svg",cat:"force"},
+"非接触力":{file:"kp-5fc62286.svg",cat:"force"},
+"推力和拉力":{file:"kp-d535aeaf.svg",cat:"force"},
+"推力":{file:"kp-1eb3e44a.svg",cat:"force"},
+"拉力":{file:"kp-8a8a3d37.svg",cat:"force"},
+"光的色散":{file:"kp-38359f50.svg",cat:"light"},
+"光的传播路线":{file:"kp-d7921436.svg",cat:"light"},
+"光源":{file:"kp-e81b8454.svg",cat:"light"},
+"光源与物体的可见性":{file:"kp-ad655af7.svg",cat:"light"},
+"反射光":{file:"kp-f621df87.svg",cat:"light"},
+"光的反射与色散":{file:"kp-34632b0b.svg",cat:"light"},
+"光的折射":{file:"kp-c397017a.svg",cat:"light"},
+"影子的形成":{file:"kp-67b0ff54.svg",cat:"light"},
+"光污染":{file:"kp-3fc6fab1.svg",cat:"light"},
+"光学物品设计制作":{file:"kp-3e8e7e24.svg",cat:"reading"},
+"地磁场":{file:"kp-55644d34.svg",cat:"electric"},
+"电磁相互作用":{file:"kp-65a6ced4.svg",cat:"electric"},
+"同名磁极相斥":{file:"kp-c198e937.svg",cat:"electric"},
+"磁力":{file:"kp-dc1194d6.svg",cat:"force"},
+"磁极":{file:"kp-48a94d44.svg",cat:"electric"},
+"磁性":{file:"kp-c632c84e.svg",cat:"electric"},
+"磁铁的形状":{file:"kp-cd71bffe.svg",cat:"electric"},
+"异名磁极相吸":{file:"kp-5dfdf99f.svg",cat:"electric"},
+"人类太空探索":{file:"kp-cabddd1c.svg",cat:"earth"},
+"声音的变化":{file:"kp-9ea3d1d6.svg",cat:"sound"},
+"听力保护":{file:"kp-2aa96184.svg",cat:"force"},
+"响度":{file:"kp-97900600.svg",cat:"sound"},
+"噪声危害":{file:"kp-7ed267ac.svg",cat:"sound"},
+"噪声防治":{file:"kp-e76542be.svg",cat:"sound"},
+"物体振动":{file:"kp-49ea8eeb.svg",cat:"sound"},
+"音调":{file:"kp-e3ed175f.svg",cat:"sound"},
+"声音与物体振动的关系":{file:"kp-7556bc77.svg",cat:"sound"},
+"声音的传播":{file:"kp-b72dea76.svg",cat:"sound"},
+"振动":{file:"kp-a0be94de.svg",cat:"sound"},
+"动物适应环境的行为":{file:"kp-64ad0b26.svg",cat:"life"},
+"动物对季节变化的反应":{file:"kp-b12c310a.svg",cat:"matter"},
+"动物对季节变化的适应":{file:"kp-c141ccd2.svg",cat:"matter"},
+"动物行为适应":{file:"kp-af9a816b.svg",cat:"life"},
+"动物适应季节变化":{file:"kp-dc59ec78.svg",cat:"matter"},
+"生物资源保护":{file:"kp-817223ee.svg",cat:"life"},
+"生存环境与生命安全":{file:"kp-87cc0a7d.svg",cat:"life"},
+"环境因素对人体健康的影响":{file:"kp-f6151c68.svg",cat:"light"},
+"影响健康的因素":{file:"kp-5cd33280.svg",cat:"light"},
+"生活习惯对人体健康的影响":{file:"kp-7ec5fbdc.svg",cat:"light"},
+"良好生活习惯":{file:"kp-b456b507.svg",cat:"life"},
+"重大传染病":{file:"kp-030a4839.svg",cat:"life"},
+"植物外部形态特征":{file:"kp-008e03d8.svg",cat:"life"},
+"植物对环境的适应":{file:"kp-32c48764.svg",cat:"life"},
+"植物形态结构与环境适应":{file:"kp-b8559bfa.svg",cat:"matter"},
+"二氧化碳":{file:"kp-0f681129.svg",cat:"life"},
+"导电性":{file:"kp-6816fac9.svg",cat:"electric"},
+"常见物体和材料外部特征":{file:"kp-a683c381.svg",cat:"matter"},
+"材料性能":{file:"kp-97748268.svg",cat:"matter"},
+"材料性能与用途":{file:"kp-ca06c0db.svg",cat:"matter"},
+"物质的特性与功能":{file:"kp-01ecf6eb.svg",cat:"matter"},
+"材料的用途":{file:"kp-5604d1fb.svg",cat:"matter"},
+"合金":{file:"kp-a40abbe4.svg",cat:"matter"},
+"常见金属":{file:"kp-2552b6b2.svg",cat:"matter"},
+"金属":{file:"kp-fbcb3419.svg",cat:"matter"},
+"金属材料":{file:"kp-36aaa52d.svg",cat:"matter"},
+"常见物质分类":{file:"kp-4b718a5a.svg",cat:"reading"},
+"常见物体比较与分类":{file:"kp-54732fbc.svg",cat:"reading"},
+"物质的组成":{file:"kp-a5109336.svg",cat:"matter"},
+"物质的结构":{file:"kp-c69b3f74.svg",cat:"matter"},
+"微观粒子":{file:"kp-09554d10.svg",cat:"matter"},
+"质量测量":{file:"kp-60790ffa.svg",cat:"matter"},
+"物理量测量":{file:"kp-556e3711.svg",cat:"matter"},
+"观察与测量":{file:"kp-8388e840.svg",cat:"reading"},
+"体积测量":{file:"kp-e7308803.svg",cat:"matter"},
+"合作探究":{file:"kp-57c2a94e.svg",cat:"reading"},
+"比较":{file:"kp-d7650ece.svg",cat:"reading"},
+"物体的外部特征":{file:"kp-81ae7aec.svg",cat:"matter"},
+"感官观察与描述":{file:"kp-b5b61ecd.svg",cat:"reading"},
+"口头表达":{file:"kp-a9058822.svg",cat:"reading"},
+"简单图形表达":{file:"kp-13b0b126.svg",cat:"reading"},
+"水的特征":{file:"kp-d50f15d7.svg",cat:"matter"},
+"空气的性质":{file:"kp-b0fa819b.svg",cat:"matter"},
+"物体特征":{file:"kp-204299df.svg",cat:"matter"},
+"物质的功能与用途":{file:"kp-1d1aa323.svg",cat:"matter"},
+"物质的性质":{file:"kp-06f3e266.svg",cat:"matter"},
+"空气形态特点":{file:"kp-001b5548.svg",cat:"matter"},
+"空气占据空间":{file:"kp-41bebc0a.svg",cat:"matter"},
+"空气的特征":{file:"kp-9b6396b5.svg",cat:"matter"},
+"空气资源":{file:"kp-ee8c0637.svg",cat:"matter"},
+"氮气":{file:"kp-42a237ed.svg",cat:"matter"},
+"氧气":{file:"kp-5efee688.svg",cat:"matter"},
+"空气流动":{file:"kp-c1fc1db7.svg",cat:"matter"},
+"热空气上升":{file:"kp-055e8c26.svg",cat:"matter"},
+"空气受热上升":{file:"kp-6e2e02cf.svg",cat:"matter"},
+"水的沸腾":{file:"kp-475fbd10.svg",cat:"matter"},
+"水蒸气的凝结":{file:"kp-0b09400c.svg",cat:"matter"},
+"水的蒸发":{file:"kp-51319620.svg",cat:"matter"},
+"水的结冰":{file:"kp-bd3e14d8.svg",cat:"matter"},
+"温度对水沸腾和结冰的影响":{file:"kp-937a58c5.svg",cat:"light"},
+"水的沸点和冰点":{file:"kp-8b157665.svg",cat:"matter"},
+"水的三态变化及条件":{file:"kp-b1c956bf.svg",cat:"matter"},
+"水的三态变化与温度关系":{file:"kp-cd5054d1.svg",cat:"matter"},
+"水的三态":{file:"kp-3974916b.svg",cat:"matter"},
+"水形态特点":{file:"kp-646c6441.svg",cat:"matter"},
+"混合物分离":{file:"kp-822e55d2.svg",cat:"matter"},
+"发明常用方法":{file:"kp-693a1347.svg",cat:"reading"},
+"作品设计与制作":{file:"kp-0f245bb6.svg",cat:"reading"},
+"装置设计与制作":{file:"kp-6da7ffa6.svg",cat:"reading"},
+"发明":{file:"kp-f992aa33.svg",cat:"reading"},
+"发明方法":{file:"kp-fbe3904c.svg",cat:"reading"},
+"发明的自然原型":{file:"kp-404e82d4.svg",cat:"reading"},
+"传声器":{file:"kp-61836125.svg",cat:"sound"},
+"产品拆装":{file:"kp-06e1b113.svg",cat:"engineering"},
+"产品拆解与复原":{file:"kp-6c397420.svg",cat:"engineering"},
+"产品构造与特点":{file:"kp-d1d2fc94.svg",cat:"engineering"},
+"简化实物模型":{file:"kp-5bf692e8.svg",cat:"engineering"},
+"模拟演示":{file:"kp-89cd4e95.svg",cat:"engineering"},
+"听诊器":{file:"kp-4372dd71.svg",cat:"engineering"},
+"科技产品的结构与功能":{file:"kp-cec77798.svg",cat:"matter"},
+"科技产品的功能":{file:"kp-7b10019d.svg",cat:"engineering"},
+"科技产品的结构":{file:"kp-f16df0f6.svg",cat:"matter"},
+"技术产品":{file:"kp-5e9e56d6.svg",cat:"reading"},
+"科学、技术与工程的相互影响与促进":{file:"kp-520ba97b.svg",cat:"reading"},
+"科学、技术与工程相互作用":{file:"kp-c42055f6.svg",cat:"reading"},
+"科学、技术与工程的关系":{file:"kp-ba3de527.svg",cat:"reading"},
+"工程的科学技术基础":{file:"kp-c3a0b480.svg",cat:"reading"},
+"科学概念与原理":{file:"kp-09e1256c.svg",cat:"engineering"},
+"科学发现促进技术发明":{file:"kp-5182f821.svg",cat:"reading"},
+"科学原理":{file:"kp-1ff7f3cd.svg",cat:"engineering"},
+"技术产品中的科学原理":{file:"kp-9e9ee32c.svg",cat:"reading"},
+"技术与工程促进科学发展":{file:"kp-281de975.svg",cat:"reading"},
+"工具的作用":{file:"kp-8541e8f7.svg",cat:"engineering"},
+"手工制作":{file:"kp-1cfa6adb.svg",cat:"engineering"},
+"人造材料":{file:"kp-609f3764.svg",cat:"matter"},
+"天然材料":{file:"kp-413cc675.svg",cat:"matter"},
+"工具在观察与测量中的作用":{file:"kp-67ffccc4.svg",cat:"reading"},
+"观察与记录":{file:"kp-8b070a98.svg",cat:"reading"},
+"简单作品制作":{file:"kp-df3b8810.svg",cat:"reading"},
+"工具辅助科学观察":{file:"kp-47f6a434.svg",cat:"reading"},
+"常见工具使用":{file:"kp-668e135c.svg",cat:"engineering"},
+"仪器设备使用":{file:"kp-09916d4f.svg",cat:"engineering"},
+"简单工具的使用":{file:"kp-530ebef7.svg",cat:"engineering"},
+"中国古代技术与工程案例":{file:"kp-d48e0b40.svg",cat:"reading"},
+"中国大科学工程":{file:"kp-e4726524.svg",cat:"engineering"},
+"中国主要大科学工程":{file:"kp-2564b5ee.svg",cat:"engineering"},
+"技术与工程对生活的影响":{file:"kp-e88a4c54.svg",cat:"reading"},
+"技术与工程对生产生活的影响":{file:"kp-eee0fc3e.svg",cat:"reading"},
+"科技产品对生活的影响":{file:"kp-57590b15.svg",cat:"light"},
+"典型工程":{file:"kp-cb9565ce.svg",cat:"engineering"},
+"建造":{file:"kp-c7303a7e.svg",cat:"engineering"},
+"工程建造":{file:"kp-11b1aa2e.svg",cat:"engineering"},
+"工程系统":{file:"kp-fa14a240.svg",cat:"engineering"},
+"效率":{file:"kp-3256142c.svg",cat:"engineering"},
+"技术与工程提高效率的作用":{file:"kp-c9c7d636.svg",cat:"reading"},
+"技术提高生产效率":{file:"kp-d7c9de75.svg",cat:"reading"},
+"自然物与人造物":{file:"kp-a30b40a0.svg",cat:"matter"},
+"人造物":{file:"kp-2e5e989f.svg",cat:"matter"},
+"自然物":{file:"kp-b55e2641.svg",cat:"matter"},
+"常见技术产品":{file:"kp-aacb2114.svg",cat:"reading"},
+"工程":{file:"kp-22c8a6a7.svg",cat:"engineering"},
+"产品与工程的外在特征":{file:"kp-ec8f7173.svg",cat:"engineering"},
+"技术构成":{file:"kp-24e36801.svg",cat:"reading"},
+"技术":{file:"kp-a95dd3e1.svg",cat:"reading"},
+"技术与工程的基本特点":{file:"kp-3d3f2116.svg",cat:"reading"},
+"运动方向与节奏等基本要素":{file:"kp-2e475859.svg",cat:"force"},
+"移动性技能":{file:"kp-01842ede.svg",cat:"fallback"},
+"操控性技能":{file:"kp-c814b8e9.svg",cat:"fallback"},
+"运动节拍与时间感":{file:"kp-3abf30d2.svg",cat:"force"},
+"非移动性技能":{file:"kp-147c84d3.svg",cat:"fallback"},
+"自我空间与公共空间":{file:"kp-4f6a069b.svg",cat:"art"},
+"运动中的相对位置":{file:"kp-0146e6d0.svg",cat:"force"},
+"灵敏性及发展方法":{file:"kp-cf477acf.svg",cat:"reading"},
+"身体成分":{file:"kp-7a1654ba.svg",cat:"pe"},
+"心肺耐力及发展方法":{file:"kp-626bc7bf.svg",cat:"reading"},
+"协调性":{file:"kp-829fb504.svg",cat:"pe"},
+"动态平衡训练":{file:"kp-e47d196f.svg",cat:"pe"},
+"能量平衡":{file:"kp-ef56de5f.svg",cat:"pe"},
+"爆发力及发展方法":{file:"kp-e28e6102.svg",cat:"reading"},
+"眼脚协调训练":{file:"kp-245c3c25.svg",cat:"pe"},
+"柔韧性及发展方法":{file:"kp-c3a39cd9.svg",cat:"reading"},
+"手眼协调训练":{file:"kp-9e43e4c5.svg",cat:"pe"},
+"位移速度及发展方法":{file:"kp-cd4e8140.svg",cat:"reading"},
+"肌肉耐力及发展方法":{file:"kp-46918d2e.svg",cat:"reading"},
+"肌肉力量及发展方法":{file:"kp-5cf8bbe8.svg",cat:"reading"},
+"国家学生体质健康标准":{file:"kp-47421820.svg",cat:"life"},
+"体能测评":{file:"kp-4dc33ca5.svg",cat:"pe"},
+"体能训练":{file:"kp-7b8ff341.svg",cat:"pe"},
+"反应能力及发展方法":{file:"kp-84251daa.svg",cat:"reading"},
+"闭眼单脚站立测试":{file:"kp-82bab586.svg",cat:"pe"},
+"静态平衡训练":{file:"kp-6166d943.svg",cat:"pe"},
+"视力异常":{file:"kp-4c6f1f13.svg",cat:"force"},
+"合理膳食对生长发育的影响":{file:"kp-357bddd1.svg",cat:"light"},
+"身体边界与自我保护":{file:"kp-adb4c436.svg",cat:"life"},
+"体重与健康":{file:"kp-2ccaea37.svg",cat:"life"},
+"体重监测":{file:"kp-88a41904.svg",cat:"fallback"},
+"碳酸饮料与健康":{file:"kp-70256e08.svg",cat:"life"},
+"生命孕育过程":{file:"kp-79284925.svg",cat:"fallback"},
+"饮水与食品卫生":{file:"kp-11c794b6.svg",cat:"matter"},
+"情绪识别与表达":{file:"kp-f0d61eea.svg",cat:"reading"},
+"情绪调控":{file:"kp-042b1aa9.svg",cat:"fallback"},
+"情绪与健康":{file:"kp-a4e14a6f.svg",cat:"life"},
+"运动与消化吸收":{file:"kp-55a60205.svg",cat:"force"},
+"体育锻炼对身心健康的影响":{file:"kp-788b9c33.svg",cat:"light"},
+"运动负荷":{file:"kp-7d6dc1f0.svg",cat:"force"},
+"运动安全":{file:"kp-b9388f15.svg",cat:"force"},
+"外出血止血":{file:"kp-ad3ef3ce.svg",cat:"fallback"},
+"健康影响因素":{file:"kp-2d4caa70.svg",cat:"light"},
+"动物蜇咬伤处理":{file:"kp-341689dc.svg",cat:"life"},
+"骨折急救":{file:"kp-a167b3c3.svg",cat:"pe"},
+"生长突增":{file:"kp-ca3b9b31.svg",cat:"life"},
+"被动吸烟危害":{file:"kp-79371b10.svg",cat:"fallback"},
+"健康与疾病":{file:"kp-c2155a7d.svg",cat:"life"},
+"饮酒对健康的影响":{file:"kp-a6240a8f.svg",cat:"light"},
+"吸烟危害":{file:"kp-a1f08394.svg",cat:"fallback"},
+"不良饮食行为危害":{file:"kp-54cd85d1.svg",cat:"fallback"},
+"健康食品与饮料":{file:"kp-2d6ff0f1.svg",cat:"life"},
+"人体主要器官及功能":{file:"kp-41117875.svg",cat:"life"},
+"一日三餐营养":{file:"kp-fefe4393.svg",cat:"life"},
+"个人卫生":{file:"kp-37c55e5d.svg",cat:"pe"},
+"青春期生理变化":{file:"kp-855fe2c9.svg",cat:"matter"},
+"男女生理差异":{file:"kp-66618aaa.svg",cat:"fallback"},
+"视力不良对生活质量的影响":{file:"kp-2453be68.svg",cat:"force"},
+"科学锻炼注意事项":{file:"kp-2ca0e0b0.svg",cat:"pe"},
+"近视预防":{file:"kp-3a063e70.svg",cat:"pe"},
+"呼吸道传染病预防":{file:"kp-398da5c2.svg",cat:"life"},
+"运动中性骚扰预防":{file:"kp-bce2bc87.svg",cat:"force"},
+"第一性征":{file:"kp-dc13ffea.svg",cat:"fallback"},
+"青春期心理变化":{file:"kp-2d829621.svg",cat:"matter"},
+"定期体检":{file:"kp-3f7c8032.svg",cat:"fallback"},
+"第二性征":{file:"kp-40082ee6.svg",cat:"fallback"},
+"病假程序":{file:"kp-4d0d321c.svg",cat:"fallback"},
+"睡眠对生长发育的影响":{file:"kp-8f941893.svg",cat:"light"},
+"运动伤病预防与处理":{file:"kp-2bb21e2a.svg",cat:"force"},
+"餐桌礼仪":{file:"kp-42dd1c83.svg",cat:"fallback"},
+"毒品种类与危害":{file:"kp-4e64f59e.svg",cat:"fallback"},
+"常见食物种类":{file:"kp-02f002b5.svg",cat:"life"},
+"疫苗接种注意事项":{file:"kp-0fadc807.svg",cat:"fallback"},
+"视力矫正":{file:"kp-5b500a34.svg",cat:"force"},
+"视力保护":{file:"kp-454d61f4.svg",cat:"force"},
+"视力检查":{file:"kp-fd37abe0.svg",cat:"force"},
+"水上或冰雪运动观赏与评价":{file:"kp-40f034f1.svg",cat:"force"},
+"水上或冰雪运动基本动作技术":{file:"kp-767ec22e.svg",cat:"reading"},
+"水上或冰雪运动组合动作技术":{file:"kp-011629eb.svg",cat:"reading"},
+"水上或冰雪运动比赛礼仪":{file:"kp-47b0916d.svg",cat:"force"},
+"水上或冰雪运动比赛规则":{file:"kp-28d95851.svg",cat:"force"},
+"水上或冰雪运动犯规判罚":{file:"kp-69094bed.svg",cat:"force"},
+"水上或冰雪运动游戏规则":{file:"kp-556a3635.svg",cat:"force"},
+"水上或冰雪运动损伤处理方法":{file:"kp-28183dc6.svg",cat:"reading"},
+"水上或冰雪运动重要赛事":{file:"kp-d3a80c3d.svg",cat:"force"},
+"水上或冰雪运动动作术语":{file:"kp-d8bbcaf6.svg",cat:"force"},
+"水上或冰雪运动裁判方法":{file:"kp-79168898.svg",cat:"reading"},
+"水上或冰雪运动项目起源与发展":{file:"kp-1c5cf98a.svg",cat:"reading"},
+"水上或冰雪运动违规行为":{file:"kp-5bf4e0ca.svg",cat:"force"},
+"水上或冰雪运动安全行为守则":{file:"kp-51969f72.svg",cat:"force"},
+"水上或冰雪运动专项体能练习方法":{file:"kp-517e037a.svg",cat:"reading"},
+"水上或冰雪运动知识与文化":{file:"kp-2891b774.svg",cat:"reading"},
+"球类比赛观赏与评价":{file:"kp-0ee2e9d6.svg",cat:"pe"},
+"球类比赛礼仪":{file:"kp-1070ad17.svg",cat:"pe"},
+"球类比赛裁判方法":{file:"kp-627bd8c7.svg",cat:"reading"},
+"球类比赛规则":{file:"kp-e3a55c5d.svg",cat:"pe"},
+"球类运动组合动作技术":{file:"kp-315f3e20.svg",cat:"reading"},
+"球类运动文化":{file:"kp-06e84fe0.svg",cat:"reading"},
+"球类运动损伤处理":{file:"kp-2d05f4c6.svg",cat:"force"},
+"球类攻防战术":{file:"kp-cc8e2229.svg",cat:"pe"},
+"球类运动判罚":{file:"kp-dac2d5a6.svg",cat:"force"},
+"球类简单战术配合":{file:"kp-27dea13a.svg",cat:"pe"},
+"球类运动基本动作技术":{file:"kp-fb8d8a3c.svg",cat:"reading"},
+"球类运动基本规则":{file:"kp-051cdeaf.svg",cat:"force"},
+"球类重要赛事":{file:"kp-bc424106.svg",cat:"pe"},
+"新兴体育运动基本动作技术":{file:"kp-99610eaa.svg",cat:"reading"},
+"新兴体育运动组合动作技术":{file:"kp-2ee95c35.svg",cat:"reading"},
+"新兴体育运动比赛规则":{file:"kp-64c81edf.svg",cat:"force"},
+"新兴体育运动比赛礼仪":{file:"kp-8f384ce8.svg",cat:"force"},
+"新兴体育运动比赛评价":{file:"kp-2a3a8ae8.svg",cat:"force"},
+"新兴体育运动健身价值":{file:"kp-353453e7.svg",cat:"force"},
+"新兴体育运动违规判罚":{file:"kp-cd2c7374.svg",cat:"force"},
+"新兴体育运动个人战术":{file:"kp-67d0d9d9.svg",cat:"force"},
+"新兴体育运动损伤处理":{file:"kp-ab16aa9e.svg",cat:"force"},
+"新兴体育运动相互保护":{file:"kp-2547881e.svg",cat:"force"},
+"新兴体育运动裁判方法":{file:"kp-5c72488e.svg",cat:"reading"},
+"新兴体育运动裁判术语":{file:"kp-eac19474.svg",cat:"force"},
+"新兴体育运动比赛组织":{file:"kp-a5d1519f.svg",cat:"force"},
+"新兴体育运动项目起源与发展":{file:"kp-53ccc407.svg",cat:"reading"},
+"新兴体育运动体能训练方法":{file:"kp-b7651c96.svg",cat:"reading"},
+"新兴体育运动安全防护":{file:"kp-44b13e0f.svg",cat:"force"},
+"新兴体育运动比赛观赏":{file:"kp-9b484405.svg",cat:"force"},
+"新兴体育运动文化":{file:"kp-9b52f9bb.svg",cat:"reading"},
+"新兴体育运动局部战术配合":{file:"kp-e6d29c17.svg",cat:"force"},
+"体操基本动作技术":{file:"kp-1c5170b0.svg",cat:"reading"},
+"体操比赛观赏与评价":{file:"kp-a454096f.svg",cat:"pe"},
+"体操运动比赛规则":{file:"kp-ba1122c0.svg",cat:"force"},
+"体操专项体能练习方法":{file:"kp-17d00ce9.svg",cat:"reading"},
+"体操文化":{file:"kp-33e4bebc.svg",cat:"reading"},
+"体操展示与比赛礼仪":{file:"kp-4f06235d.svg",cat:"reading"},
+"体操运动常见运动损伤预防与处理":{file:"kp-93c4c3cb.svg",cat:"force"},
+"体操运动裁判方法":{file:"kp-6395c432.svg",cat:"reading"},
+"体操动作创编":{file:"kp-28ccf78b.svg",cat:"pe"},
+"体操安全防护知识":{file:"kp-79d1e26b.svg",cat:"pe"},
+"体操动作衔接与组合":{file:"kp-a23c8401.svg",cat:"pe"},
+"体操动作展示要求":{file:"kp-9303cd1d.svg",cat:"reading"},
+"体操动作评判与评分":{file:"kp-578e9c92.svg",cat:"pe"},
+"体操动作术语":{file:"kp-c041cceb.svg",cat:"pe"},
+"体操运动的健康益处":{file:"kp-33543e6f.svg",cat:"force"},
+"体操游戏规则":{file:"kp-30ea6a13.svg",cat:"pe"},
+"田径比赛礼仪":{file:"kp-05fc6d4a.svg",cat:"pe"},
+"田径比赛秩序":{file:"kp-e2d141f9.svg",cat:"pe"},
+"田径比赛规则":{file:"kp-641a41c5.svg",cat:"pe"},
+"田径运动比赛安全检查":{file:"kp-7c390e8d.svg",cat:"force"},
+"田径运动体能训练方法":{file:"kp-93f10884.svg",cat:"reading"},
+"田径运动损伤处理":{file:"kp-94cd4ee4.svg",cat:"force"},
+"田径成绩测试方法":{file:"kp-d12d02cb.svg",cat:"reading"},
+"田径运动练习方法":{file:"kp-8c46df0f.svg",cat:"reading"},
+"田径比赛有效成绩判定":{file:"kp-4615bb71.svg",cat:"pe"},
+"田径运动健身价值":{file:"kp-68b4cbad.svg",cat:"force"},
+"田径重要比赛":{file:"kp-01ac72a5.svg",cat:"pe"},
+"田径运动起源与发展":{file:"kp-36bd98dd.svg",cat:"force"},
+"田径动作技术":{file:"kp-fc5e6f35.svg",cat:"reading"},
+"田径比赛观赏与评价":{file:"kp-339a75d3.svg",cat:"pe"},
+"中华传统体育运动基本动作技术":{file:"kp-c035b7b5.svg",cat:"idiom"},
+"中华传统体育项目基本规则":{file:"kp-e22dccbe.svg",cat:"idiom"},
+"中华传统体育运动配合动作技术":{file:"kp-132597e2.svg",cat:"idiom"},
+"中华传统体育运动展示与比赛礼仪":{file:"kp-90720080.svg",cat:"idiom"},
+"中华传统体育运动犯规动作":{file:"kp-1f8cf0d9.svg",cat:"idiom"},
+"中华传统体育运动基本功与动作技术":{file:"kp-dab46810.svg",cat:"idiom"},
+"中华传统体育运动重要赛事":{file:"kp-95c38fb8.svg",cat:"idiom"},
+"中华传统体育运动项目起源与发展":{file:"kp-304a401f.svg",cat:"idiom"},
+"中华传统体育运动专项体能训练":{file:"kp-e8b2f500.svg",cat:"idiom"},
+"中华传统体育运动组合动作技术":{file:"kp-4b66f65b.svg",cat:"idiom"},
+"中华传统体育观赏与评价":{file:"kp-ae48f584.svg",cat:"idiom"},
+"中华传统体育运动比赛规则":{file:"kp-bc4d0868.svg",cat:"idiom"},
+"中华传统体育文化":{file:"kp-68e50236.svg",cat:"idiom"},
+"中华传统体育运动常见运动损伤处理":{file:"kp-fcecc64d.svg",cat:"idiom"},
+"中华传统体育运动裁判方法":{file:"kp-0e94c4c6.svg",cat:"idiom"},
+"中华传统体育运动套路":{file:"kp-ee5f21f3.svg",cat:"idiom"},
+"中华传统体育运动安全守则":{file:"kp-2e760b1d.svg",cat:"idiom"},
+"即兴创编":{file:"kp-7874cc9a.svg",cat:"fallback"},
+"记谱":{file:"kp-fa530c67.svg",cat:"fallback"},
+"音乐剧创编":{file:"kp-8166b979.svg",cat:"music"},
+"歌曲创作":{file:"kp-5cded413.svg",cat:"music"},
+"打击乐器制作":{file:"kp-81ab007d.svg",cat:"engineering"},
+"音高乐器制作":{file:"kp-98e521e3.svg",cat:"engineering"},
+"音乐的社会功能":{file:"kp-beb0aabf.svg",cat:"engineering"},
+"声音场景表现":{file:"kp-fb650cb4.svg",cat:"sound"},
+"音乐与其他艺术的关系":{file:"kp-0dd12769.svg",cat:"reading"},
+"曲式":{file:"kp-bb4fa66b.svg",cat:"fallback"},
+"综合性艺术表演中的音乐作用":{file:"kp-1dcbf5d1.svg",cat:"reading"},
+"节奏谱识读":{file:"kp-b113f83a.svg",cat:"music"},
+"视唱":{file:"kp-adc71c5b.svg",cat:"music"},
+"变声期嗓音保护":{file:"kp-3aefc1e4.svg",cat:"life"},
+"即兴伴奏":{file:"kp-c40ebf17.svg",cat:"music"},
+"旋律创编":{file:"kp-d6976ef0.svg",cat:"music"},
+"节奏创编":{file:"kp-e44d7512.svg",cat:"music"},
+"律动创编":{file:"kp-fe16499d.svg",cat:"music"},
+"音区":{file:"kp-7cf3adf1.svg",cat:"fallback"},
+"简易乐器制作":{file:"kp-2d3680a1.svg",cat:"engineering"},
+"器乐伴奏":{file:"kp-67fd4fdc.svg",cat:"music"},
+"乐器演奏":{file:"kp-eddfaabd.svg",cat:"music"},
+"音乐体裁":{file:"kp-577c8159.svg",cat:"music"},
+"音乐主题":{file:"kp-bf601a3b.svg",cat:"music"},
+"舞蹈动作":{file:"kp-025f75a4.svg",cat:"music"},
+"剧情创编":{file:"kp-106567d4.svg",cat:"fallback"},
+"歌舞表演":{file:"kp-71c62cde.svg",cat:"music"},
+"戏剧表演":{file:"kp-41779cb1.svg",cat:"reading"},
+"歌唱方法":{file:"kp-050125c7.svg",cat:"reading"},
+"音的基本性质":{file:"kp-2ae8baef.svg",cat:"matter"},
+"音乐与生活的关系":{file:"kp-3afa12d2.svg",cat:"music"},
+"音乐与语言的关系":{file:"kp-76d7d86c.svg",cat:"music"},
+"音乐与自然的关系":{file:"kp-8e72f950.svg",cat:"music"},
+"音乐情绪":{file:"kp-b7427a03.svg",cat:"music"},
+"音乐表现形式":{file:"kp-ba25c597.svg",cat:"music"},
+"音乐风格":{file:"kp-419d358f.svg",cat:"earth"},
+"锣鼓经":{file:"kp-0ac6645c.svg",cat:"fallback"},
+"音乐记号":{file:"kp-efb0f624.svg",cat:"music"},
+"创意表演":{file:"kp-3defe715.svg",cat:"music"},
+"美术欣赏":{file:"kp-0ae5fa37.svg",cat:"music"},
+"美术门类":{file:"kp-1c160e48.svg",cat:"art"},
+"美术评述":{file:"kp-3781b4fd.svg",cat:"art"},
+"中国民间美术":{file:"kp-f6c07227.svg",cat:"idiom"},
+"工艺品制作技法":{file:"kp-11e32bad.svg",cat:"reading"},
+"工匠精神":{file:"kp-94dc352e.svg",cat:"reading"},
+"实用与美观相结合的设计原则":{file:"kp-76105c15.svg",cat:"reading"},
+"平面设计":{file:"kp-fef862cd.svg",cat:"reading"},
+"包装设计":{file:"kp-2e285453.svg",cat:"reading"},
+"动画":{file:"kp-b599979e.svg",cat:"fallback"},
+"文化传播策划":{file:"kp-d741b0f2.svg",cat:"reading"},
+"文创产品设计":{file:"kp-45cb28cb.svg",cat:"reading"},
+"日用品设计":{file:"kp-259c5d46.svg",cat:"reading"},
+"民俗文化图谱":{file:"kp-6c7fab41.svg",cat:"reading"},
+"室内设计":{file:"kp-ef8a713f.svg",cat:"reading"},
+"摄影":{file:"kp-4c8bd0af.svg",cat:"light"},
+"图画书":{file:"kp-15e77dbb.svg",cat:"fallback"},
+"微电影":{file:"kp-a5add3bf.svg",cat:"light"},
+"视觉笔记":{file:"kp-85156ea2.svg",cat:"fallback"},
+"图形化编程":{file:"kp-a4e2af69.svg",cat:"fallback"},
+"黑白版画":{file:"kp-65d567c3.svg",cat:"art"},
+"中锋":{file:"kp-885c6f74.svg",cat:"fallback"},
+"复色":{file:"kp-6ad03bc8.svg",cat:"fallback"},
+"对比色与邻近色":{file:"kp-5bb0811a.svg",cat:"reading"},
+"墨法":{file:"kp-e25f2f79.svg",cat:"fallback"},
+"套色版画":{file:"kp-403a0c51.svg",cat:"art"},
+"写实":{file:"kp-e55ed63e.svg",cat:"fallback"},
+"侧锋":{file:"kp-9c112204.svg",cat:"fallback"},
+"头饰制作":{file:"kp-69b98f28.svg",cat:"engineering"},
+"面具制作":{file:"kp-f1cbc5df.svg",cat:"engineering"},
+"名片设计":{file:"kp-8a3d48e5.svg",cat:"reading"},
+"席卡设计":{file:"kp-027deeb7.svg",cat:"reading"},
+"形式原理":{file:"kp-f80bbbbc.svg",cat:"fallback"},
+"布景制作":{file:"kp-9f34a3b1.svg",cat:"engineering"},
+"材料质感":{file:"kp-01795613.svg",cat:"matter"},
+"撕纸":{file:"kp-d4177b54.svg",cat:"art"},
+"中国传统工艺":{file:"kp-478590af.svg",cat:"reading"},
+"编织":{file:"kp-3987f69d.svg",cat:"art"},
+"色彩美":{file:"kp-5a70f16c.svg",cat:"art"},
+"形状美":{file:"kp-86a2251c.svg",cat:"art"},
+"肌理美":{file:"kp-fce7773f.svg",cat:"art"},
+"公共标识":{file:"kp-a2dc623e.svg",cat:"fallback"},
+"重复":{file:"kp-33e3c0d2.svg",cat:"fallback"},
+"对称":{file:"kp-6aa8f737.svg",cat:"art"},
+"造型元素":{file:"kp-c6257e00.svg",cat:"art"},
+"生活用品装饰设计":{file:"kp-683c76e7.svg",cat:"reading"},
+"生活用品设计要素":{file:"kp-80892272.svg",cat:"reading"},
+"对印":{file:"kp-272dc8b7.svg",cat:"fallback"},
+"压印":{file:"kp-cca55fb1.svg",cat:"fallback"},
+"拓印":{file:"kp-b76ea81b.svg",cat:"art"},
+"定格动画":{file:"kp-95086cdc.svg",cat:"fallback"},
+"立体造型":{file:"kp-b8ca960f.svg",cat:"art"},
+"工艺品制作":{file:"kp-9becb7d9.svg",cat:"reading"},
+"传统工艺制作流程":{file:"kp-1fb81dd5.svg",cat:"reading"},
+"白描":{file:"kp-dceddd35.svg",cat:"art"},
+"互补色":{file:"kp-499e5611.svg",cat:"fallback"},
+"变形":{file:"kp-f6863c5e.svg",cat:"fallback"},
+"花鸟画":{file:"kp-6716a7e9.svg",cat:"fallback"},
+"手绘动画":{file:"kp-35938470.svg",cat:"art"},
+"山水画":{file:"kp-577c2732.svg",cat:"matter"},
+"成角透视":{file:"kp-b3969a55.svg",cat:"art"},
+"书籍装帧设计":{file:"kp-3c7018b0.svg",cat:"reading"},
+"环境设计调研报告":{file:"kp-1903ca7a.svg",cat:"reading"},
+"环境设计":{file:"kp-d097ed50.svg",cat:"reading"},
+"环境考察":{file:"kp-98a165bb.svg",cat:"fallback"},
+"请柬设计":{file:"kp-b77d0aba.svg",cat:"reading"},
+"模型制作":{file:"kp-a32d7af8.svg",cat:"engineering"},
+"人与自然和谐共生原则":{file:"kp-0df95f43.svg",cat:"life"},
+"海报设计":{file:"kp-3e58f9a9.svg",cat:"reading"},
+"统计图表设计":{file:"kp-97c40891.svg",cat:"reading"},
+"角色分配":{file:"kp-d2a708a4.svg",cat:"fallback"},
+"特写镜头":{file:"kp-8bc55d5d.svg",cat:"fallback"},
+"标识设计":{file:"kp-5c39cff6.svg",cat:"reading"},
+"长镜头":{file:"kp-21e029dd.svg",cat:"fallback"},
+"蒙太奇":{file:"kp-c7fc312e.svg",cat:"fallback"},
+"影视后期制作":{file:"kp-99fe0ea8.svg",cat:"light"},
+"空间感":{file:"kp-049ec434.svg",cat:"art"},
+"场景布置":{file:"kp-c3c3d609.svg",cat:"art"},
+"微电影发布与传播策划":{file:"kp-b3275106.svg",cat:"reading"},
+"微电影脚本编写":{file:"kp-67ae7da7.svg",cat:"light"},
+"画面感":{file:"kp-eb4de658.svg",cat:"fallback"},
+"建筑艺术鉴赏":{file:"kp-2bd891fe.svg",cat:"reading"},
+"面具":{file:"kp-03002ecc.svg",cat:"art"},
+"皮影":{file:"kp-7976c5e1.svg",cat:"light"},
+"加法":{file:"kp-c9749788.svg",cat:"fallback"},
+"减法":{file:"kp-6ada91c8.svg",cat:"fallback"},
+"数的大小比较":{file:"kp-f7709d9d.svg",cat:"reading"},
+"大于、小于、等于符号":{file:"kp-2d3a2176.svg",cat:"fallback"},
+"相等和不等关系":{file:"kp-67bb8db9.svg",cat:"fallback"},
+"数位":{file:"kp-d49d7975.svg",cat:"fallback"},
+"数位与位值":{file:"kp-f85a1d48.svg",cat:"fallback"},
+"整数加减法":{file:"kp-f42dcbec.svg",cat:"fallback"},
+"货币单位":{file:"kp-6daea812.svg",cat:"matter"},
+"分类":{file:"kp-d0771a42.svg",cat:"reading"},
+"分类标准":{file:"kp-c69a1964.svg",cat:"reading"},
+"事物特征":{file:"kp-f533153a.svg",cat:"fallback"},
+"事物的共性和差异":{file:"kp-24515f12.svg",cat:"fallback"},
+"乘法":{file:"kp-a674002c.svg",cat:"fallback"},
+"除法":{file:"kp-c42042f0.svg",cat:"fallback"},
+"万以内的数":{file:"kp-e70cbef5.svg",cat:"fallback"},
+"算盘表示多位数":{file:"kp-7cccb297.svg",cat:"fallback"},
+"万以内数的大小比较":{file:"kp-ee9d0ac6.svg",cat:"reading"},
+"整数乘除法":{file:"kp-c178dca9.svg",cat:"fallback"},
+"变化规律":{file:"kp-7d82190e.svg",cat:"matter"},
+"时间计量与历法":{file:"kp-7ba837f6.svg",cat:"fallback"},
+"万以上的数":{file:"kp-07b81982.svg",cat:"matter"},
+"长度单位":{file:"kp-1dfa22f1.svg",cat:"matter"},
+"常用质量单位":{file:"kp-e1f76061.svg",cat:"matter"},
+"质量单位与换算":{file:"kp-8cc9b81f.svg",cat:"matter"},
+"常见数量关系":{file:"kp-35db5e52.svg",cat:"matter"},
+"多位数乘除法":{file:"kp-84f55c0f.svg",cat:"fallback"},
+"年、月、日":{file:"kp-6fb7701e.svg",cat:"matter"},
+"度量衡":{file:"kp-67d51055.svg",cat:"fallback"},
+"十进制计数法":{file:"kp-6fec8b12.svg",cat:"fallback"},
+"计算器":{file:"kp-0f1cc1be.svg",cat:"reading"},
+"总量与分量关系":{file:"kp-517a8aab.svg",cat:"fallback"},
+"路程、速度与时间关系":{file:"kp-de04de61.svg",cat:"force"},
+"总价、单价与数量关系":{file:"kp-fc68b11e.svg",cat:"matter"},
+"整数四则混合运算":{file:"kp-fe82b0b2.svg",cat:"reading"},
+"平均数":{file:"kp-8e43b548.svg",cat:"matter"},
+"数的意义":{file:"kp-2be95e52.svg",cat:"fallback"},
+"估算":{file:"kp-95e78f07.svg",cat:"fallback"},
+"计量单位":{file:"kp-251549f5.svg",cat:"fallback"},
+"等量代换":{file:"kp-8c375716.svg",cat:"fallback"},
+"等量的等量相等":{file:"kp-41bedc8c.svg",cat:"fallback"},
+"四则混合运算":{file:"kp-b819b6b8.svg",cat:"reading"},
+"数据收集":{file:"kp-e3b141f9.svg",cat:"fallback"},
+"数据收集与整理":{file:"kp-06afa4b6.svg",cat:"reading"},
+"数据整理":{file:"kp-02484b18.svg",cat:"reading"},
+"数据表达与交流":{file:"kp-80f38f75.svg",cat:"reading"},
+"用字母表示数":{file:"kp-bdb94244.svg",cat:"matter"},
+"可能性":{file:"kp-70891395.svg",cat:"matter"},
+"可能性大小":{file:"kp-b4e8f7dd.svg",cat:"matter"},
+"简单规律":{file:"kp-a5f5a7be.svg",cat:"matter"},
+"体积与容积":{file:"kp-6426b671.svg",cat:"matter"},
+"体积与容积单位换算":{file:"kp-09b97b22.svg",cat:"matter"},
+"平方千米与公顷":{file:"kp-e954fc04.svg",cat:"fallback"},
+"计数单位":{file:"kp-3bddf1da.svg",cat:"fallback"},
+"等式的基本性质":{file:"kp-227832ca.svg",cat:"matter"},
+"可能结果":{file:"kp-89258ba5.svg",cat:"fallback"},
+"随机现象":{file:"kp-e81acda4.svg",cat:"matter"},
+"不规则物体体积测量":{file:"kp-46cec35a.svg",cat:"matter"},
+"比":{file:"kp-d6eea357.svg",cat:"fallback"},
+"按比例分配":{file:"kp-93dce114.svg",cat:"matter"}
+};
+// ============ 学习页 ============
+function openLearn(kpKey) {
+  const k = currentBank().knowledge.find(x => x.kpKey === kpKey);
+  if (!k) return;
+  let figHtml = '';
+  // 知识点配图：figureFor 返回裸文件名（几何图）或 subject/xxx.svg（学科图/概念卡），加载失败自动兜底
+  const figFile = figureFor(k);
+  const figSrc = figFile ? APP_BASE + (figFile.startsWith('subject/') ? 'figures/' + figFile : 'figures/geometry/' + figFile) : null;
+  if (figSrc) figHtml = `<div class="figure-box"><img src="${figSrc}" alt="${escapeHtml(k.kp)}" onerror="this.closest('.figure-box').innerHTML=figFallback('${String(kpKey).replace(/'/g, "\\'")}')"></div>`;
+  const m = state.mastery[kpKey];
+  const prog = m ? `<div class="kp-meta" style="margin:6px 0">掌握度 ${m.score} 分 · 已答 ${m.attempts} 题 · 正确 ${m.correct} 题</div>` : '';
+  $('learnContent').innerHTML = `
+    <h2 style="font-size:17px">${k.kp}</h2>
+    <div class="kp-meta" style="margin:4px 0 12px">${k.book || ''} ${k.unit || ''}</div>
+    ${prog}
+    ${figHtml}
+    <div class="explain">${k.explanation}</div>
+    <button class="btn practice" style="width:100%;padding:12px" onclick="openPractice('${kpKey}',false)">开始练习 →</button>
+  `;
+  showPage('learn');
+}
+
+// 图片路径基准 = app.html 自身所在目录：页面从任何路径打开（复制件/书签/localhost）
+// 图片都相对 app.html 解析，不再因打开目录不同而 404
+const APP_BASE = (() => { try { return new URL('.', location.href || location.toString() || 'http://localhost/').href; } catch (e) { return './'; } })();
+function figureUrl(figFile) {
+  if (!figFile) return null;
+  return APP_BASE + (figFile.includes('/') ? 'figures/' + figFile : 'figures/geometry/' + figFile);
+}
+// 图加载失败（旧 SW 缓存/文件缺失/概念卡未生成）→ 内联概念卡兜底，保证任何环境都"有图"
+const ICONS = { poem:'📜', idiom:'🏮', hanzi:'✍️', pinyin:'🔤', grammar:'📐', reading:'📖', writing:'📝', commu:'🗣️', comprehensive:'🧭', culture:'🏛️', force:'💪', sound:'🔊', light:'💡', electric:'⚡', matter:'🧪', life:'🌱', earth:'🌍', engineering:'⚙️', pe:'🏀', music:'🎵', art:'🎨', fallback:'📘' };
+const CATFG = { poem:'#8d6e63', idiom:'#c62828', hanzi:'#1565c0', pinyin:'#00838f', grammar:'#6a1b9a', reading:'#2e7d32', writing:'#ef6c00', commu:'#00695c', comprehensive:'#4527a0', culture:'#ad1457', force:'#d84315', sound:'#00838f', light:'#f9a825', electric:'#5d4037', matter:'#00695c', life:'#2e7d32', earth:'#37474f', engineering:'#455a64', pe:'#e65100', music:'#6a1b9a', art:'#c2185b', fallback:'#37474f' };
+function figFallback(kpKey) {
+  const kp = String(kpKey).replace(/\\'/g, "'");
+  const m = FALLBACK_KPS[kp];
+  const cat = m ? m.cat : 'fallback';
+  const fg = CATFG[cat] || '#37474f';
+  const icon = ICONS[cat] || '📘';
+  const name = kp.length > 14 ? [kp.slice(0,14), kp.slice(14,28)] : [kp];
+  const nameY = name.length > 1 ? [196,220] : [208];
+  const F = 'font-family="Microsoft YaHei, PingFang SC, sans-serif"';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" style="max-width:100%"><rect width="420" height="300" rx="14" fill="#eceff1" stroke="${fg}" stroke-opacity="0.35"/><circle cx="210" cy="92" r="44" fill="${fg}" fill-opacity="0.12" stroke="${fg}" stroke-opacity="0.4"/><text x="210" y="108" text-anchor="middle" font-size="44">${icon}</text>${name.map((t,i)=>`<text x="210" y="${nameY[i]}" text-anchor="middle" ${F} font-size="${kp.length>14?15:17}" font-weight="bold" fill="${fg}">${t}</text>`).join('')}<rect x="158" y="240" width="104" height="26" rx="13" fill="${fg}" fill-opacity="0.15"/><text x="210" y="258" text-anchor="middle" ${F} font-size="12" fill="${fg}">概念示意图</text><text x="210" y="286" text-anchor="middle" ${F} font-size="10" fill="#90a4ae">结合课文与讲解理解</text></svg>`;
+}
+const FALLBACK_KPS = {};
+function figureFor(k) {
+  // 已生成的 20 张几何 SVG 与知识点名映射（第 1+2 批配图，覆盖数学图形类知识点）
+  const map = {
+    // ===== 三角形 =====
+    '三角形分类': 'triangle-by-angle',
+    '三角形三边关系': 'triangle-inequality',
+    '三角形': 'triangle-by-angle',
+    '三角形内角和': 'triangle-inequality',
+    '三角形边角关系': 'triangle-inequality',
+    '三角形与四边形': 'polygon-area',
+    // ===== 圆 =====
+    '圆与圆规画圆': 'circle-parts',
+    '圆的周长与面积公式': 'circle-parts',
+    '圆的周长和面积': 'circle-parts',
+    '圆周率': 'circle-parts',
+    '扇形': 'circle-parts',
+    // ===== 四边形/多边形 =====
+    '四边形': 'polygon-area',
+    '周长': 'rectangle-perimeter-area',
+    '面积': 'rectangle-perimeter-area',
+    '面积单位': 'rectangle-perimeter-area',
+    '长方形周长和面积公式': 'rectangle-perimeter-area',
+    '正方形周长和面积公式': 'rectangle-perimeter-area',
+    '长度、面积与周长': 'rectangle-perimeter-area',
+    '长度和面积的估测与测量': 'rectangle-perimeter-area',
+    '平行四边形、三角形和梯形面积公式': 'polygon-area',
+    '平面图形面积': 'polygon-area',
+    '不规则图形面积估计': 'polygon-area',
+    // ===== 角/线 =====
+    '角': 'angle-basic',
+    '角的测量': 'angle-basic',
+    '角的大小比较': 'angle-basic',
+    '角的画法': 'angle-basic',
+    '线段、射线和直线': 'line-basic',
+    '两点间距离': 'line-basic',
+    '直尺和圆规作线段': 'line-basic',
+    // ===== 分数/小数/百分数 =====
+    '分数': 'fraction-pie',
+    '分数单位': 'fraction-pie',
+    '分数的基本性质': 'fraction-pie',
+    '同分母分数加减法与一位小数加减法': 'fraction-add',
+    '分数四则运算': 'fraction-add',
+    '分数与小数四则运算': 'fraction-add',
+    '整数除法与分数的关系': 'fraction-add',
+    '小数、分数混合运算': 'fraction-add',
+    '小数': 'decimal-basic',
+    '小数四则运算': 'decimal-basic',
+    '小数与分数的互化': 'percent-basic',
+    '小数、分数的大小比较与加减运算': 'decimal-basic',
+    '分数与小数': 'fraction-pie',
+    '长度和面积单位换算': 'rectangle-perimeter-area',
+    // ===== 统计 =====
+    '条形统计图': 'bar-chart',
+    '统计图表': 'bar-chart',
+    '折线统计图': 'line-chart',
+    '数据分析': 'bar-chart',
+    '数据描述': 'bar-chart',
+    '数据中的信息': 'bar-chart',
+    // ===== 立体图形 =====
+    '立体图形': 'cuboid-net',
+    '立体图形认识与测量': 'cuboid-net',
+    '长方体、正方体和圆柱展开图': 'cuboid-net',
+    '长方体、正方体和圆柱': 'cuboid-net',
+    '长方体、正方体和圆柱表面积与体积公式': 'cuboid-net',
+    '圆柱的认识': 'cylinder-basic',
+    '圆锥体积公式': 'cone-basic',
+    '物体的三视图': 'three-view',
+    '从不同角度观察物体': 'three-view',
+    // ===== 图形运动 =====
+    '轴对称': 'axis-symmetry',
+    '轴对称图形': 'axis-symmetry',
+    '对称轴': 'axis-symmetry',
+    '平移': 'translation-rotation',
+    '旋转': 'translation-rotation',
+    '图形的平移、旋转与轴对称': 'translation-rotation',
+    '图案设计': 'translation-rotation',
+    // ===== 其他 =====
+    '数轴': 'number-line',
+    '元、角、分': 'number-line',
+    // ===== 第 4 批：位置方向 / 长度 / 分类 / 坐标 / 时间 =====
+    '方向': 'direction-basic',
+    '东、南、西、北四个方向': 'direction-basic',
+    '位置与方向关系': 'position-relative',
+    '位置与方向': 'position-relative',
+    '厘米': 'ruler-cm-m',
+    '米': 'ruler-cm-m',
+    '统一度量单位': 'ruler-cm-m',
+    '长度单位与测量': 'ruler-cm-m',
+    '长度估测与测量': 'ruler-cm-m',
+    '长度测量': 'ruler-cm-m',
+    '线段': 'line-segment',
+    '有序数对': 'coordinate-grid',
+    '用方向和距离确定位置': 'coordinate-grid',
+    '方向和距离确定位置': 'coordinate-grid',
+    '路线图': 'coordinate-grid',
+    '四边形分类': 'quadrilateral-family',
+    '同一平面内两直线位置关系': 'quadrilateral-family',
+    '图形分类': 'quadrilateral-family',
+    '图形分类与拼组': 'quadrilateral-family',
+    '平面图形': 'shape-tangram',
+    '图形拼组': 'shape-tangram',
+    '时、分、秒': 'clock-face',
+    '时间单位': 'clock-face',
+    // ===== 第 8 批：数学数与代数补图（8 张） =====
+    '四则运算关系': 'four-ops-relation', '四则运算': 'four-ops-relation',
+    '整数四则运算与运算律': 'four-ops-relation', '数的运算': 'four-ops-relation',
+    '加法交换律与结合律': 'operation-laws', '乘法交换律与结合律': 'operation-laws',
+    '乘法分配律': 'operation-laws', '运算律的字母表示': 'operation-laws',
+    '运算的一致性': 'operation-laws',
+    '倍数与因数': 'factors-multiples', '2、3、5的倍数特征': 'factors-multiples',
+    '质数与合数': 'prime-composite', '奇数、偶数、质数与合数': 'prime-composite',
+    '公因数与最大公因数': 'gcd-lcm', '公倍数与最小公倍数': 'gcd-lcm',
+    '负数': 'negative-numbers', '正比例': 'direct-proportion', '比与比例': 'direct-proportion',
+    '比例': 'direct-proportion', '图形的放大与缩小': 'scale-draw'
+  };
+  // ===== 第 3 批：非数学学科配图（figures/subject/ 下 111 张） =====
+  const subjMap = {
+    // 科学：生命的延续与进化
+    '动物生命周期': 'life-cycle-animal', '卵生': 'oviparous-viviparous', '胎生': 'oviparous-viviparous',
+    '生物进化': 'evolution', '遗传变异': 'heredity-variation', '动物传粉': 'pollination',
+    '植物生命周期': 'plant-life-cycle', '种子繁殖': 'seed-dispersal',
+    // 科学：宇宙中的地球
+    '昼夜交替': 'day-night', '地球自转': 'earth-rotation', '太阳东升西落': 'earth-rotation',
+    '太阳系八大行星': 'solar-system', '地球公转': 'earth-revolution', '四季形成': 'earth-revolution',
+    '月相变化': 'moon-phases', '月球表面特征': 'moon-surface', '日地月相对大小': 'sun-earth-moon-size',
+    // 科学：能
+    '能的转化': 'energy-transform', '简单机械': 'simple-machines', '太阳能': 'solar-energy',
+    // 科学：生命系统（人体）
+    '消化器官': 'digestive-system', '呼吸器官': 'respiratory-system', '脑的功能': 'brain-function',
+    '人体感觉器官': 'sense-organs', '光合作用': 'photosynthesis', '食物链': 'food-chain',
+    '动物的感觉器官': 'animal-senses', '生物结构与功能相适应': 'structure-function',
+    // 科学：物质变化
+    '溶解现象': 'dissolution', '物质的三态变化': 'three-states', '蒸发': 'evaporation-condensation',
+    '凝结': 'evaporation-condensation', '热传递': 'heat-transfer', '热胀冷缩': 'thermal-expansion',
+    // 科学：地球系统
+    '降雨成因': 'rain-formation', '降雪成因': 'snow-formation', '地球内部圈层': 'earth-layers',
+    '火山喷发与地震': 'volcano-earthquake', '岩石': 'rocks', '土壤组成': 'soil-layers',
+    '天气符号': 'weather-symbols', '风的形成': 'wind-formation',
+    // 科学：物质的运动
+    '简单电路的组成': 'simple-circuit', '导体': 'conductor-insulator', '磁铁的磁性': 'magnet-poles',
+    '浮力': 'buoyancy', '声音的产生': 'sound-vibration', '光的直线传播': 'light-straight',
+    '影子': 'shadow-formation', '光的反射': 'light-reflection', '指南针': 'compass',
+    // 科学：分类/细胞/环境
+    '动物分类': 'animal-classification', '植物分类': 'plant-classification', '细胞': 'cell', '微生物': 'microorganism',
+    '空气的组成': 'air-composition', '物体分类': 'object-classification', '材料的沉浮性': 'float-sink-material',
+    '物体的沉浮': 'object-float-sink', '垃圾分类': 'garbage-sorting', '淡水资源': 'freshwater',
+    '海洋资源': 'ocean-resources', '可再生资源': 'renewable-energy',
+    // 语文
+    '汉字基本笔画': 'hanzi-strokes', '汉字笔顺规则': 'hanzi-order', '汉字间架结构': 'hanzi-structure',
+    '汉字构字特点': 'hanzi-formation', '偏旁部首': 'radicals', '反义词': 'antonyms-synonyms',
+    '文房四宝': 'four-treasures', '毛笔执笔法': 'brush-gripping', '思维导图': 'mind-map',
+    '成语典故': 'idiotum-story', '绕口令': 'tongue-twister', '说明方法': 'explanation-methods',
+    '文章表达顺序': 'article-order', '传统节日与节气': 'festivals', '传统节日': 'festivals', '书信': 'letter-format',
+    // 英语
+    '26个字母的认读': 'alphabet', '字母的名称音': 'alphabet', '元音字母的基本读音': 'vowel-sounds',
+    '名词的单数与复数': 'noun-plural', '人称代词': 'pronouns', '物主代词': 'pronouns',
+    '基数词与序数词': 'numbers-ordinal', '一般现在时': 'simple-present', '现在进行时': 'present-continuous',
+    '一般过去时': 'past-tense', '一般将来时': 'future-tense', 'there be 句型': 'there-be',
+    '陈述句': 'sentence-types', '特殊疑问句': 'sentence-types', '一般疑问句': 'sentence-types', '祈使句': 'sentence-types',
+    '季节的特征与变化': 'seasons-weather', '天气与日常生活': 'seasons-weather',
+    '问候与告别': 'daily-greetings', '介绍与自我介绍': 'daily-greetings',
+    '世界主要国家的基本信息': 'countries-landmarks', '中外文化标志物与名胜古迹': 'countries-landmarks',
+    '常见职业与人们的生活': 'jobs', '故事的开头、中间与结尾': 'story-structure',
+    // 体育
+    '正确身体姿势': 'body-posture', '平衡能力': 'balance-training', '急救电话': 'first-aid-call',
+    '溺水预防与自救': 'drowning-prevention', '心肺复苏': 'heart-lungs-cpr', '合理膳食': 'nutrition-balance',
+    '近视成因': 'myopia',
+    // 音乐
+    '乐谱识读': 'notes-staff', '音名': 'note-names', '唱名': 'note-names', '节奏符号': 'rhythm-symbols',
+    '音高': 'note-names', '音色': 'instrument-families', '音乐表现要素': 'music-elements',
+    // 美术
+    '原色': 'color-wheel', '间色': 'color-wheel', '对比色': 'warm-cool-colors',
+    '暖色调': 'warm-cool-colors', '冷色调': 'warm-cool-colors', '三角形构图': 'composition-triangle',
+    'S形构图': 'composition-triangle', '圆形构图': 'composition-triangle', '平行透视': 'perspective',
+    '版画': 'printmaking', '剪纸': 'paper-cutting', '水墨游戏': 'ink-wash', '写意': 'ink-wash',
+    '泥塑': 'sculpture', '雕塑创作': 'sculpture',
+    // ===== 第 5 批：道法学科配图（33 张） =====
+    '春节': 'festival-spring', '除夕': 'festival-spring', '过年': 'festival-spring',
+    '端午节': 'festival-dragonboat', '中秋': 'festival-midautumn', '清明节': 'festival-qingming',
+    '国庆节': 'festival-flag', '国旗': 'flag-national', '国徽': 'flag-national',
+    '中华人民共和国国旗': 'flag-national', '五星红旗': 'flag-national',
+    '中国文化遗产': 'culture-heritage', '文化遗产保护': 'culture-heritage', '中华文明成就': 'culture-heritage',
+    '中华优秀传统文化精髓': 'culture-poetry', '中华优秀传统文化代表性成果': 'culture-poetry', '中国古代代表性文艺作品': 'culture-poetry',
+    '交通信号': 'rule-traffic', '交通安全': 'rule-traffic', '遵守交通规则': 'rule-traffic',
+    '排队': 'rule-queue', '公共秩序': 'rule-queue', '社会规则': 'rule-queue',
+    '法律': 'rule-law', '宪法': 'rule-law', '国家根本法': 'rule-law', '法律作用': 'rule-law', '法律特征': 'rule-law',
+    '公民权利': 'rule-rights', '公民义务': 'rule-rights', '自由': 'rule-rights',
+    '商品价格': 'rule-consumer', '合理消费': 'rule-consumer', '消费者权益': 'rule-consumer', '消费者权益保护': 'rule-consumer', '消费者维权途径': 'rule-consumer',
+    '地震': 'safety-earthquake', '洪水': 'safety-earthquake', '重大突发事件': 'safety-earthquake',
+    '火灾': 'safety-fire', '火警': 'safety-fire',
+    '拐骗': 'safety-stranger', '陌生人交往': 'safety-stranger', '自我保护与求助': 'safety-stranger', '自我保护技能': 'safety-stranger',
+    '急救电话': 'safety-phone', '求助电话': 'safety-phone',
+    '欺凌行为': 'safety-bully', '校园欺凌': 'safety-bully',
+    '健康生活方式': 'safety-health', '饮食习惯': 'safety-health',
+    '礼仪之邦': 'civil-polite', '交往基本礼仪': 'civil-polite', '言谈举止': 'civil-polite',
+    '团结互助': 'civil-help', '社会责任感': 'civil-help', '集体责任': 'civil-help',
+    '劳动': 'civil-labor', '服务性劳动': 'civil-labor', '劳动成果': 'civil-labor', '劳动创造财富': 'civil-labor', '劳动价值': 'civil-labor',
+    '尊重': 'civil-respect', '友善': 'civil-respect', '平等待人': 'civil-respect', '自尊': 'civil-respect',
+    '课堂常规': 'campus-class', '师生关系': 'campus-class', '尊师敬长': 'campus-class',
+    '整理书包': 'campus-schoolbag', '准备学习用品': 'campus-schoolbag', '生活自理能力': 'campus-schoolbag',
+    '同伴交往': 'campus-friend', '同伴关系': 'campus-friend', '人际交往技能': 'campus-friend',
+    '班级荣誉': 'campus-honor', '集体意识': 'campus-honor', '集体生活': 'campus-honor', '个体与集体的关系': 'campus-honor',
+    '中国地理位置': 'patriot-map', '中国疆域': 'patriot-map', '中国行政区划': 'patriot-map', '中华民族共同体': 'patriot-map',
+    '中国名山大川': 'patriot-landmark', '中国名胜古迹': 'patriot-landmark',
+    '升旗仪式': 'patriot-flagraise', '中国共产党成立': 'patriot-flagraise',
+    '垃圾分类': 'eco-trash', '环境保护': 'eco-green', '生态文明': 'eco-green', '绿水青山就是金山银山': 'eco-green',
+    '淡水资源': 'eco-water', '水资源保护': 'eco-water',
+    // ===== 第 6 批：语文学科配图（16 张） =====
+    '声母': 'pinyin-shengmu',
+    '韵母': 'pinyin-yunmu',
+    '整体认读音节': 'pinyin-zhengti',
+    '拼音书写': 'pinyin-sifangge', '四线三格': 'pinyin-sifangge',
+    '汉字基本笔画': 'hanzi-basic-strokes', '基本笔画': 'hanzi-basic-strokes',
+    '汉字笔顺规则': 'hanzi-bishun', '笔顺': 'hanzi-bishun',
+    '象形字': 'hanzi-xiangxing',
+    '会意字': 'hanzi-huiyi',
+    '形声字': 'hanzi-xingsheng',
+    '汉字间架结构': 'hanzi-structure', '间架结构': 'hanzi-structure',
+    '偏旁部首': 'hanzi-bushou', '部首查字法': 'hanzi-bushou', '汉字部件': 'hanzi-bushou',
+    '简单书信': 'letter-format', '书信': 'letter-format',
+    '请假条': 'note-leave',
+    '留言条': 'note-message', '便条': 'note-message',
+    '比喻': 'rhetoric-devices', '拟人': 'rhetoric-devices', '排比': 'rhetoric-devices', '夸张': 'rhetoric-devices', '反问': 'rhetoric-devices', '设问': 'rhetoric-devices',
+    '质疑': 'reading-strategy', '提问': 'reading-strategy', '预测': 'reading-strategy', '圈点批注法': 'reading-strategy',
+    // ===== 第 7 批：科学补充配图（20 张） =====
+    '太阳系基本结构': 'solar-system-structure',
+    '地球的形状': 'earth-shape',
+    '星座': 'constellation', '星座划分': 'constellation',
+    '利用太阳辨认方向': 'sun-direction',
+    '影长变化': 'shadow-length',
+    '化石能': 'fossil-energy',
+    '水能': 'hydropower',
+    '风能': 'wind-energy',
+    '新能源': 'new-energy', '绿色能源': 'new-energy',
+    '影响溶解快慢的因素': 'dissolution-speed', '物质在水中的溶解情况': 'dissolution-speed',
+    '动物发育过程': 'animal-development',
+    '植物繁殖方式': 'plant-reproduction',
+    '动物传播种子': 'seed-dispersal2',
+    '显微镜观察细胞': 'microscope-cell',
+    '海陆分布': 'land-sea', '海陆分布与水体类型': 'land-sea', '主要水体类型': 'land-sea',
+    '三大类岩石': 'rock-types', '岩石类型与矿物组成': 'rock-types',
+    '导体与绝缘体': 'conductor2', '绝缘体': 'conductor2', '材料的导电性': 'conductor2',
+    '透光性': 'transparency',
+    '材料的导热性': 'thermal-conduction',
+    '空气的质量': 'air-mass'
+  };
+  const geo = map[k.kp];
+  if (geo) return geo;
+  const subjFig = subjMap[k.kp];
+  if (subjFig) return 'subject/' + subjFig;
+  // 第 8 批概念卡（_concept-map 注入）：未覆盖知识点统一兜底
+  const ck = CONCEPT_MAP[k.kp];
+  if (ck) { FALLBACK_KPS[k.kp] = ck; return 'subject/' + ck.file; }
+  return null;
+}
+
+// ============ 练习页 ============
+let practiceState = null;
+function openPractice(kpKey, isTest) {
+  const bank = currentBank();
+  const k = bank.knowledge.find(x => x.kpKey === kpKey);
+  if (!k) return;
+  let qs = questionsOf(kpKey);
+  if (!qs.length) { alert('该知识点暂无题目'); return; }
+  if (isTest) {
+    // 测：打乱顺序，抽取全部
+    qs = shuffle(qs);
+  }
+  practiceState = { kpKey, kpName: k.kp, questions: qs, idx: 0, correct: 0, total: 0, wrong: [] };
+  renderQuestion();
+  showPage('practice');
+}
+
+function shuffle(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function renderQuestion() {
+  const ps = practiceState;
+  if (ps.idx >= ps.questions.length) { finishPractice(); return; }
+  const q = ps.questions[ps.idx];
+  multiSel = new Set();
+  let body = '';
+  if (q.qtype === '多选') {
+    body = `<div class="q-options">${(q.choices||[]).map((c,i) =>
+      `<div class="q-opt" data-letter="${String.fromCharCode(65+i)}" onclick="answer('${String.fromCharCode(65+i)}',this)">☐ ${String.fromCharCode(65+i)}. ${escapeHtml(c)}</div>`).join('')}</div>
+      <button class="btn practice" style="margin-top:8px;padding:10px" onclick="submitMulti()">提交多选答案</button>`;
+  } else if (q.qtype === '选择') {
+    body = `<div class="q-options">${(q.choices||[]).map((c,i) =>
+      `<div class="q-opt" data-letter="${String.fromCharCode(65+i)}" onclick="answer('${String.fromCharCode(65+i)}',this)">${String.fromCharCode(65+i)}. ${escapeHtml(c)}</div>`).join('')}</div>`;
+  } else if (q.qtype === '判断') {
+    body = `<div class="q-options">
+      <div class="q-opt" data-letter="对" onclick="answer('对',this)">✓ 对</div>
+      <div class="q-opt" data-letter="错" onclick="answer('错',this)">✗ 错</div></div>`;
+  } else {
+    body = `<input class="q-input" id="ansInput" placeholder="输入答案（多个答案用；分隔）" onkeydown="if(event.key==='Enter')checkInput()">
+            <button class="btn practice" style="margin-top:8px;padding:10px" onclick="checkInput()">提交</button>`;
+  }
+  $('practiceContent').innerHTML = `
+    <div class="kp-meta">第 ${ps.idx+1} / ${ps.questions.length} 题 · ${q.qtype} · ${q.difficulty || ''}</div>
+    <div class="q-stem">${escapeHtml(q.stem)}</div>
+    ${body}
+    <div class="feedback" id="fb"></div>
+    <button class="next-btn" id="nextBtn" onclick="nextQ()">下一题 →</button>
+  `;
+}
+
+function escapeHtml(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function norm(s) { return String(s).replace(/\s/g,'').replace(/[;；]/g,'；').split('；').filter(Boolean).sort().join('；'); }
+
+function gradeAnswer(q, userAns) {
+  if (q.qtype === '选择') return norm(userAns) === norm(q.answer);
+  if (q.qtype === '多选') {
+    const normSet = s => String(s).replace(/[^A-Za-z]/g, '').toUpperCase().split('').sort().join('');
+    return normSet(userAns) === normSet(q.answer);
+  }
+  if (q.qtype === '判断') {
+    const u = String(userAns).replace(/[对错√×✓]/g, c => (c==='√'||c==='✓') ? '对' : (c==='×' ? '错' : c));
+    const a = String(q.answer).replace(/[对错√×✓]/g, c => (c==='√'||c==='✓') ? '对' : (c==='×' ? '错' : c));
+    return u === a;
+  }
+  return norm(userAns) === norm(q.answer);
+}
+
+// 多选题选中状态（临时变量，渲染时重置）
+let multiSel = new Set();
+
+function answer(letter, el) {
+  const q = practiceState.questions[practiceState.idx];
+  if (q.qtype === '多选') {
+    // 多选：先点选/取消，再提交
+    if (multiSel.has(letter)) multiSel.delete(letter); else multiSel.add(letter);
+    el.classList.toggle('picked', multiSel.has(letter));
+    return;
+  }
+  const ok = gradeAnswer(q, letter);
+  document.querySelectorAll('.q-opt').forEach(o => o.style.pointerEvents = 'none');
+  el.classList.add(ok ? 'correct' : 'wrong');
+  if (!ok) {
+    if (q.qtype === '选择') {
+      const idx = q.answer.charCodeAt(0) - 65;
+      const opts = document.querySelectorAll('.q-opt');
+      if (opts[idx]) opts[idx].classList.add('correct');
+    }
+    addWrong(q);
+  }
+  showFeedback(ok, q);
+}
+
+// 多选题提交按钮
+function submitMulti() {
+  const q = practiceState.questions[practiceState.idx];
+  if (!multiSel.size) return;
+  const ans = [...multiSel].sort().join('');
+  const ok = gradeAnswer(q, ans);
+  document.querySelectorAll('.q-opt').forEach(o => { o.style.pointerEvents = 'none'; o.classList.remove('picked'); });
+  const correctSet = new Set(String(q.answer).replace(/[^A-Za-z]/g, '').toUpperCase().split(''));
+  document.querySelectorAll('.q-opt').forEach(o => {
+    const l = o.dataset.letter;
+    if (correctSet.has(l)) o.classList.add('correct');
+    else if (multiSel.has(l)) o.classList.add('wrong');
+  });
+  if (!ok) addWrong(q);
+  showFeedback(ok, q);
+}
+
+function checkInput() {
+  const q = practiceState.questions[practiceState.idx];
+  const val = $('ansInput').value;
+  if (!val.trim()) return;
+  const ok = gradeAnswer(q, val);
+  $('ansInput').disabled = true;
+  if (!ok) addWrong(q);
+  showFeedback(ok, q);
+}
+
+function showFeedback(ok, q) {
+  practiceState.total++;
+  if (ok) practiceState.correct++;
+  const fb = $('fb');
+  fb.className = 'feedback ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = (ok ? '✅ 答对了！' : `❌ 正确答案：${escapeHtml(String(q.answer))}`) + `<br>💡 ${escapeHtml(q.explanation || '')}`;
+  $('nextBtn').style.display = 'block';
+}
+
+function addWrong(q) {
+  practiceState.wrong.push(q.id);
+  if (!state.wrongBook.find(w => w.qid === q.id)) {
+    state.wrongBook.push({ qid: q.id, kpKey: practiceState.kpKey, at: Date.now() });
+    saveState();
+  }
+}
+
+function finishPractice() {
+  const ps = practiceState;
+  const rate = ps.total ? ps.correct / ps.total : 0;
+  // 更新掌握度（按正确率滑动，首次从 50 起步）
+  const m = state.mastery[ps.kpKey] || { score: 50, attempts: 0, correct: 0 };
+  const newScore = Math.round(m.score + (rate * 100 - m.score) * 0.5);
+  state.mastery[ps.kpKey] = {
+    score: Math.max(0, Math.min(100, newScore)),
+    attempts: m.attempts + ps.total, correct: m.correct + ps.correct,
+    lastAt: Date.now()
+  };
+  // 记录今日活动
+  const d = today();
+  let h = state.history.find(x => x.d === d);
+  if (!h) { h = { d, correct: 0, total: 0 }; state.history.push(h); }
+  h.correct += ps.correct; h.total += ps.total;
+  if (state.history.length > 90) state.history = state.history.slice(-90);
+  // 闯关激励：打卡 + 徽章检查
+  touchStreak();
+  const newBadges = checkBadges();
+  saveState();
+  if (newBadges.length) setTimeout(() => showBadge(newBadges[0]), 600);
+  $('practiceContent').innerHTML = `
+    <div style="text-align:center;padding:40px 0">
+      <div style="font-size:48px">${rate >= 0.85 ? '🎉' : rate >= 0.6 ? '👍' : '💪'}</div>
+      <div style="font-size:18px;font-weight:600;margin:12px 0">练习完成</div>
+      <div style="color:#64748b">${ps.kpName} · 答对 ${ps.correct} / ${ps.total} 题</div>
+      <div style="color:#64748b;font-size:13px;margin-top:4px">掌握度更新为 ${state.mastery[ps.kpKey].score} 分</div>
+      ${ps.wrong.length ? `<div style="color:#dc2626;font-size:13px;margin-top:4px">其中 ${ps.wrong.length} 题已加入错题本</div>` : ''}
+      <button class="btn practice" style="margin-top:20px;padding:12px" onclick="showPage('map');renderMapBody()">返回地图</button>
+    </div>`;
+}
+
+function nextQ() { practiceState.idx++; renderQuestion(); }
+
+// ============ 模拟卷（数学 + 全学科） ============
+// 数学卷型配置（与 bank-src/paper-builder.js 一致）
+const PAPER_TYPES = {
+  单元: { totalQuestions: 20, duration: 40, title: '单元模拟卷' },
+  期中: { totalQuestions: 24, duration: 60, title: '期中模拟卷' },
+  期末: { totalQuestions: 28, duration: 80, title: '期末模拟卷' }
+};
+// 数学题库 qtype → 试卷板块
+const QTYPE_SECTION = {
+  填空: '填空', 比大小: '填空', 排序: '填空', 换算: '填空',
+  判断: '判断', 选择: '选择',
+  口算: '计算', 笔算: '计算', 计算: '计算', 比较: '计算', 脱式: '计算', 简便运算: '计算',
+  分数计算: '计算', 小数计算: '计算',
+  操作: '操作', 开放: '操作', 分类: '操作',
+  应用: '应用', 解答: '应用', 说理: '应用', 推理: '应用'
+};
+const SECTION_SCORE = { 填空: 25, 判断: 5, 选择: 5, 计算: 25, 操作: 10, 应用: 30 };
+// 非数学学科卷型（题量少于数学，与 bank-src/paper-builder-subject.js 一致）
+const SUBJ_PAPER_TYPES = {
+  单元: { totalQuestions: 15, duration: 30, title: '单元模拟卷' },
+  期中: { totalQuestions: 18, duration: 45, title: '期中模拟卷' },
+  期末: { totalQuestions: 20, duration: 60, title: '期末模拟卷' }
+};
+// 非数学学科 qtype → 板块（选择/判断/填空/解答）
+const SUBJ_QTYPE_SECTION = { 选择: '选择', 多选: '选择', 判断: '判断', 填空: '填空', 解答: '解答', 说理: '解答', 开放: '解答' };
+
+let paperState = null; // { subject, grade, type, sections, idx, correct, total, wrong, startAt, limitMin }
+
+// 当前学科可组卷的卷型列表（按题量裁剪）
+function paperTypesFor(subject) {
+  const types = subject === 'math' ? PAPER_TYPES : SUBJ_PAPER_TYPES;
+  const bankData = subject === 'math' ? bankCache.math : bankCache.subjects[subject];
+  if (!bankData) return [];
+  const kpKeys = new Set(bankData.knowledge.filter(k => k.grade === state.grade).map(k => k.kpKey));
+  const pool = bankData.questions.filter(q => kpKeys.has(q.kp));
+  return Object.entries(types).map(([name, cfg]) => ({ name, ...cfg, avail: pool.length })).filter(x => x.avail > 0);
+}
+
+function openPaperSelect() {
+  const g = state.grade;
+  const sub = state.subject;
+  const subName = SUBJECT_NAMES[sub] || sub;
+  const types = paperTypesFor(sub);
+  let html = `<div style="padding:8px 0">
+    <div style="font-size:16px;font-weight:600;margin-bottom:4px">📝 ${g} 年级${subName}模拟卷</div>`;
+  if (sub === 'math') {
+    html += `<div style="color:#64748b;font-size:13px;margin-bottom:16px">按真实试卷双向细目表组卷：填空 25 分 + 判断 5 分 + 选择 5 分 + 计算 25 分 + 操作 10 分 + 应用 30 分，满分 100</div>`;
+  } else {
+    html += `<div style="color:#64748b;font-size:13px;margin-bottom:16px">按学科题型自适应组卷（选择/判断/填空/解答板块按题量分配），满分 100</div>`;
+  }
+  if (!types.length) {
+    html += `<div class="empty">该学科此年级暂无题目，无法组卷</div>`;
+  } else {
+    html += types.map(({ name, title, totalQuestions, duration, avail }) => {
+      const actual = Math.min(totalQuestions, avail);
+      return `<div class="kp-card" style="margin-bottom:10px" onclick="startPaper('${name}')">
+        <div class="kp-head">
+          <div>
+            <div class="kp-name">${title}</div>
+            <div class="kp-meta">${actual} 题 · ${duration} 分钟 · 满分 100${actual < totalQuestions ? '（题库共 ' + avail + ' 题，按实际题量出卷）' : ''}</div>
+          </div>
+          <div style="font-size:22px">${name === '单元' ? '📄' : name === '期中' ? '📋' : '🎯'}</div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  html += `<div style="color:#94a3b8;font-size:12px;margin-top:12px">切换学科：回到「知识点」页选择学科后，再进入本页面即可组对应学科的卷子</div></div>`;
+  $('paperContent').innerHTML = html;
+  showPage('paper');
+}
+
+// 通用抽题核心（数学与非数学共用；难度配比 基础70%/提高20%/拓展10%）
+function drawBySection(pool, sections, usedIds, diffMap) {
+  function draw(sectionName, target) {
+    const sec = sections[sectionName];
+    if (!sec) return;
+    let candidates = pool.filter(q => !usedIds.has(q.id) && QTYPE_SECTION[q.qtype] === sectionName);
+    if (sectionName === '计算' && state.grade >= 3) {
+      const cp = candidates.filter(q => q.pool === 'calc');
+      if (cp.length) candidates = [...cp, ...candidates.filter(q => q.pool !== 'calc')];
+    }
+    if (sectionName === '操作' && state.grade >= 3) {
+      const op = candidates.filter(q => q.pool === 'op');
+      if (op.length) candidates = [...op, ...candidates.filter(q => q.pool !== 'op')];
+    }
+    const byDiff = { 基础: [], 提高: [], 拓展: [] };
+    for (const q of candidates) byDiff[diffMap[q.difficulty] || '提高'].push(q);
+    for (const k of Object.keys(byDiff)) byDiff[k] = shuffle(byDiff[k]);
+    const diffTarget = {
+      基础: Math.round(target * 0.7), 提高: Math.round(target * 0.2), 拓展: Math.round(target * 0.1)
+    };
+    let drawn = 0;
+    for (const [d, want] of Object.entries(diffTarget)) {
+      for (const q of byDiff[d]) {
+        if (drawn >= target) break;
+        if (usedIds.has(q.id)) continue;
+        sec.questions.push(q); usedIds.add(q.id); drawn++;
+      }
+    }
+    if (drawn < target) {
+      for (const q of pool) {
+        if (drawn >= target) break;
+        if (usedIds.has(q.id) || QTYPE_SECTION[q.qtype] !== sectionName) continue;
+        sec.questions.push(q); usedIds.add(q.id); drawn++;
+      }
+    }
+  }
+  for (const [name, sec] of Object.entries(sections)) draw(name, sec.target);
+}
+
+// 数学组卷（前端版，与 paper-builder.js 同口径）
+function buildPaperFront(grade, type) {
+  const cfg = PAPER_TYPES[type];
+  const kps = bankCache.math.knowledge.filter(k => k.grade === grade);
+  const kpKeys = new Set(kps.map(k => k.kpKey));
+  const pool = bankCache.math.questions.filter(q => kpKeys.has(q.kp));
+  const sections = {};
+  for (const [secName, ratio] of Object.entries(SECTION_SCORE)) {
+    const n = Math.round(cfg.totalQuestions * ratio / 100);
+    if (n > 0) sections[secName] = { target: n, questions: [] };
+  }
+  const usedIds = new Set();
+  const diffMap = { 基础: '基础', 巩固: '提高', 拓展: '拓展' };
+  drawBySection(pool, sections, usedIds, diffMap);
+  // 展开成题序列（板块顺序固定：填空→判断→选择→计算→操作→应用）
+  const all = [];
+  for (const secName of Object.keys(SECTION_SCORE)) {
+    if (!sections[secName]) continue;
+    for (const q of sections[secName].questions) all.push({ ...q, section: secName });
+  }
+  return { sections: Object.entries(sections).map(([name, sec]) => ({ name, score: SECTION_SCORE[name], questions: sec.questions })), all };
+}
+
+// 非数学学科组卷（前端版，与 paper-builder-subject.js 同口径：板块按可用题量加权）
+function buildSubjectPaperFront(subject, grade, type) {
+  const cfg = SUBJ_PAPER_TYPES[type];
+  const data = bankCache.subjects[subject];
+  if (!data) return { sections: [], all: [] };
+  const kps = data.knowledge.filter(k => k.grade === grade);
+  const kpKeys = new Set(kps.map(k => k.kpKey));
+  const pool = data.questions.filter(q => kpKeys.has(q.kp));
+  if (!pool.length) return { sections: [], all: [] };
+  // 统计各板块可用题量
+  const avail = { 选择: 0, 判断: 0, 填空: 0, 解答: 0 };
+  for (const q of pool) { const s = SUBJ_QTYPE_SECTION[q.qtype]; if (s) avail[s]++; }
+  const secNames = Object.keys(avail).filter(n => avail[n] > 0);
+  const totalAvail = secNames.reduce((s, n) => s + avail[n], 0);
+  const sections = {};
+  let assigned = 0;
+  for (const name of secNames) {
+    const n = Math.max(1, Math.round(cfg.totalQuestions * avail[name] / totalAvail));
+    sections[name] = { target: n, questions: [] };
+    assigned += n;
+  }
+  while (assigned > cfg.totalQuestions) {
+    const big = secNames.sort((a, b) => sections[b].target - sections[a].target)[0];
+    if (sections[big].target <= 1) break;
+    sections[big].target--; assigned--;
+  }
+  while (assigned < cfg.totalQuestions) {
+    const big = secNames.sort((a, b) => sections[b].target - sections[a].target)[0];
+    sections[big].target++; assigned++;
+  }
+  const usedIds = new Set();
+  const diffMap = { 基础: '基础', 巩固: '提高', 拓展: '拓展' };
+  // 非数学板块抽题（用 SUBJ_QTYPE_SECTION 映射）
+  const savedQtypeSection = { ...QTYPE_SECTION };
+  Object.keys(QTYPE_SECTION).forEach(k => delete QTYPE_SECTION[k]);
+  Object.assign(QTYPE_SECTION, SUBJ_QTYPE_SECTION);
+  drawBySection(pool, sections, usedIds, diffMap);
+  Object.keys(QTYPE_SECTION).forEach(k => delete QTYPE_SECTION[k]);
+  Object.assign(QTYPE_SECTION, savedQtypeSection);
+  // 板块分值按题量均分 100
+  const secOrder = Object.keys(sections);
+  const drawnTotal = secOrder.reduce((s, n) => s + sections[n].questions.length, 0);
+  const secScore = {};
+  let scoreAssigned = 0;
+  for (const name of secOrder) {
+    const n = sections[name].questions.length;
+    const sc = n ? Math.round(100 * n / drawnTotal) : 0;
+    secScore[name] = sc; scoreAssigned += sc;
+  }
+  secScore[secOrder[0]] += 100 - scoreAssigned;
+  const all = [];
+  for (const name of secOrder) for (const q of sections[name].questions) all.push({ ...q, section: name });
+  return {
+    sections: secOrder.map(name => ({ name, score: secScore[name], questions: sections[name].questions })),
+    all
+  };
+}
+
+function startPaper(type) {
+  const grade = state.grade;
+  const subject = state.subject;
+  let sections, all, duration;
+  if (subject === 'math') {
+    const r = buildPaperFront(grade, type);
+    sections = r.sections; all = r.all;
+    duration = PAPER_TYPES[type].duration;
+  } else {
+    const r = buildSubjectPaperFront(subject, grade, type);
+    sections = r.sections; all = r.all;
+    duration = SUBJ_PAPER_TYPES[type].duration;
+  }
+  if (!all.length) { alert('当前学科年级题库不足，无法组卷'); return; }
+  paperState = {
+    subject, grade, type, sections, all,
+    idx: 0, correct: 0, total: 0, wrong: [],
+    startAt: Date.now(), limitMin: duration,
+    finished: false
+  };
+  renderPaperQuestion();
+}
+
+function paperTimeLeft() {
+  if (!paperState) return 0;
+  const elapsed = (Date.now() - paperState.startAt) / 60000;
+  return Math.max(0, paperState.limitMin - elapsed);
+}
+
+function renderPaperQuestion() {
+  const ps = paperState;
+  if (!ps) return;
+  if (ps.idx >= ps.all.length) { finishPaper(); return; }
+  // 超时检查
+  if (paperTimeLeft() <= 0) { finishPaper(true); return; }
+  const q = ps.all[ps.idx];
+  multiSel = new Set();
+  let body = '';
+  if (q.qtype === '多选') {
+    body = `<div class="q-options">${(q.choices||[]).map((c,i) =>
+      `<div class="q-opt" data-letter="${String.fromCharCode(65+i)}" onclick="answerPaper('${String.fromCharCode(65+i)}',this)">☐ ${String.fromCharCode(65+i)}. ${escapeHtml(c)}</div>`).join('')}</div>
+      <button class="btn practice" style="margin-top:8px;padding:10px" onclick="submitMultiPaper()">提交多选答案</button>`;
+  } else if (q.qtype === '选择') {
+    body = `<div class="q-options">${(q.choices||[]).map((c,i) =>
+      `<div class="q-opt" data-letter="${String.fromCharCode(65+i)}" onclick="answerPaper('${String.fromCharCode(65+i)}',this)">${String.fromCharCode(65+i)}. ${escapeHtml(c)}</div>`).join('')}</div>`;
+  } else if (q.qtype === '判断') {
+    body = `<div class="q-options">
+      <div class="q-opt" data-letter="对" onclick="answerPaper('对',this)">✓ 对</div>
+      <div class="q-opt" data-letter="错" onclick="answerPaper('错',this)">✗ 错</div></div>`;
+  } else {
+    body = `<input class="q-input" id="ansInput" placeholder="输入答案（多个答案用；分隔）" onkeydown="if(event.key==='Enter')checkPaperInput()">
+            <button class="btn practice" style="margin-top:8px;padding:10px" onclick="checkPaperInput()">提交</button>`;
+  }
+  $('paperContent').innerHTML = `
+    <div class="kp-meta">第 ${ps.idx+1} / ${ps.all.length} 题 · ${q.section} · ${q.qtype} · ⏱ 剩余 ${Math.ceil(paperTimeLeft())} 分钟</div>
+    <div class="q-stem">${escapeHtml(q.stem)}</div>
+    ${body}
+    <div class="feedback" id="fb"></div>
+    <button class="next-btn" id="nextBtn" onclick="nextPaperQ()">下一题 →</button>
+  `;
+}
+
+function answerPaper(letter, el) {
+  const q = paperState.all[paperState.idx];
+  if (q.qtype === '多选') {
+    if (multiSel.has(letter)) multiSel.delete(letter); else multiSel.add(letter);
+    el.classList.toggle('picked', multiSel.has(letter));
+    return;
+  }
+  const ok = gradeAnswer(q, letter);
+  document.querySelectorAll('.q-opt').forEach(o => o.style.pointerEvents = 'none');
+  el.classList.add(ok ? 'correct' : 'wrong');
+  if (!ok) {
+    if (q.qtype === '选择') {
+      const idx = q.answer.charCodeAt(0) - 65;
+      const opts = document.querySelectorAll('.q-opt');
+      if (opts[idx]) opts[idx].classList.add('correct');
+    }
+    addWrongPaper(q);
+  }
+  showFeedbackPaper(ok, q);
+}
+
+// 试卷多选题提交
+function submitMultiPaper() {
+  const q = paperState.all[paperState.idx];
+  if (!multiSel.size) return;
+  const ans = [...multiSel].sort().join('');
+  const ok = gradeAnswer(q, ans);
+  document.querySelectorAll('.q-opt').forEach(o => { o.style.pointerEvents = 'none'; o.classList.remove('picked'); });
+  const correctSet = new Set(String(q.answer).replace(/[^A-Za-z]/g, '').toUpperCase().split(''));
+  document.querySelectorAll('.q-opt').forEach(o => {
+    const l = o.dataset.letter;
+    if (correctSet.has(l)) o.classList.add('correct');
+    else if (multiSel.has(l)) o.classList.add('wrong');
+  });
+  if (!ok) addWrongPaper(q);
+  showFeedbackPaper(ok, q);
+}
+
+function checkPaperInput() {
+  const q = paperState.all[paperState.idx];
+  const val = $('ansInput').value;
+  if (!val.trim()) return;
+  const ok = gradeAnswer(q, val);
+  $('ansInput').disabled = true;
+  if (!ok) addWrongPaper(q);
+  showFeedbackPaper(ok, q);
+}
+
+function showFeedbackPaper(ok, q) {
+  paperState.total++;
+  if (ok) paperState.correct++;
+  const fb = $('fb');
+  fb.className = 'feedback ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = (ok ? '✅ 答对了！' : `❌ 正确答案：${escapeHtml(String(q.answer))}`) + `<br>💡 ${escapeHtml(q.explanation || '')}`;
+  $('nextBtn').style.display = 'block';
+}
+
+function addWrongPaper(q) {
+  paperState.wrong.push(q.id);
+  if (!state.wrongBook.find(w => w.qid === q.id)) {
+    state.wrongBook.push({ qid: q.id, kpKey: q.kp, at: Date.now() });
+    saveState();
+  }
+}
+
+function nextPaperQ() { paperState.idx++; renderPaperQuestion(); }
+
+function finishPaper(timeUp) {
+  const ps = paperState;
+  ps.finished = true;
+  const total = ps.all.length;
+  const correct = ps.correct;
+  const rate = total ? correct / total : 0;
+  const score = Math.round(rate * 100); // 满分 100
+  // 更新掌握度：按各题知识点分别更新（只统计已作答题目；byKp 须先初始化）
+  const byKp = {};
+  const wrongSet = new Set(ps.wrong);
+  for (let i = 0; i < ps.total; i++) {
+    const q = ps.all[i];
+    if (!byKp[q.kp]) byKp[q.kp] = { total: 0, correct: 0 };
+    byKp[q.kp].total++;
+    if (!wrongSet.has(q.id)) byKp[q.kp].correct++;
+  }
+  for (const [kp, s] of Object.entries(byKp)) {
+    const m = state.mastery[kp] || { score: 50, attempts: 0, correct: 0 };
+    const r = s.total ? s.correct / s.total : 0;
+    const newScore = Math.round(m.score + (r * 100 - m.score) * 0.5);
+    state.mastery[kp] = { score: Math.max(0, Math.min(100, newScore)), attempts: m.attempts + s.total, correct: m.correct + s.correct, lastAt: Date.now() };
+  }
+  // 记录今日活动
+  const d = today();
+  let h = state.history.find(x => x.d === d);
+  if (!h) { h = { d, correct: 0, total: 0 }; state.history.push(h); }
+  h.correct += correct; h.total += total;
+  if (state.history.length > 90) state.history = state.history.slice(-90);
+  // 记录试卷历史（供报告页展示）
+  state.papers = state.papers || [];
+  state.papers.push({ grade: ps.grade, type: ps.type, subject: ps.subject, score, correct, total, at: Date.now() });
+  if (state.papers.length > 30) state.papers = state.papers.slice(-30);
+  // 闯关激励：打卡 + 徽章检查
+  touchStreak();
+  const newBadges = checkBadges();
+  saveState();
+  if (newBadges.length) setTimeout(() => showBadge(newBadges[0]), 600);
+  // 成绩报告
+  const emoji = score >= 85 ? '🎉' : score >= 60 ? '👍' : '💪';
+  const comment = score >= 85 ? '优秀！继续保持！' : score >= 60 ? '不错，还有提升空间！' : '别灰心，错题本帮你查漏补缺！';
+  $('paperContent').innerHTML = `
+    <div style="text-align:center;padding:40px 0">
+      <div style="font-size:48px">${emoji}</div>
+      <div style="font-size:20px;font-weight:700;margin:12px 0">${score} 分</div>
+      <div style="color:#64748b">${ps.grade} 年级${SUBJECT_NAMES[ps.subject] || ps.subject}·${ps.type}模拟卷</div>
+      <div style="color:#64748b;font-size:13px;margin-top:4px">答对 ${correct} / ${total} 题${timeUp ? '（时间到，自动交卷）' : ''}</div>
+      <div style="color:#64748b;font-size:13px;margin-top:4px">${comment}</div>
+      ${ps.wrong.length ? `<div style="color:#dc2626;font-size:13px;margin-top:4px">其中 ${ps.wrong.length} 题已加入错题本</div>` : ''}
+      <div style="margin-top:20px;display:flex;gap:8px;justify-content:center">
+        <button class="btn practice" style="padding:10px 20px" onclick="openPaperSelect()">再做一张</button>
+        <button class="btn learn" style="padding:10px 20px" onclick="showPage('wrong');renderWrong()">查看错题本</button>
+      </div>
+    </div>`;
+}
+
+// ============ 错题本 ============
+function renderWrong() {
+  markWrongCleared();
+  const bank = currentBank();
+  const items = state.wrongBook.map(w => {
+    const q = bank ? bank.questions.find(x => x.id === w.qid) : null;
+    if (!q) return null;
+    const kp = bank.knowledge.find(k => k.kpKey === w.kpKey);
+    return { q, kp };
+  }).filter(Boolean);
+  if (!items.length) { $('wrongContainer').innerHTML = '<div class="empty">暂无错题，继续加油！</div>'; saveState(); return; }
+  $('wrongContainer').innerHTML = items.map(({q, kp}) => `
+    <div class="wrong-item">
+      <div class="kp-meta">${kp ? kp.kp : ''} · ${q.qtype}</div>
+      <div class="stem">${escapeHtml(q.stem)}</div>
+      <div class="ans">✅ 正确答案：${escapeHtml(String(q.answer))}</div>
+      <div style="font-size:12px;color:#64748b;margin-top:4px">💡 ${escapeHtml(q.explanation || '')}</div>
+    </div>`).join('');
+}
+
+// ============ 报告 ============
+function renderReport() {
+  const m = state.mastery;
+  const keys = Object.keys(m);
+  const totalAttempts = keys.reduce((s,k) => s + m[k].attempts, 0);
+  const totalCorrect = keys.reduce((s,k) => s + m[k].correct, 0);
+  const rate = totalAttempts ? Math.round(totalCorrect/totalAttempts*100) : 0;
+  const weak = keys.filter(k => m[k].score < 60);
+  const todayH = state.history.find(x => x.d === today());
+  $('reportContainer').innerHTML = `
+    <div class="stat-grid">
+      <div class="stat"><div class="num">${keys.length}</div><div class="lbl">已学知识点</div></div>
+      <div class="stat"><div class="num">${totalAttempts}</div><div class="lbl">总答题数</div></div>
+      <div class="stat"><div class="num">${rate}%</div><div class="lbl">总正确率</div></div>
+      <div class="stat"><div class="num">${state.wrongBook.length}</div><div class="lbl">错题数</div></div>
+    </div>
+    <div class="kp-meta">今日：答 ${todayH ? todayH.total : 0} 题 · 对 ${todayH ? todayH.correct : 0} 题（目标 ${state.dailyGoal} 题）</div>
+    <div class="progress-bar"><div class="fill" style="width:${todayH ? Math.min(100, Math.round(todayH.total/state.dailyGoal*100)) : 0}%"></div></div>
+    ${weak.length ? `<div style="font-size:14px;font-weight:600;margin:12px 0 8px">⚠️ 薄弱知识点（需重练）</div>` +
+      weak.map(k => { const kp = bankFind(k); return `<div class="kp-card"><div class="kp-name">${kp ? kp.kp : k}</div><div class="kp-meta">掌握度 ${m[k].score} 分</div></div>`; }).join('') : ''}
+    <div style="font-size:14px;font-weight:600;margin:16px 0 8px">🏅 徽章墙</div>
+    <div class="stat-grid">
+      ${BADGES.map(b => {
+        const got = state.badges[b.id];
+        return `<div class="stat" style="${got ? '' : 'opacity:0.35'}">
+          <div style="font-size:26px">${got ? b.icon : '🔒'}</div>
+          <div class="lbl">${b.name}</div>
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="kp-meta" style="margin-top:8px">🔥 连续学习 ${state.streak || 0} 天 · 已获 ${Object.keys(state.badges).length} / ${BADGES.length} 枚徽章</div>
+  `;
+}
+
+function bankFind(kpKey) {
+  if (bankCache.math && bankCache.math.knowledge.some(k => k.kpKey === kpKey)) return bankCache.math.knowledge.find(k => k.kpKey === kpKey);
+  for (const [sub, data] of Object.entries(bankCache.subjects)) {
+    const f = data.knowledge.find(k => k.kpKey === kpKey);
+    if (f) return f;
+  }
+  return null;
+}
+
+// ============ 闯关页 ============
+function showBadge(b) {
+  $('badgeIcon').textContent = b.icon;
+  $('badgeName').textContent = '获得徽章：' + b.name;
+  $('badgeDesc').textContent = b.desc;
+  $('badgeModal').classList.add('show');
+}
+function closeBadge() { $('badgeModal').classList.remove('show'); }
+
+function renderPathPage() {
+  const g = state.grade;
+  const subs = availableSubjects(g);
+  // 各学科进度
+  let totalKp = 0, studiedKp = 0, masteredKp = 0;
+  const unitRows = [];
+  for (const s of subs) {
+    if (!s.count) continue;
+    let kps = [];
+    try {
+      kps = s.key === 'math'
+        ? bankCache.math.knowledge.filter(k => k.grade === g)
+        : (bankCache.subjects[s.key] ? bankCache.subjects[s.key].knowledge.filter(k => k.grade === g) : []);
+    } catch(e) { continue; }
+    const studied = kps.filter(k => state.mastery[k.kpKey] && state.mastery[k.kpKey].attempts > 0).length;
+    const mastered = kps.filter(k => state.mastery[k.kpKey] && state.mastery[k.kpKey].score >= 85).length;
+    totalKp += kps.length; studiedKp += studied; masteredKp += mastered;
+    unitRows.push({ name: s.name, key: s.key, total: kps.length, studied, mastered });
+  }
+  // 连续打卡：最近 7 天
+  const last7 = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const ds = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    const h = state.history.find(x => x.d === ds);
+    last7.push({ ds, total: h ? h.total : 0, weekday: '日一二三四五六'[d.getDay()] });
+  }
+  const maxTotal = Math.max(1, ...last7.map(x => x.total));
+  // 闯关关卡：按学科列出单元，标注完成状态
+  let levels = '';
+  for (const u of unitRows) {
+    const pct = u.total ? Math.round(u.studied / u.total * 100) : 0;
+    const starPct = u.total ? Math.round(u.mastered / u.total * 100) : 0;
+    levels += `<div class="kp-card" style="margin-bottom:8px">
+      <div class="kp-head">
+        <div>
+          <div class="kp-name">${u.name} <span class="badge ${pct >= 80 ? 'green' : pct >= 40 ? 'yellow' : 'gray'}">${pct}% 学过</span></div>
+          <div class="kp-meta">已学 ${u.studied} / ${u.total} 个 · 三星 ${u.mastered} 个（${starPct}%）</div>
+        </div>
+        <div style="font-size:20px">${pct >= 80 ? '🏆' : pct >= 40 ? '⚔️' : '🚩'}</div>
+      </div>
+      <div class="progress-bar" style="margin-top:6px"><div class="fill" style="width:${pct}%"></div></div>
+    </div>`;
+  }
+  const gotCount = Object.keys(state.badges).length;
+  $('pathContent').innerHTML = `
+    <div style="font-size:16px;font-weight:600;margin-bottom:4px">🚩 ${g} 年级闯关进度</div>
+    <div class="kp-meta" style="margin-bottom:12px">全学科 ${totalKp} 个知识点 · 已学 ${studiedKp} 个（${totalKp ? Math.round(studiedKp/totalKp*100) : 0}%）· 三星 ${masteredKp} 个</div>
+    <div class="stat-grid">
+      <div class="stat"><div class="num">🔥 ${state.streak || 0}</div><div class="lbl">连续学习（天）</div></div>
+      <div class="stat"><div class="num">${gotCount}/${BADGES.length}</div><div class="lbl">徽章</div></div>
+      <div class="stat"><div class="num">${totalKp ? Math.round(studiedKp/totalKp*100) : 0}%</div><div class="lbl">总进度</div></div>
+      <div class="stat"><div class="num">${(state.papers||[]).length}</div><div class="lbl">模拟卷</div></div>
+    </div>
+    <div style="font-size:14px;font-weight:600;margin:16px 0 8px">📅 最近 7 天</div>
+    <div style="display:flex;gap:6px;align-items:flex-end;height:90px">
+      ${last7.map(x => `<div style="flex:1;text-align:center">
+        <div style="height:${Math.round(x.total/maxTotal*70)}px;background:${x.total ? '#2563eb' : '#e2e8f0'};border-radius:4px 4px 0 0"></div>
+        <div style="font-size:11px;color:#64748b;margin-top:4px">${x.weekday}</div>
+        <div style="font-size:10px;color:#94a3b8">${x.total || ''}</div>
+      </div>`).join('')}
+    </div>
+    <div style="font-size:14px;font-weight:600;margin:16px 0 8px">⚔️ 学科关卡</div>
+    ${levels || '<div class="empty">暂无数据</div>'}
+    <div style="font-size:14px;font-weight:600;margin:16px 0 8px">🏅 徽章（${gotCount}/${BADGES.length}）</div>
+    <div class="stat-grid">
+      ${BADGES.map(b => {
+        const got = state.badges[b.id];
+        return `<div class="stat" style="${got ? '' : 'opacity:0.35'}" title="${b.desc}">
+          <div style="font-size:26px">${got ? b.icon : '🔒'}</div>
+          <div class="lbl">${b.name}</div>
+          <div style="font-size:10px;color:#94a3b8">${b.desc}</div>
+        </div>`;
+      }).join('')}
+    </div>
+  `;
+  showPage('path');
+}
+
+// ============ 家长模式 ============
+function openParent() {
+  $('pGrade').value = state.grade;
+  $('pDaily').value = state.dailyGoal;
+  renderWeeklyReport();
+  $('parentModal').classList.add('show');
+}
+function closeParent() { $('parentModal').classList.remove('show'); }
+function saveParent() {
+  state.grade = parseInt($('pGrade').value, 10);
+  state.dailyGoal = parseInt($('pDaily').value, 10);
+  state.setupDone = true;
+  saveState();
+  renderMapBody();
+  closeParent();
+}
+function resetAll() {
+  if (!confirm('确定重置全部学习数据？（错题本、掌握度、周报、徽章将清空，设置保留）')) return;
+  state.mastery = {}; state.wrongBook = []; state.history = []; state.papers = [];
+  state.streak = 0; state.lastStudyDay = null; state.badges = {}; state.wrongCleared = false;
+  saveState();
+  renderWeeklyReport();
+  alert('已重置学习数据');
+}
+
+function weekRange() {
+  const now = new Date();
+  const day = (now.getDay() + 6) % 7; // 周一=0
+  const mon = new Date(now); mon.setDate(now.getDate() - day);
+  const sun = new Date(mon); sun.setDate(mon.getDate() + 6);
+  const fmt = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  return { start: fmt(mon), end: fmt(sun) };
+}
+
+function renderWeeklyReport() {
+  const { start, end } = weekRange();
+  const week = state.history.filter(h => h.d >= start && h.d <= end);
+  const total = week.reduce((s,h) => s + h.total, 0);
+  const correct = week.reduce((s,h) => s + h.correct, 0);
+  const activeDays = week.length;
+  const weakKps = Object.entries(state.mastery).filter(([k,m]) => m.score < 60).slice(0, 5);
+  const html = `
+    <div>统计周期：${start} 至 ${end}</div>
+    <div>本周答题：<b>${total}</b> 题 · 正确 <b>${correct}</b> 题 · 正确率 ${total ? Math.round(correct/total*100) : 0}%</div>
+    <div>学习天数：<b>${activeDays}</b> 天 / 7 天</div>
+    <div>已学知识点：<b>${Object.keys(state.mastery).length}</b> 个 · 错题本：<b>${state.wrongBook.length}</b> 题</div>
+    ${weakKps.length ? '<div style="margin-top:6px">⚠️ 薄弱知识点：' + weakKps.map(([k]) => { const kp = bankFind(k); return kp ? kp.kp : k; }).join('、') + '</div>' : ''}
+  `;
+  $('weeklyReport').innerHTML = html;
+}
+
+function exportReport() {
+  const { start, end } = weekRange();
+  const week = state.history.filter(h => h.d >= start && h.d <= end);
+  const total = week.reduce((s,h) => s + h.total, 0);
+  const correct = week.reduce((s,h) => s + h.correct, 0);
+  const weakKps = Object.entries(state.mastery).filter(([k,m]) => m.score < 60).map(([k]) => { const kp = bankFind(k); return kp ? kp.kp : k; });
+  const lines = [
+    '半天学习工具 · 学习周报',
+    '统计周期：' + start + ' 至 ' + end,
+    '',
+    '本周答题：' + total + ' 题',
+    '正确：' + correct + ' 题',
+    '正确率：' + (total ? Math.round(correct/total*100) : 0) + '%',
+    '学习天数：' + week.length + ' 天 / 7 天',
+    '已学知识点：' + Object.keys(state.mastery).length + ' 个',
+    '错题本：' + state.wrongBook.length + ' 题',
+    '',
+    '薄弱知识点：' + (weakKps.length ? weakKps.join('、') : '无'),
+    '',
+    '—— 导出时间：' + new Date().toLocaleString('zh-CN')
+  ];
+  const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '学习周报-' + start + '.txt';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+// ============ 事件与初始化 ============
+document.querySelectorAll('.tab').forEach(t => {
+  t.addEventListener('click', () => {
+    const p = t.dataset.page;
+    showPage(p);
+    if (p === 'wrong') renderWrong();
+    if (p === 'report') renderReport();
+    if (p === 'paper') openPaperSelect();
+    if (p === 'path') renderPathPage();
+  });
+});
+// 页面切换时持久化当前页（供 setGrade/setSubject 判断是否刷新模拟卷页）
+$('backBtn').addEventListener('click', () => { showPage('map'); renderMapBody(); });
+$('parentModal').addEventListener('click', e => { if (e.target === $('parentModal')) closeParent(); });
+
+init();
+
+// PWA：注册 Service Worker（离线缓存）
+// 自愈：若已注册的 SW 版本落后于本页 APP_VERSION（定义在脚本开头），注销旧 SW + 清缓存 + 刷新一次，
+// 避免旧 Service Worker 继续投喂旧代码（改代码后用户端看不到新版的根因防护）。
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', async () => {
+    try {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      let stale = false;
+      for (const r of regs) {
+        const ver = (r.scope || '').includes('ver=') ? new URL(r.scope).searchParams.get('ver') : null;
+        // 无版本参数 = 旧版 SW，一律视为过期
+        if (ver !== APP_VERSION) { stale = true; await r.unregister(); }
+      }
+      if (stale) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+        location.reload();
+        return;
+      }
+      await navigator.serviceWorker.register('sw.js?ver=' + APP_VERSION);
+    } catch (e) { /* 离线或注册失败不影响主功能 */ }
+  });
+}
+</script>
+</body>
+</html>

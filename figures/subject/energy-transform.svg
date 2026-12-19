@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .arrow { stroke: #d97706; stroke-width: 2.5; fill: none; marker-end: url(#arr); }
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d97706"/></marker></defs>
+
+  <text x="20" y="28" class="label">能的转化：能量可以从一种形式转化为另一种形式</text>
+  
+    <rect x="60" y="80" width="80" height="44" rx="8" class="fill"/>
+    <text x="100" y="107" text-anchor="middle" class="label">电能</text>
+    <path d="M144,102 L176,102" class="arrow"/>
+    <rect x="180" y="80" width="80" height="44" rx="8" class="accent"/>
+    <text x="220" y="107" text-anchor="middle" class="label">光能</text>
+  
+    <rect x="180" y="80" width="80" height="44" rx="8" class="fill"/>
+    <text x="220" y="107" text-anchor="middle" class="label">光能</text>
+    <path d="M264,102 L296,102" class="arrow"/>
+    <rect x="300" y="80" width="80" height="44" rx="8" class="accent"/>
+    <text x="340" y="107" text-anchor="middle" class="label">化学能</text>
+  
+    <rect x="300" y="80" width="80" height="44" rx="8" class="fill"/>
+    <text x="340" y="107" text-anchor="middle" class="label">化学能</text>
+    <path d="M384,102 L416,102" class="arrow"/>
+    <rect x="420" y="80" width="80" height="44" rx="8" class="accent"/>
+    <text x="460" y="107" text-anchor="middle" class="label">热能</text>
+  
+    <rect x="420" y="80" width="80" height="44" rx="8" class="fill"/>
+    <text x="460" y="107" text-anchor="middle" class="label">热能</text>
+    <path d="M504,102 L536,102" class="arrow"/>
+    <rect x="540" y="80" width="80" height="44" rx="8" class="accent"/>
+    <text x="580" y="107" text-anchor="middle" class="label">动能</text>
+  
+    <rect x="540" y="80" width="80" height="44" rx="8" class="fill"/>
+    <text x="580" y="107" text-anchor="middle" class="label">动能</text>
+    <path d="M624,102 L656,102" class="arrow"/>
+    <rect x="660" y="80" width="80" height="44" rx="8" class="accent"/>
+    <text x="700" y="107" text-anchor="middle" class="label">电能</text>
+  
+  <text x="20" y="170" class="dim">能量既不会凭空产生，也不会凭空消失，只会从一种形式转化为另一种形式（能量守恒）</text>
+
+</svg>

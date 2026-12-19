@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .arrow { stroke: #d97706; stroke-width: 2.5; fill: none; marker-end: url(#arr); }
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d97706"/></marker></defs>
+
+  <text x="20" y="28" class="label">常见节奏符号</text>
+  
+    <rect x="40" y="70" width="120" height="50" rx="8" class="fill"/>
+    <text x="100" y="92" text-anchor="middle" class="label">× 四分音符</text>
+    <text x="100" y="112" text-anchor="middle" class="dim">走：哒</text>
+  
+    <rect x="190" y="70" width="120" height="50" rx="8" class="fill"/>
+    <text x="250" y="92" text-anchor="middle" class="label">×× 八分音符</text>
+    <text x="250" y="112" text-anchor="middle" class="dim">跑：哒哒</text>
+  
+    <rect x="340" y="70" width="120" height="50" rx="8" class="fill"/>
+    <text x="400" y="92" text-anchor="middle" class="label">×— 二分音符</text>
+    <text x="400" y="112" text-anchor="middle" class="dim">走—：哒—</text>
+  
+    <rect x="490" y="70" width="120" height="50" rx="8" class="fill"/>
+    <text x="550" y="92" text-anchor="middle" class="label">×·× 附点</text>
+    <text x="550" y="112" text-anchor="middle" class="dim">前长后短</text>
+  
+  <text x="20" y="160" class="dim">节奏是音乐的骨架；拍号 2/4、3/4、4/4 表示每拍几拍、以几分音符为一拍</text>
+  <text x="20" y="185" class="dim">4/4 拍强弱规律：强、弱、次强、弱</text>
+
+</svg>

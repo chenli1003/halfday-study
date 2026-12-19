@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" width="520" height="260">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+
+  <text x="20" y="30" class="label">火灾逃生：弯腰、捂口鼻、走安全通道</text>
+  <rect x="60" y="80" width="110" height="120" class="shape"/>
+  <path d="M90,170 Q100,140 115,155 Q130,120 145,150" fill="#dc2626" opacity="0.7"/>
+  <text x="115" y="225" text-anchor="middle" class="label">火场浓烟</text>
+  <path d="M230,180 Q260,150 290,180" class="accent"/>
+  <circle cx="260" cy="140" r="16" class="accent"/>
+  <text x="260" y="225" text-anchor="middle" class="label">弯腰低姿前行</text>
+  <text x="360" y="110" class="dim">湿毛巾捂住口鼻，</text>
+  <text x="360" y="135" class="dim">不乘电梯，</text>
+  <text x="360" y="160" class="dim">走安全通道逃生，</text>
+  <text x="360" y="185" class="dim">拨打 119 报警</text>
+
+</svg>

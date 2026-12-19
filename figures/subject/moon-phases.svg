@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .arrow { stroke: #d97706; stroke-width: 2.5; fill: none; marker-end: url(#arr); }
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d97706"/></marker></defs>
+
+  <text x="20" y="28" class="label">月相变化（农历一个月）</text>
+  <circle cx="60" cy="100" r="22" fill="#334155" stroke="#64748b" stroke-width="2"/><text x="60" y="150" text-anchor="middle" class="dim">新月</text><circle cx="140" cy="100" r="22" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><path d="M126,82 A22,22 0 0 1 126,118 A14,22 0 0 0 126,82 Z" fill="#334155"/><text x="140" y="150" text-anchor="middle" class="dim">蛾眉月</text><circle cx="220" cy="100" r="22" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><path d="M220,78 A22,22 0 0 0 220,122 Z" fill="#334155"/><text x="220" y="150" text-anchor="middle" class="dim">上弦月</text><circle cx="300" cy="100" r="22" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><path d="M280,84 A22,22 0 0 1 280,116 A10,22 0 0 0 280,84 Z" fill="#334155"/><text x="300" y="150" text-anchor="middle" class="dim">盈凸月</text><circle cx="380" cy="100" r="22" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="380" y="150" text-anchor="middle" class="dim">满月</text><circle cx="460" cy="100" r="22" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><path d="M480,84 A22,22 0 0 0 480,116 A10,22 0 0 1 480,84 Z" fill="#334155"/><text x="460" y="150" text-anchor="middle" class="dim">亏凸月</text><circle cx="540" cy="100" r="22" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><path d="M540,78 A22,22 0 0 1 540,122 Z" fill="#334155"/><text x="540" y="150" text-anchor="middle" class="dim">下弦月</text><circle cx="610" cy="100" r="22" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><path d="M624,82 A22,22 0 0 0 624,118 A14,22 0 0 1 624,82 Z" fill="#334155"/><text x="610" y="150" text-anchor="middle" class="dim">残月</text>
+  <text x="20" y="185" class="dim">月相是月球被太阳照亮部分在地球上看到的样子，周期约 29.5 天</text>
+
+</svg>

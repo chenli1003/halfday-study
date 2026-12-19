@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .arrow { stroke: #d97706; stroke-width: 2.5; fill: none; marker-end: url(#arr); }
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d97706"/></marker></defs>
+
+  <text x="20" y="28" class="label">元音字母的基本读音</text>
+  
+    <circle cx="90" cy="95" r="30" class="fill"/>
+    <text x="90" y="102" text-anchor="middle" style="font-size:22px" fill="#2563eb">A</text>
+    <text x="90" y="150" text-anchor="middle" class="dim">/eɪ/ 如 cake</text>
+  
+    <circle cx="210" cy="95" r="30" class="fill"/>
+    <text x="210" y="102" text-anchor="middle" style="font-size:22px" fill="#2563eb">E</text>
+    <text x="210" y="150" text-anchor="middle" class="dim">/iː/ 如 he</text>
+  
+    <circle cx="330" cy="95" r="30" class="fill"/>
+    <text x="330" y="102" text-anchor="middle" style="font-size:22px" fill="#2563eb">I</text>
+    <text x="330" y="150" text-anchor="middle" class="dim">/aɪ/ 如 like</text>
+  
+    <circle cx="450" cy="95" r="30" class="fill"/>
+    <text x="450" y="102" text-anchor="middle" style="font-size:22px" fill="#2563eb">O</text>
+    <text x="450" y="150" text-anchor="middle" class="dim">/əʊ/ 如 nose</text>
+  
+    <circle cx="570" cy="95" r="30" class="fill"/>
+    <text x="570" y="102" text-anchor="middle" style="font-size:22px" fill="#2563eb">U</text>
+    <text x="570" y="150" text-anchor="middle" class="dim">/juː/ 如 cute</text>
+  
+  <text x="20" y="185" class="dim">元音字母在开音节中读字母本身的音（如 cake 中的 a 读 /eɪ/）</text>
+
+</svg>

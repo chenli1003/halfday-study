@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200">
+<style>
+  .shape { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .fill { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+  .accent { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+  .green { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.5; }
+  .red { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.5; }
+  .label { font: 14px sans-serif; fill: #1e293b; }
+  .dim { font: 12px sans-serif; fill: #64748b; }
+  .dash { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .arrow { stroke: #d97706; stroke-width: 2.5; fill: none; marker-end: url(#arr); }
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d97706"/></marker></defs>
+
+  <text x="20" y="28" class="label">一般现在时：经常性、习惯性的动作</text>
+  <rect x="60" y="60" width="250" height="60" rx="8" class="fill"/>
+  <text x="185" y="85" text-anchor="middle" class="label">I / you / we / they + 动词原形</text>
+  <text x="185" y="108" text-anchor="middle" class="dim">I play football every day.</text>
+  <rect x="330" y="60" width="250" height="60" rx="8" class="accent"/>
+  <text x="455" y="85" text-anchor="middle" class="label">he / she / it + 动词三单</text>
+  <text x="455" y="108" text-anchor="middle" class="dim">He plays football every day.</text>
+  <text x="20" y="160" class="dim">标志词：always, usually, often, every day, on Sundays</text>
+  <text x="20" y="185" class="dim">否定句用 don't / doesn't；疑问句用 Do / Does 开头</text>
+
+</svg>
